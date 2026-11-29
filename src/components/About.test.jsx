@@ -23,10 +23,13 @@ describe('About Component', () => {
     expect(textElement).toBeInTheDocument();
   });
 
-  it('is contained within a GlassContainer with appropriate classes', () => {
-    const { container } = render(<About />);
-    const glassContainer = container.querySelector('.glass-effect');
-    expect(glassContainer).toBeInTheDocument();
-    expect(glassContainer).toHaveClass('text-center', 'p-5');
+  it('shows the four pillars under the introduction', () => {
+    render(<About />);
+    expect(screen.getAllByRole('heading', { level: 3 }).map((heading) => heading.textContent)).toEqual([
+      'about.pillars.experience.title',
+      'about.pillars.fiscal.title',
+      'about.pillars.openSource.title',
+      'about.pillars.automation.title',
+    ]);
   });
 });

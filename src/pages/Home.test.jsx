@@ -63,7 +63,7 @@ describe('Home Component', () => {
             'SmallPush - CiviCRM & Drupal Experts',
             'Expert CiviCRM and Drupal Solutions for NGOs and Companies.',
             expect.objectContaining({
-                image: '/logo.png',
+                image: '/images/consulting-team.webp',
                 url: window.location.href,
                 keywords: 'civicrm, drupal, software, development, smallpush, ngo'
             })

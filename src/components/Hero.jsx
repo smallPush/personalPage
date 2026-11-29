@@ -1,53 +1,57 @@
-import { Container, Button } from 'react-bootstrap';
 import { useTranslation } from 'react-i18next';
 import { HashLink } from 'react-router-hash-link';
 import { Link } from 'react-router-dom';
 import { contactHref } from '../config/contact';
 
-const Hero = () => {
+const routes = [
+  { topic: 'memberships', link: contactHref({ topic: 'memberships' }), Component: HashLink },
+  { topic: 'payments', link: '/news/civicrm-bizum-redsys-donaciones', Component: Link },
+  { topic: 'modelo182', link: '/news/civicrm-modelo-182-guia-fiscal', Component: Link },
+];
+
+export default function Hero() {
   const { t } = useTranslation();
 
   return (
-    <div className="hero-section text-center py-4 mb-4" id="home">
-      <Container className="py-4">
-        <div className="mb-4 d-inline-block">
-          <img src="/logo-alt.svg" alt="SmallPush Icon" width="90" height="90" className="img-fluid" />
-        </div>
-        <h1 className="text-fluid-xl mb-3 mt-2">{t('hero.title')}</h1>
-        <p className="hero-subtitle mb-4 mx-auto" style={{ maxWidth: '720px' }}>
-          {t('hero.subtitle')}
-        </p>
-        <Button
-          as={HashLink}
-          smooth
-          to="/#contact"
-          variant="primary"
-          size="lg"
-          className="shadow-sm px-3 px-sm-5 py-3 rounded-3 fw-bold mt-2"
-        >
-          {t('hero.cta')}
-        </Button>
-        <ul className="list-unstyled d-flex flex-wrap justify-content-center gap-2 mt-4 mb-3">
-          <li>
-            <HashLink to={contactHref({ topic: 'memberships' })} smooth className="btn btn-outline-primary">
-              {t('hero.needs.memberships')}
+    <header id="home" className="home-hero">
+      <div className="editorial-hero">
+        <div>
+          <h1 className="editorial-title">
+            {t('hero.title')}{' '}<em>{t('hero.accent')}</em>
+          </h1>
+          <p className="editorial-intro">{t('hero.subtitle')}</p>
+          <div className="editorial-actions">
+            <HashLink to="/#contact" className="editorial-button editorial-button--primary">
+              {t('hero.cta')} <span aria-hidden="true">→</span>
             </HashLink>
-          </li>
-          <li>
-            <Link to="/news/civicrm-bizum-redsys-donaciones" className="btn btn-outline-primary">
-              {t('hero.needs.payments')}
+            <Link to="/fundaciones-barcelona" className="editorial-button editorial-button--text">
+              {t('hero.foundations')}
             </Link>
-          </li>
-          <li>
-            <Link to="/news/civicrm-modelo-182-guia-fiscal" className="btn btn-outline-primary">
-              {t('hero.needs.modelo182')}
-            </Link>
-          </li>
-        </ul>
-        <Link to="/fundaciones-barcelona" className="fw-semibold">{t('hero.foundations')}</Link>
-      </Container>
-    </div>
+          </div>
+        </div>
+        <img
+          className="editorial-photo"
+          src="/images/consulting-team.webp"
+          srcSet="/images/consulting-team-small.webp 720w, /images/consulting-team.webp 1280w"
+          sizes="(min-width: 1280px) 600px, (min-width: 900px) 48vw, calc(100vw - 40px)"
+          width="1280"
+          height="960"
+          fetchPriority="high"
+          alt={t('hero.imageAlt')}
+        />
+      </div>
+      <ul className="home-links editorial-grid editorial-grid--three" role="list">
+        {routes.map(({ topic, link, Component: RouteLink }) => {
+          const QuickLink = RouteLink;
+          return (
+            <li key={topic}>
+              <QuickLink to={link} className="home-link">
+                {t(`hero.needs.${topic}`)} <span aria-hidden="true">→</span>
+              </QuickLink>
+            </li>
+          );
+        })}
+      </ul>
+    </header>
   );
-};
-
-export default Hero;
+}

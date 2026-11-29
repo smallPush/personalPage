@@ -1,142 +1,96 @@
-import React, { useState, useCallback } from 'react';
-import { Row, Col, Button, Badge } from 'react-bootstrap';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import GlassContainer from './GlassContainer';
 import { HashLink } from 'react-router-hash-link';
-import useScrollReveal from '../hooks/useScrollReveal';
 
 const projectTypes = [
-  { id: 'civi', icon: '💻', rate: 50 },
-  { id: 'drupal', icon: '🌐', rate: 60 },
-  { id: 'payment', icon: '💳', rate: 70 },
-  { id: 'fiscal', icon: '📊', rate: 60 },
-  { id: 'ads', icon: '📈', rate: 65 },
-  { id: 'ai', icon: '🤖', rate: 80 }
+  { id: 'civi', icon: 'fa-address-book', rate: 50 },
+  { id: 'drupal', icon: 'fa-code', rate: 60 },
+  { id: 'payment', icon: 'fa-credit-card', rate: 70 },
+  { id: 'fiscal', icon: 'fa-file-invoice', rate: 60 },
+  { id: 'ads', icon: 'fa-chart-line', rate: 65 },
+  { id: 'ai', icon: 'fa-wand-magic-sparkles', rate: 80 },
 ];
 
-const projectRates = Object.fromEntries(projectTypes.map(p => [p.id, p.rate]));
-
-const QuoteCalculator = () => {
+export default function QuoteCalculator() {
   const { t } = useTranslation();
-  const [projectType, setProjectType] = useState('civi');
+  const [projectType, setProjectType] = useState(projectTypes[0]);
   const [hours, setHours] = useState(25);
+  const hoursUnit = t('quote.hours.unit', 'h');
+  const estimatedCost = `€${(hours * projectType.rate).toLocaleString()}`;
+  const exampleSize = hours <= 15 ? 'small' : hours <= 40 ? 'medium' : 'large';
 
-  const handleProjectTypeClick = useCallback((e) => {
-    setProjectType(e.currentTarget.dataset.id);
-  }, []);
-
-  const estimatedCost = hours * (projectRates[projectType] || 50);
-  const sectionRef = useScrollReveal();
+  function prefillContact() {
+    const name = t(`quote.projectType.${projectType.id}`, projectType.id);
+    const intro = t('quote.prefillIntro', 'Hola, he calculado una estimación en la web para:');
+    const message = t('quote.prefillMessage', {
+      defaultValue: '{{intro}} {{name}} (~{{hours}} {{hoursUnit}}, {{estimatedCost}}). Me gustaría recibir más información y analizar mi proyecto.',
+      intro,
+      name,
+      hours,
+      hoursUnit,
+      estimatedCost,
+    });
+    window.dispatchEvent(new CustomEvent('prefill-contact', { detail: { message } }));
+  }
 
   return (
-    <Row className="justify-content-center reveal-hidden" ref={sectionRef}>
-      <Col md={10} lg={8} xl={7}>
-        <GlassContainer className="p-4 p-md-5 overflow-hidden position-relative">
-          <div
-            className="position-absolute top-0 start-50 translate-middle-x w-100 h-100 bg-primary opacity-10 z-n1 rounded-circle"
-            style={{ filter: 'blur(130px)', opacity: 0.06 }}
-          ></div>
-
-          <div className="text-center mb-5 rounded-4 px-3 py-3">
-            <h3 className="display-6 fw-bold mb-3">{t('quote.title')}</h3>
-            <p className="lead mb-0 text-muted">{t('quote.subtitle', 'Build your custom project estimate in seconds.')}</p>
-          </div>
-
-          <div className="mb-5">
-            <h5 className="mb-3 text-muted small fw-bold text-uppercase">{t('quote.projectType.label')}</h5>
-            <Row className="g-3">
-              {projectTypes.map(pt => (
-                <Col xs={6} md={4} key={pt.id}>
-                  <div
-                    data-id={pt.id}
-                    onClick={handleProjectTypeClick}
-                    className={`h-100 p-3 cursor-pointer transition-all ${projectType === pt.id
-                      ? 'quote-option-card-active shadow-sm'
-                      : 'quote-option-card'
-                      }`}
-                    style={{ transition: 'all 0.3s ease', cursor: 'pointer', transform: projectType === pt.id ? 'scale(1.02)' : 'scale(1)' }}
-                  >
-                    <div className="text-center">
-                      <div className="display-4 mb-2">{pt.icon}</div>
-                      <div className="fw-semibold fs-6">
-                        {t(`quote.projectType.${pt.id}`)}
-                      </div>
-                    </div>
-                  </div>
-                </Col>
+    <>
+      <h2 className="editorial-heading">{t('quote.title')}</h2>
+      <p className="editorial-lead">{t('quote.subtitle', 'Build your custom project estimate in seconds.')}</p>
+      <div className="quote-layout">
+        <div className="editorial-card quote-controls">
+          <fieldset>
+            <legend>{t('quote.projectType.label')}</legend>
+            <div className="quote-options">
+              {projectTypes.map((item) => (
+                <button
+                  type="button"
+                  key={item.id}
+                  className="quote-option"
+                  aria-pressed={projectType.id === item.id}
+                  onClick={() => setProjectType(item)}
+                >
+                  <i className={`fa-solid ${item.icon}`} aria-hidden="true" />
+                  <span>{t(`quote.projectType.${item.id}`)}</span>
+                </button>
               ))}
-            </Row>
-          </div>
-
-          <div className="mb-5">
-            <div className="d-flex justify-content-between align-items-center mb-3">
-              <h5 className="text-muted small fw-bold text-uppercase mb-0">{t('quote.hours.label')}</h5>
-              <Badge bg="primary" className="fs-6 px-3 py-2 rounded-pill">
-                {hours} {t('quote.hours.unit', 'hrs')}
-              </Badge>
             </div>
-            <div className="px-2">
-              <input
-                type="range"
-                className="form-range custom-range"
-                min="5"
-                max="200"
-                step="5"
-                value={hours}
-                onChange={(e) => setHours(Number(e.target.value))}
-                style={{ height: '8px' }}
-              />
-              <div className="d-flex justify-content-between text-muted small mt-2 px-1">
-                <span>5h</span>
-                <span>200h+</span>
-              </div>
-            </div>
+          </fieldset>
 
-            <div className="mt-4 p-3 rounded-3 card border border-soft text-start shadow-sm transition-all">
-              <div className="d-flex align-items-center mb-2">
-                <span className="me-2 fs-5">💡</span>
-                <span className="text-muted small fw-bold text-uppercase">
-                  {t('quote.exampleTitle', 'Estimated Scope Example')}
-                </span>
-              </div>
-              <p className="mb-0 small text-muted lh-base">
-                {t(`quote.examples.${projectType}.${hours <= 15 ? 'small' : hours <= 40 ? 'medium' : 'large'}`)}
-              </p>
+          <div className="quote-hours">
+            <div>
+              <label htmlFor="quote-hours">{t('quote.hours.label')}</label>
+              <output htmlFor="quote-hours">{hours} {hoursUnit}</output>
+            </div>
+            <input
+              id="quote-hours"
+              type="range"
+              min="5"
+              max="200"
+              step="5"
+              value={hours}
+              onChange={(event) => setHours(Number(event.target.value))}
+            />
+            <div className="quote-hours__limits" aria-hidden="true">
+              <span>5 h</span><span>200 h+</span>
             </div>
           </div>
 
-          <div className="mt-5 p-4 p-md-5 rounded-4 bg-primary bg-opacity-10 border border-primary border-opacity-25 position-relative overflow-hidden">
-            <div className="text-center position-relative z-1">
-              <p className="text-uppercase text-primary small fw-bold mb-2">{t('quote.result.title')}</p>
-              <div className="display-3 fw-bold mb-2">
-                €{estimatedCost.toLocaleString()}
-              </div>
-              <p className="text-muted small mb-4">{t('quote.result.disclaimer')}</p>
-
-              <Button
-                as={HashLink}
-                to="#contact"
-                smooth
-                variant="primary"
-                size="lg"
-                onClick={() => {
-                  const projectTypeName = t(`quote.projectType.${projectType}`, projectType);
-                  const prefillIntro = t('quote.prefillIntro', 'Hola, he calculado una estimación en la web para:');
-                  const hoursUnit = t('quote.hours.unit', 'h');
-                  const msg = `${prefillIntro} ${projectTypeName} (~${hours} ${hoursUnit}, aprox. €${estimatedCost.toLocaleString()}). Me gustaría recibir más información y analizar mi proyecto.`;
-                  window.dispatchEvent(new CustomEvent('prefill-contact', { detail: { message: msg } }));
-                }}
-                className="w-100 py-3 rounded-pill fw-bold shadow-lg mt-2 transition-transform hover-scale-105"
-                style={{ transition: 'transform 0.2s ease', maxWidth: '300px' }}
-              >
-                {t('quote.cta', 'Discuss This Project')}
-              </Button>
-            </div>
+          <div className="quote-example">
+            <h3>{t('quote.exampleTitle', 'Estimated Scope Example')}</h3>
+            <p>{t(`quote.examples.${projectType.id}.${exampleSize}`)}</p>
           </div>
-        </GlassContainer>
-      </Col>
-    </Row>
+        </div>
+
+        <div className="quote-result">
+          <h3>{t('quote.result.title')}</h3>
+          <p className="quote-result__total" aria-live="polite">{estimatedCost}</p>
+          <p className="quote-result__note">{t('quote.result.disclaimer')}</p>
+          <HashLink to="#contact" onClick={prefillContact} className="editorial-button editorial-button--light">
+            {t('quote.cta', 'Discuss This Project')} <span aria-hidden="true">→</span>
+          </HashLink>
+        </div>
+      </div>
+    </>
   );
-};
-
-export default QuoteCalculator;
+}

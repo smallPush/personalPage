@@ -8,7 +8,6 @@ import ContactForm from '../components/ContactForm';
 import { useTranslation } from 'react-i18next';
 import { useLocation } from 'react-router-dom';
 import { getContactContext } from '../config/contact';
-import GlassContainer from '../components/GlassContainer';
 import useSeo from '../utils/useSeo';
 
 function Home() {
@@ -19,37 +18,39 @@ function Home() {
         t('seo.home.title', 'SmallPush - CiviCRM & Drupal Experts'),
         t('seo.home.description', 'Expert CiviCRM and Drupal Solutions for NGOs and Companies.'),
         {
-            image: '/logo.png',
+            image: '/images/consulting-team.webp',
             url: globalThis.location ? new URL('/', globalThis.location.origin).href : undefined,
             keywords: t('seo.home.keywords', 'civicrm, drupal, software, development, smallpush, ngo')
         }
     );
 
     return (
-        <div className="container px-4 px-lg-5 home-page">
+        <div className="page-wrap editorial-page home-page">
             <Hero />
-            <section id="about" className="py-5">
+            <section id="about" className="editorial-section">
                 <About />
             </section>
-            <section id="services" className="py-5">
+            <section id="services" className="editorial-section">
                 <Services />
-                <GlassContainer className="mx-auto mt-4 p-4 p-md-5" style={{ maxWidth: '850px' }}>
-                    <h2 className="h4 mb-4">{t('project.title')}</h2>
-                    <dl className="row mb-2">
+                <div className="editorial-card editorial-split project-panel">
+                    <div>
+                        <h2 className="editorial-heading">{t('project.title')}</h2>
+                        <a href="https://github.com/smallPush/civicrm_drupal" className="fw-semibold">{t('project.link')}</a>
+                    </div>
+                    <dl className="project-details">
                         {['goal', 'implementation', 'result'].map((step) => (
                             <React.Fragment key={step}>
-                                <dt className="col-md-3">{t(`project.${step}.label`)}</dt>
-                                <dd className="col-md-9 mb-3">{t(`project.${step}.text`)}</dd>
+                                <dt>{t(`project.${step}.label`)}</dt>
+                                <dd>{t(`project.${step}.text`)}</dd>
                             </React.Fragment>
                         ))}
                     </dl>
-                    <a href="https://github.com/smallPush/civicrm_drupal" className="fw-semibold">{t('project.link')}</a>
-                </GlassContainer>
+                </div>
             </section>
-            <section id="quote" className="py-5">
+            <section id="quote" className="editorial-section">
                 <QuoteCalculator />
             </section>
-            <section id="contact" className="py-5">
+            <section id="contact" className="editorial-section">
                 <ContactForm {...getContactContext(search)} />
             </section>
         </div>

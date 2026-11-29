@@ -23,20 +23,20 @@ export default function DonorFunnel() {
   );
 
   return (
-    <div className="donor-page">
-      <section className="donor-wrap donor-hero" aria-labelledby="donor-title">
+    <div className="editorial-page donor-page">
+      <section className="page-wrap editorial-hero" aria-labelledby="donor-title">
         <div className="donor-hero__copy">
-          <h1 id="donor-title" className="donor-hero__title">
+          <h1 id="donor-title" className="editorial-title">
             {t('donorFunnel.hero.title')}{' '}
             <em>{t('donorFunnel.hero.accent')}</em>
           </h1>
-          <p className="donor-hero__subtitle">{t('donorFunnel.hero.subtitle')}</p>
-          <div className="donor-hero__actions">
-            <HashLink to={contactUrl} className="donor-button donor-button--primary">
+          <p className="editorial-intro">{t('donorFunnel.hero.subtitle')}</p>
+          <div className="editorial-actions">
+            <HashLink to={contactUrl} className="editorial-button editorial-button--primary">
               {t('donorFunnel.hero.primaryCta')}
               <span aria-hidden="true">→</span>
             </HashLink>
-            <a href="#donor-journey" className="donor-button donor-button--text">
+            <a href="#donor-journey" className="editorial-button editorial-button--text">
               {t('donorFunnel.hero.secondaryCta')}
               <span aria-hidden="true">↓</span>
             </a>
@@ -45,7 +45,7 @@ export default function DonorFunnel() {
 
         <figure className="donor-hero__visual">
           <img
-            className="donor-hero__image"
+            className="editorial-photo"
             src={heroImage}
             srcSet={`/images/donor-team-small.webp 720w, ${heroImage} 1280w`}
             sizes="(min-width: 1280px) 600px, (min-width: 900px) 48vw, calc(100vw - 40px)"
@@ -66,15 +66,15 @@ export default function DonorFunnel() {
         </figure>
       </section>
 
-      <section id="donor-journey" className="donor-wrap donor-journey" aria-labelledby="donor-journey-title">
-        <div className="donor-section-heading">
-          <h2 id="donor-journey-title">{t('donorFunnel.journey.title')}</h2>
-          <p>{t('donorFunnel.journey.intro')}</p>
+      <section id="donor-journey" className="page-wrap editorial-section" aria-labelledby="donor-journey-title">
+        <div>
+          <h2 id="donor-journey-title" className="editorial-heading">{t('donorFunnel.journey.title')}</h2>
+          <p className="editorial-lead">{t('donorFunnel.journey.intro')}</p>
         </div>
-        <ol className="donor-steps" role="list">
+        <ol className="editorial-steps editorial-grid editorial-grid--four" role="list">
           {phases.map((phase, index) => (
-            <li key={phase} className="donor-step">
-              <span className="donor-step__number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+            <li key={phase} className={`editorial-card editorial-step${index === 3 ? ' editorial-card--accent' : ''}`}>
+              <span className="editorial-index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
               <h3>{t(`donorFunnel.journey.${phase}.title`)}</h3>
               <p>{t(`donorFunnel.journey.${phase}.desc`)}</p>
             </li>
@@ -82,10 +82,10 @@ export default function DonorFunnel() {
         </ol>
       </section>
 
-      <section className="donor-wrap donor-technology" aria-labelledby="donor-technology-title">
-        <div className="donor-section-heading">
-          <h2 id="donor-technology-title">{t('donorFunnel.ecosystem.title')}</h2>
-          <p>{t('donorFunnel.ecosystem.intro')}</p>
+      <section className="page-wrap editorial-section editorial-split" aria-labelledby="donor-technology-title">
+        <div>
+          <h2 id="donor-technology-title" className="editorial-heading">{t('donorFunnel.ecosystem.title')}</h2>
+          <p className="editorial-lead">{t('donorFunnel.ecosystem.intro')}</p>
         </div>
         <dl className="donor-technology__list">
           {technologies.map((technology) => (
@@ -97,13 +97,13 @@ export default function DonorFunnel() {
         </dl>
       </section>
 
-      <section className="donor-wrap donor-contact" aria-labelledby="donor-contact-title">
-        <div className="donor-contact__panel">
+      <section className="page-wrap donor-contact" aria-labelledby="donor-contact-title">
+        <div className="editorial-callout">
           <div>
-            <h2 id="donor-contact-title">{t('donorFunnel.cta.title')}</h2>
-            <p>{t('donorFunnel.cta.text')}</p>
+            <h2 id="donor-contact-title" className="editorial-heading">{t('donorFunnel.cta.title')}</h2>
+            <p className="editorial-lead">{t('donorFunnel.cta.text')}</p>
           </div>
-          <HashLink to={contactUrl} className="donor-button donor-button--light">
+          <HashLink to={contactUrl} className="editorial-button editorial-button--light">
             {t('donorFunnel.cta.button')}
             <span aria-hidden="true">→</span>
           </HashLink>

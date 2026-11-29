@@ -22,7 +22,7 @@ describe('Hero Component', () => {
 
   it('renders the main title', () => {
     renderHero();
-    const titleElement = screen.getByRole('heading', { level: 1, name: 'hero.title' });
+    const titleElement = screen.getByRole('heading', { level: 1, name: 'hero.title hero.accent' });
     expect(titleElement).toBeInTheDocument();
   });
 
@@ -34,15 +34,15 @@ describe('Hero Component', () => {
 
   it('renders the call-to-action button with translation key and correct link', () => {
     renderHero();
-    const buttonElement = screen.getByRole('button', { name: 'hero.cta' });
+    const buttonElement = screen.getByRole('link', { name: 'hero.cta' });
     expect(buttonElement).toBeInTheDocument();
     expect(buttonElement).toHaveAttribute('href', '/#contact');
   });
 
   it('renders the image with correct alt text and source', () => {
     renderHero();
-    const imageElement = screen.getByRole('img', { name: 'SmallPush Icon' });
+    const imageElement = screen.getByRole('img', { name: 'hero.imageAlt' });
     expect(imageElement).toBeInTheDocument();
-    expect(imageElement).toHaveAttribute('src', '/logo-alt.svg');
+    expect(imageElement).toHaveAttribute('src', '/images/consulting-team.webp');
   });
 });

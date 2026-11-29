@@ -11,6 +11,7 @@ import { NAV_LINKS } from '../config/navigation';
 const Navigation = () => {
   const { t } = useTranslation();
   const location = useLocation();
+  const pathname = location.pathname.replace(/\/+$/, '') || '/';
   const [expanded, setExpanded] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -62,7 +63,7 @@ const Navigation = () => {
         <Navbar.Collapse id="basic-navbar-nav" className="mt-2 mt-xxl-0">
           <Nav className="ms-auto align-items-xxl-center gap-1" onSelect={() => setExpanded(false)}>
             {NAV_LINKS.map((link, index) => {
-              const isActive = link.isActive(location);
+              const isActive = link.isActive({ ...location, pathname });
               const className = `nav-menu-link px-2 py-2 rounded-3 ${isActive ? 'nav-menu-link-active' : ''}`;
 
               const label = link.fallback

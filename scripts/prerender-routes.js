@@ -34,7 +34,10 @@ function readSpanishNotice(notice) {
 }
 
 const staticRouteMeta = {
-  '/': spanish.seo.home,
+  '/': {
+    ...spanish.seo.home,
+    image: `${BASE_URL}/images/consulting-team.webp`,
+  },
   '/donor-funnel': {
     ...spanish.donorFunnel.seo,
     image: `${BASE_URL}/images/donor-team.webp`,

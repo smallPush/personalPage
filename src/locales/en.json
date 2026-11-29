@@ -17,15 +17,17 @@
         "contact": "Contact"
     },
     "hero": {
-        "title": "CiviCRM for nonprofits and foundations",
+        "title": "CiviCRM",
         "subtitle": "Manage members, donations and events in one place. We integrate Bizum, Redsys and SEPA and help you automate Spain’s Modelo 182 reporting.",
-        "cta": "Request a free 30-minute consultation",
+        "cta": "Free 30-minute consultation",
         "needs": {
             "memberships": "Manage members and dues",
             "payments": "Accept donations with Bizum and Redsys",
             "modelo182": "Prepare Modelo 182 reporting"
         },
-        "foundations": "Consulting for foundations in Barcelona"
+        "foundations": "Consulting for foundations in Barcelona",
+        "accent": "for nonprofits and foundations",
+        "imageAlt": "Two people review a laptop and several documents at a work table."
     },
     "about": {
         "title": "Why SmallPush",
@@ -139,7 +141,8 @@
                 "large": "Orchestration of advanced agents (LLMs) to automate complex processes in the CRM."
             }
         },
-        "prefillIntro": "Hello, I calculated an estimate on the website for:"
+        "prefillIntro": "Hello, I calculated an estimate on the website for:",
+        "prefillMessage": "{{intro}} {{name}} (~{{hours}} {{hoursUnit}}, approx. {{estimatedCost}}). I’d like to learn more and discuss my project."
     },
     "footer": {
         "rights": "All rights reserved.",
@@ -185,7 +188,6 @@
         "clearFilter": "Clear filter",
         "searchTagsPlaceholder": "Search tags...",
         "cta": {
-            "badge": "Specialized Support for Nonprofits",
             "title": "Need help implementing this in your organization?",
             "text": "At SmallPush, we help configure CiviCRM, payment gateways, and tax workflows. Request a free 30-minute consultation.",
             "button": "Request Free Consultation",
@@ -220,11 +222,11 @@
             "description": "Landing page, attendee registration, attendance tracking and payments for nonprofit events."
         },
         "hero": {
-            "badge": "Events with registration, attendance and payments",
-            "title": "Turn your events into an organized acquisition and follow-up system",
+            "title": "Events connected",
             "subtitle": "We build an event landing page connected to your CRM so you can promote activities, register attendees, collect tickets or donations, and know who actually attended.",
             "primaryCta": "Design my event funnel",
-            "secondaryCta": "See how it works"
+            "secondaryCta": "See how it works",
+            "accent": "to your CRM"
         },
         "snapshot": {
             "label": "Operations dashboard",
@@ -353,10 +355,10 @@
             "description": "Centralize member management, donations, and tax models for your foundation with CiviCRM."
         },
         "hero": {
-            "badge": "Exclusive for Foundations",
-            "title": "Empower your Foundation in Barcelona with CiviCRM",
+            "title": "CiviCRM for foundations",
             "subtitle": "Centralized member management, SEPA direct debits, automated Tax Model 182, and donation certificates in a single platform.",
-            "primaryCta": "Integrate CiviCRM"
+            "primaryCta": "Integrate CiviCRM",
+            "accent": "in Barcelona"
         },
         "value": {
             "socios": {

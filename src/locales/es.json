@@ -17,15 +17,17 @@
         "contact": "Contacto"
     },
     "hero": {
-        "title": "CiviCRM para ONG y fundaciones",
+        "title": "CiviCRM",
         "subtitle": "Centraliza la gestión de socios, donaciones y eventos. Integramos Bizum, Redsys y SEPA y te ayudamos a automatizar el Modelo 182.",
-        "cta": "Solicitar diagnóstico gratuito de 30 min",
+        "cta": "Diagnóstico gratuito · 30 min",
         "needs": {
             "memberships": "Gestionar socios y cuotas",
             "payments": "Recibir donaciones con Bizum y Redsys",
             "modelo182": "Preparar el Modelo 182"
         },
-        "foundations": "Consultoría para fundaciones en Barcelona"
+        "foundations": "Consultoría para fundaciones en Barcelona",
+        "accent": "para ONG y fundaciones",
+        "imageAlt": "Dos personas revisan un portátil y varios documentos en una mesa de trabajo."
     },
     "about": {
         "title": "Por qué SmallPush",
@@ -139,7 +141,8 @@
                 "large": "Orquestación de agentes avanzados (LLMs) para automatizar procesos complejos en el CRM."
             }
         },
-        "prefillIntro": "Hola, he calculado una estimación en la web para:"
+        "prefillIntro": "Hola, he calculado una estimación en la web para:",
+        "prefillMessage": "{{intro}} {{name}} (~{{hours}} {{hoursUnit}}, aprox. {{estimatedCost}}). Me gustaría recibir más información y analizar mi proyecto."
     },
     "footer": {
         "rights": "Todos los derechos reservados.",
@@ -185,7 +188,6 @@
         "clearFilter": "Limpiar filtro",
         "searchTagsPlaceholder": "Buscar etiquetas...",
         "cta": {
-            "badge": "Soporte Especializado para ONGs",
             "title": "¿Necesitas implantar esto en tu entidad?",
             "text": "En SmallPush te ayudamos a configurar tu CiviCRM, pasarelas de pago y modelos fiscales. Solicita una sesión de diagnóstico gratuita de 30 minutos.",
             "button": "Solicitar diagnóstico gratuito",
@@ -220,11 +222,11 @@
             "description": "Landing, registro de asistentes, control de asistencia y pagos para eventos de organizaciones sin ánimo de lucro."
         },
         "hero": {
-            "badge": "Eventos con registro, asistencia y pagos",
-            "title": "Convierte tus eventos en un sistema ordenado de captación y seguimiento",
+            "title": "Eventos conectados",
             "subtitle": "Creamos una landing de evento conectada con tu CRM para promocionar actividades, registrar inscripciones, cobrar entradas o donativos y saber quién asistió realmente.",
             "primaryCta": "Diseñar mi funnel de eventos",
-            "secondaryCta": "Ver cómo funciona"
+            "secondaryCta": "Ver cómo funciona",
+            "accent": "con tu CRM"
         },
         "snapshot": {
             "label": "Panel operativo",
@@ -353,10 +355,10 @@
             "description": "Centraliza la gestión de socios, donativos y modelos fiscales de tu fundación con CiviCRM."
         },
         "hero": {
-            "badge": "Exclusivo para Fundaciones",
-            "title": "Potencia tu Fundación en Barcelona con CiviCRM",
+            "title": "CiviCRM para fundaciones",
             "subtitle": "Gestión centralizada de socios, cobro de cuotas SEPA, automatización del Modelo 182 y certificados de donación en una única plataforma.",
-            "primaryCta": "Integrar CiviCRM"
+            "primaryCta": "Integrar CiviCRM",
+            "accent": "en Barcelona"
         },
         "value": {
             "socios": {

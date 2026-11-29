@@ -1,71 +1,50 @@
-import React, { useMemo, useState } from 'react';
-import { Row, Col, Collapse, Badge } from 'react-bootstrap';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import GlassContainer from './GlassContainer';
-import useScrollReveal from '../hooks/useScrollReveal';
 
-const Services = () => {
+const services = [
+  ['civi', 'fa-address-book'],
+  ['drupal', 'fa-code'],
+  ['payment', 'fa-credit-card'],
+  ['fiscal', 'fa-file-invoice'],
+  ['ads', 'fa-chart-line'],
+  ['ai', 'fa-wand-magic-sparkles'],
+];
+
+export default function Services() {
   const { t } = useTranslation();
-
-  const services = useMemo(() => [
-    { title: t('services.civi.title'), text: t('services.civi.text'), details: t('services.civi.details'), icon: '📊' },
-    { title: t('services.drupal.title'), text: t('services.drupal.text'), details: t('services.drupal.details'), icon: '💧' },
-    { title: t('services.payment.title'), text: t('services.payment.text'), details: t('services.payment.details'), icon: '💳' },
-    { title: t('services.fiscal.title'), text: t('services.fiscal.text'), details: t('services.fiscal.details'), icon: '🧾' },
-    { title: t('services.ads.title'), text: t('services.ads.text'), details: t('services.ads.details'), icon: '📈' },
-    { title: t('services.ai.title'), text: t('services.ai.text'), details: t('services.ai.details'), icon: '🤖' }
-  ], [t]);
-
-  const [expandedIndex, setExpandedIndex] = useState(null);
-
-  const toggleService = (index) => {
-    setExpandedIndex(expandedIndex === index ? null : index);
-  };
-
-  const sectionRef = useScrollReveal();
+  const [expanded, setExpanded] = useState(null);
 
   return (
-    <div ref={sectionRef} className="reveal-hidden">
-      <h2 className="text-fluid-lg text-center mb-5">{t('services.title')}</h2>
-      <Row className="g-4">
-        {services.map((service, index) => {
-          const isExpanded = expandedIndex === index;
+    <>
+      <h2 className="editorial-heading mb-4">{t('services.title')}</h2>
+      <div className="editorial-grid editorial-grid--three">
+        {services.map(([id, icon]) => {
+          const isExpanded = expanded === id;
+          const detailsId = `service-${id}-details`;
+          const title = t(`services.${id}.title`);
           return (
-            <Col md={6} lg={4} key={index}>
-              <GlassContainer 
-                className={`service-card h-100 p-4 d-flex flex-column align-items-center text-center transition-all ${isExpanded ? 'service-card-expanded shadow-lg border-primary bg-primary bg-opacity-10' : ''}`}
-                onClick={() => toggleService(index)}
-                style={{ cursor: 'pointer', transform: isExpanded ? 'translateY(-5px)' : 'none' }}
+            <div className={`editorial-card service-card${isExpanded ? ' editorial-card--accent' : ''}`} key={id}>
+              <i className={`editorial-icon fa-solid ${icon}`} aria-hidden="true" />
+              <h3>{title}</h3>
+              <p>{t(`services.${id}.text`)}</p>
+              <div id={detailsId} className="service-card__details" hidden={!isExpanded}>
+                <p>{t(`services.${id}.details`)}</p>
+              </div>
+              <button
+                type="button"
+                className="service-card__toggle"
+                aria-expanded={isExpanded}
+                aria-controls={detailsId}
+                aria-label={`${t(isExpanded ? 'services.collapse' : 'services.expand')} · ${title}`}
+                onClick={() => setExpanded(isExpanded ? null : id)}
               >
-                <div className="service-icon fs-2 mb-3" aria-hidden="true">{service.icon}</div>
-                <h4 className={`mb-3 transition-all ${isExpanded ? 'text-primary' : ''}`}>{service.title}</h4>
-                <p className="small mb-0 text-muted">
-                  {service.text}
-                </p>
-                
-                <Collapse in={isExpanded}>
-                  <div className="mt-3 text-start w-100">
-                    <hr className="opacity-25 my-3 border-primary" />
-                    <p className="mb-0 fs-6 fw-medium">{service.details}</p>
-                  </div>
-                </Collapse>
-
-                <div className="mt-auto pt-4">
-                  <span
-                    className={`btn btn-sm rounded-pill px-3 py-2 fw-semibold transition-all ${
-                      isExpanded ? 'btn-primary' : 'btn-outline-primary'
-                    }`}
-                  >
-                    {isExpanded ? `${t('services.collapse')} ▲` : `${t('services.expand')} ▼`}
-                  </span>
-                </div>
-              </GlassContainer>
-            </Col>
+                {t(isExpanded ? 'services.collapse' : 'services.expand')}
+                <span aria-hidden="true">{isExpanded ? '−' : '+'}</span>
+              </button>
+            </div>
           );
         })}
-      </Row>
-    </div>
+      </div>
+    </>
   );
-};
-
-export default Services;
+}

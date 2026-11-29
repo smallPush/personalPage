@@ -1,6 +1,7 @@
-import React, { useEffect } from 'react';
+import { useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 import Notices from '../components/Notices';
+import './News.css';
 
 function News({ initialPosts }) {
     const { id } = useParams();
@@ -10,7 +11,7 @@ function News({ initialPosts }) {
     }, [id]);
 
     return (
-        <div className="container px-4 px-lg-5" style={{ paddingTop: '100px', paddingBottom: '100px' }}>
+        <div className={`page-wrap editorial-page${id ? ' news-page--article' : ''}`}>
             <Notices singleNoticeId={id} initialPosts={initialPosts} />
         </div>
     );

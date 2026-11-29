@@ -94,7 +94,7 @@
 }
 
 .cookie-modal {
-    background: #1a1e26;
+    background: var(--site-paper);
     padding: 2.5rem;
     border-radius: 24px;
     max-width: 500px;
@@ -102,17 +102,16 @@
     max-height: calc(100dvh - 2rem);
     overflow-y: auto;
     box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    border: 1px solid var(--site-line);
 }
 
 .cookie-modal h2 {
     margin-top: 0;
-    color: #fff;
-    font-weight: 700;
+    color: var(--site-ink);
 }
 
 .cookie-modal p {
-    color: #E2E8F0;
+    color: var(--site-muted);
 }
 
 .cookie-setting-item {
@@ -121,7 +120,7 @@
     gap: 0.5rem;
     margin: 1.5rem 0;
     padding-bottom: 1rem;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    border-bottom: 1px solid var(--site-line);
 }
 
 .cookie-setting-header {
@@ -132,13 +131,13 @@
 
 .cookie-setting-header label {
     font-weight: 600;
-    color: #FFFFFF;
+    color: var(--site-ink);
 }
 
 .cookie-setting-item p {
     margin: 0;
     font-size: 0.85rem;
-    color: #CBD5E1;
+    color: var(--site-muted);
 }
 
 .switch {
@@ -161,7 +160,7 @@
     left: 0;
     right: 0;
     bottom: 0;
-    background-color: rgba(255, 255, 255, 0.1);
+    background-color: var(--contact-field-border);
     transition: .4s;
     border-radius: 24px;
 }
@@ -191,7 +190,7 @@ input:checked+.slider:before {
 }
 
 input:disabled+.slider {
-    background-color: rgba(255, 255, 255, 0.05);
+    opacity: 0.7;
     cursor: not-allowed;
 }
 

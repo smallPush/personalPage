@@ -64,7 +64,7 @@ describe('Notices Component', () => {
     await act(async () => {
       renderNotices({ singleNoticeId: id });
     });
-    expect(screen.getByRole('button', { name: `notices.cta.${topic}` })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: `notices.cta.${topic}` })).toHaveAttribute(
       'href', `/?tema=${topic}&origen=%2Fnews%2F${id}#contact`,
     );
   });
