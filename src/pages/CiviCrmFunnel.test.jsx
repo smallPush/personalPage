@@ -54,7 +54,7 @@ describe('CiviCrmFunnel Page', () => {
   });
 
   it('submits form successfully', async () => {
-    fetch.mockResolvedValueOnce({ ok: true });
+    fetch.mockResolvedValueOnce(Response.json({ next: 'https://formspree.io/thanks' }));
     renderComponent('/fundaciones-barcelona?cid=1234&cs=private-checksum');
 
     fireEvent.change(screen.getByLabelText('civiFunnelBcn.form.foundationName'), {

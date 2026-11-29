@@ -156,7 +156,7 @@
         "message": "Mensaje",
         "submit": "Enviar Mensaje",
         "success": "¡Mensaje enviado con éxito!",
-        "error": "Hubo un error al enviar el mensaje. Por favor, inténtalo de nuevo.",
+        "error": "No se pudo enviar la solicitud. Revisa los campos o escríbenos por correo.",
         "topicLabel": "Tema de la consulta",
         "topics": {
             "memberships": "Gestión de socios y cuotas",
@@ -168,7 +168,9 @@
         },
         "sending": "Enviando…",
         "emailAlternative": "También puedes escribir a",
-        "rateLimit": "Hay demasiados envíos en este momento. Espera un minuto y vuelve a intentarlo."
+        "rateLimit": "Hay demasiados envíos en este momento. Espera un minuto y vuelve a intentarlo.",
+        "unavailable": "El formulario no está disponible ahora mismo. Puedes enviarnos tu consulta por correo.",
+        "unconfirmed": "No pudimos confirmar el envío. Conservamos tu mensaje en el formulario para que puedas copiarlo o intentarlo de nuevo."
     },
     "notices": {
         "title": "Noticias",
@@ -193,10 +195,10 @@
     },
     "cookies": {
         "banner": {
-            "text": "Utilizamos cookies para mejorar su experiencia y analizar nuestro tráfico. Por favor, elija sus preferencias.",
+            "text": "Usamos cookies necesarias y, si lo permites, cookies de analítica.",
             "acceptAll": "Aceptar todas",
             "rejectAll": "Rechazar todas",
-            "settings": "Configuración de cookies"
+            "settings": "Configurar"
         },
         "settings": {
             "title": "Configuración de cookies",

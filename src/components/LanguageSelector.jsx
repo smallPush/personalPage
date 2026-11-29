@@ -10,19 +10,19 @@ const LanguageSelector = () => {
     return (
         <div className="language-selector d-flex p-1 rounded-pill">
             <button
-                className={`btn btn-sm rounded-pill px-3 transition-smooth ${i18n.language === 'en' ? 'bg-primary text-white shadow-sm' : 'border-0 opacity-75'}`}
+                className={`btn btn-sm rounded-pill px-2 ${i18n.language.startsWith('en') ? 'bg-primary text-white' : 'border-0'}`}
                 onClick={() => changeLanguage('en')}
             >
                 EN
             </button>
             <button
-                className={`btn btn-sm rounded-pill px-3 transition-smooth ${i18n.language === 'es' || i18n.language.startsWith('es') ? 'bg-primary text-white shadow-sm' : 'border-0 opacity-75'}`}
+                className={`btn btn-sm rounded-pill px-2 ${i18n.language.startsWith('es') ? 'bg-primary text-white' : 'border-0'}`}
                 onClick={() => changeLanguage('es')}
             >
                 ES
             </button>
             <button
-                className={`btn btn-sm rounded-pill px-3 transition-smooth ${i18n.language === 'ca' || i18n.language.startsWith('ca') ? 'bg-primary text-white shadow-sm' : 'border-0 opacity-75'}`}
+                className={`btn btn-sm rounded-pill px-2 ${i18n.language.startsWith('ca') ? 'bg-primary text-white' : 'border-0'}`}
                 onClick={() => changeLanguage('ca')}
             >
                 CA

@@ -31,7 +31,7 @@ describe('ContactForm', () => {
   });
 
   it('sends the guide topic and source with the first submit and resets on success', async () => {
-    fetch.mockResolvedValueOnce({ ok: true });
+    fetch.mockResolvedValueOnce(Response.json({ next: 'https://formspree.io/thanks' }));
     localStorage.setItem(COOKIE_CONSENT_KEY, JSON.stringify({ analytics: true }));
     const source = '/news/civicrm-modelo-182-guia-fiscal';
     render(<ContactForm topic="modelo182" source={source} />);
@@ -81,5 +81,17 @@ describe('ContactForm', () => {
       window.dispatchEvent(new CustomEvent('prefill-contact', { detail: { message: 'Estimate: 25 hours' } }));
     });
     expect(screen.getByLabelText('contact.message')).toHaveValue('Estimate: 25 hours');
+  });
+
+  it('keeps the draft and the email link when a server response cannot confirm the submission', async () => {
+    fetch.mockResolvedValueOnce(new Response('<html>Service maintenance</html>', { status: 200 }));
+    render(<ContactForm />);
+    const { message } = fillForm();
+
+    fireEvent.click(screen.getByRole('button', { name: 'contact.submit' }));
+    expect(await screen.findByText('contact.unconfirmed')).toBeInTheDocument();
+    expect(message).toHaveValue('Help with quarterly reporting');
+    expect(screen.getByRole('link', { name: 'info@smallpush.org' })).toHaveAttribute('href', 'mailto:info@smallpush.org');
+    expect(window.gtag).not.toHaveBeenCalled();
   });
 });

@@ -12,6 +12,7 @@
   --surface: #FFFFFF;
   --surface-muted: #FAFAFA;
   --border-soft: #E4E4E7; /* Zinc 200 */
+  --contact-field-border: #788496;
   --accent-glow: rgba(0, 85, 255, 0.15);
   --glass-bg: rgba(255, 255, 255, 0.95);
   --glass-border: rgba(9, 9, 11, 0.05);
@@ -56,6 +57,7 @@ section[id] {
   --surface: #09090B; /* Zinc 950 */
   --surface-muted: #000000; /* Pure black */
   --border-soft: #27272A; /* Zinc 800 */
+  --contact-field-border: #718096;
   --glass-bg: rgba(9, 9, 11, 0.85);
   --glass-border: rgba(255, 255, 255, 0.05);
   --glass-stroke: rgba(255, 255, 255, 0.1);
@@ -355,7 +357,12 @@ a:hover {
   background: rgba(59, 130, 246, 0.22) !important;
 }
 
-@media (max-width: 991.98px) {
+.language-selector .btn {
+  min-width: 2.25rem;
+  min-height: 2.25rem;
+}
+
+@media (max-width: 1399.98px) {
   .site-navbar .navbar-collapse {
     background: var(--surface);
     border: 1px solid var(--border-soft);
@@ -363,12 +370,20 @@ a:hover {
     padding: 1.25rem 1rem;
     margin-top: 0.75rem;
     box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.15);
+    max-height: calc(100dvh - 5.5rem);
+    overflow-y: auto;
   }
 
   .nav-utilities-wrapper {
     border-top: 1px solid var(--border-soft);
     padding-top: 1rem !important;
     margin-top: 0.75rem !important;
+  }
+}
+
+@media (min-width: 1400px) {
+  .site-navbar .nav-menu-link {
+    white-space: nowrap;
   }
 }
 
@@ -447,6 +462,43 @@ a:hover {
   background-color: var(--surface);
   border: 1px solid var(--border-soft);
   color: var(--bs-body-color);
+}
+
+.contact-panel {
+  padding: clamp(1.125rem, 4vw, 3rem);
+  border: 1px solid var(--border-soft);
+  border-radius: 1rem;
+  background: var(--surface);
+  box-shadow: 0 10px 36px -20px rgba(9, 9, 11, 0.3);
+}
+
+.contact-panel .form-control {
+  min-height: 3rem;
+  padding: 0.75rem 0.875rem;
+  border-color: var(--contact-field-border);
+}
+
+.contact-panel .form-control:focus {
+  color: var(--bs-body-color);
+  background-color: var(--surface);
+}
+
+.contact-topic {
+  border-inline-start: 3px solid var(--brand-primary);
+  background: var(--surface-muted);
+  padding: 0.625rem 0.75rem;
+  overflow-wrap: anywhere;
+}
+
+.contact-alternative {
+  margin: 1rem 0 0;
+  color: var(--bs-body-color);
+  text-align: center;
+}
+
+.contact-alternative a {
+  display: inline-block;
+  padding-block: 0.375rem;
 }
 
 /* Accessible Focus States */

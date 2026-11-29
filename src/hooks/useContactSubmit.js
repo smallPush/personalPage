@@ -29,11 +29,15 @@ export default function useContactSubmit({ source = '/', topic = '' } = {}) {
         if (pending.current) return false;
 
         if (!formAction) {
-            setStatus('error');
+            setStatus('unavailable');
             return false;
         }
 
         const formData = new FormData(event.currentTarget);
+        if (formData.get('_gotcha')) {
+            setStatus('unconfirmed');
+            return false;
+        }
         formData.set('contact_origin', source);
         if (topic) formData.set('contact_topic', topic);
 
@@ -41,27 +45,46 @@ export default function useContactSubmit({ source = '/', topic = '' } = {}) {
         setIsSubmitting(true);
         setStatus('');
 
+        const controller = new AbortController();
+        const timeout = setTimeout(() => controller.abort(), 15000);
+
         try {
             const response = await fetch(formAction, {
                 method: 'POST',
                 headers: { Accept: 'application/json' },
                 body: formData,
                 redirect: 'error',
-                signal: AbortSignal.timeout(15000),
+                signal: controller.signal,
             });
 
-            if (!response.ok) {
-                setStatus(response.status === 429 ? 'rateLimit' : 'error');
+            if (response.status === 429) {
+                setStatus('rateLimit');
+                return false;
+            }
+
+            const result = await response.json().catch(() => null);
+            const errors = Array.isArray(result?.errors) ? result.errors : [];
+            if (!response.ok || result?.error || errors.length) {
+                const unavailable = [403, 404].includes(response.status) || errors.some((error) =>
+                    ['INACTIVE', 'FORM_NOT_FOUND', 'PROJECT_NOT_FOUND'].includes(error?.code),
+                );
+                setStatus(unavailable ? 'unavailable' : 'error');
+                return false;
+            }
+
+            if (typeof result?.next !== 'string' && result?.ok !== true) {
+                setStatus('unconfirmed');
                 return false;
             }
 
             setStatus('success');
-            if (!formData.get('_gotcha')) trackLead({ source, topic });
+            trackLead({ source, topic });
             return true;
         } catch {
-            setStatus('error');
+            setStatus('unconfirmed');
             return false;
         } finally {
+            clearTimeout(timeout);
             pending.current = false;
             setIsSubmitting(false);
         }

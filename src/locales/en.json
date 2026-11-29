@@ -156,7 +156,7 @@
         "message": "Message",
         "submit": "Send Message",
         "success": "Message sent successfully!",
-        "error": "There was an error sending the message. Please try again.",
+        "error": "Your request could not be sent. Check the form fields or email us directly.",
         "topicLabel": "Inquiry topic",
         "topics": {
             "memberships": "Membership and dues",
@@ -168,7 +168,9 @@
         },
         "sending": "Sending…",
         "emailAlternative": "You can also email",
-        "rateLimit": "There are too many submissions right now. Wait a minute and try again."
+        "rateLimit": "There are too many submissions right now. Wait a minute and try again.",
+        "unavailable": "The form is unavailable right now. You can send your inquiry by email.",
+        "unconfirmed": "We couldn’t confirm your submission. Your message is still in the form so you can copy it or try again."
     },
     "notices": {
         "title": "News",
@@ -193,10 +195,10 @@
     },
     "cookies": {
         "banner": {
-            "text": "We use cookies to enhance your experience and analyze our traffic. Please choose your preferences.",
+            "text": "We use essential cookies and, with your permission, analytics cookies.",
             "acceptAll": "Accept All",
             "rejectAll": "Reject All",
-            "settings": "Cookie Settings"
+            "settings": "Settings"
         },
         "settings": {
             "title": "Cookie Settings",

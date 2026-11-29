@@ -31,7 +31,7 @@ describe('useContactSubmit', () => {
     await act(() => result.current.submitContactForm(event));
     expect(event.preventDefault).toHaveBeenCalled();
     expect(result.current.formAction).toBeUndefined();
-    expect(result.current.status).toBe('error');
+    expect(result.current.status).toBe('unavailable');
     expect(fetch).not.toHaveBeenCalled();
   });
 
@@ -48,7 +48,7 @@ describe('useContactSubmit', () => {
     expect(fetch).toHaveBeenCalledTimes(1);
 
     await act(async () => {
-      finish({ ok: true });
+      finish(Response.json({ next: 'https://formspree.io/thanks' }));
       expect(await first).toBe(true);
     });
     expect(result.current.status).toBe('success');
@@ -60,8 +60,28 @@ describe('useContactSubmit', () => {
     fetch.mockRejectedValueOnce(new Error('Network error'));
     const { result } = renderHook(() => useContactSubmit());
     await act(() => result.current.submitContactForm(submission()));
-    expect(result.current.status).toBe('error');
+    expect(result.current.status).toBe('unconfirmed');
     expect(result.current.isSubmitting).toBe(false);
     expect(window.gtag).not.toHaveBeenCalled();
+  });
+
+  it('shows that an inactive form is unavailable even when the provider responds with HTTP 200', async () => {
+    fetch.mockResolvedValueOnce(Response.json({ errors: [{ code: 'INACTIVE', message: 'Form disabled' }] }));
+    const { result } = renderHook(() => useContactSubmit());
+    await act(() => result.current.submitContactForm(submission()));
+    expect(result.current.status).toBe('unavailable');
+    expect(window.gtag).not.toHaveBeenCalled();
+  });
+
+  it('keeps the draft when an autofilled honeypot would cause a silent discard', async () => {
+    const event = submission();
+    const honeypot = document.createElement('input');
+    honeypot.name = '_gotcha';
+    honeypot.value = 'Autofilled text';
+    event.currentTarget.append(honeypot);
+    const { result } = renderHook(() => useContactSubmit());
+    await act(() => result.current.submitContactForm(event));
+    expect(result.current.status).toBe('unconfirmed');
+    expect(fetch).not.toHaveBeenCalled();
   });
 });

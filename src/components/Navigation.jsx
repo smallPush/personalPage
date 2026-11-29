@@ -35,15 +35,15 @@ const Navigation = () => {
 
   return (
     <Navbar
-      expand="lg"
+      expand="xxl"
       fixed="top"
       expanded={expanded}
       onToggle={(toggle) => setExpanded(toggle)}
       className={`site-navbar navbar-light ${scrolled || expanded ? 'site-navbar-scrolled' : ''}`}
     >
-      <Container fluid="xl" className="px-3 px-lg-4">
+      <Container fluid="xxl" className="px-3 px-xxl-4">
         <LinkContainer to="/">
-          <Navbar.Brand className="d-flex align-items-center me-4" style={{ cursor: 'pointer' }} onClick={() => {
+          <Navbar.Brand className="d-flex align-items-center me-2" style={{ cursor: 'pointer' }} onClick={() => {
             setExpanded(false);
             window.scrollTo(0, 0);
           }}>
@@ -58,12 +58,12 @@ const Navigation = () => {
             <span className="fw-bold tracking-tight">SmallPush</span>
           </Navbar.Brand>
         </LinkContainer>
-        <Navbar.Toggle aria-controls="basic-navbar-nav" className="border-0 shadow-none px-2 py-1" />
-        <Navbar.Collapse id="basic-navbar-nav" className="mt-2 mt-lg-0">
-          <Nav className="ms-auto align-items-lg-center gap-1 gap-lg-2" onSelect={() => setExpanded(false)}>
+        <Navbar.Toggle aria-controls="basic-navbar-nav" className="shadow-none px-2 py-1" />
+        <Navbar.Collapse id="basic-navbar-nav" className="mt-2 mt-xxl-0">
+          <Nav className="ms-auto align-items-xxl-center gap-1" onSelect={() => setExpanded(false)}>
             {NAV_LINKS.map((link, index) => {
               const isActive = link.isActive(location);
-              const className = `nav-menu-link px-3 py-2 rounded-3 ${isActive ? 'nav-menu-link-active' : ''}`;
+              const className = `nav-menu-link px-2 py-2 rounded-3 ${isActive ? 'nav-menu-link-active' : ''}`;
 
               const label = link.fallback
                 ? t(link.labelKey, link.fallback)
@@ -93,7 +93,7 @@ const Navigation = () => {
               );
             })}
 
-            <div className="nav-utilities-wrapper ms-lg-3 pt-2 pt-lg-0 mt-2 mt-lg-0 d-flex align-items-center gap-2">
+            <div className="nav-utilities-wrapper ms-xxl-2 pt-2 pt-xxl-0 mt-2 mt-xxl-0 d-flex align-items-center gap-1">
               <ThemeToggle />
               <LanguageSelector />
             </div>

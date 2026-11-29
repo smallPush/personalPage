@@ -156,7 +156,7 @@
         "message": "Missatge",
         "submit": "Enviar Missatge",
         "success": "Missatge enviat amb èxit!",
-        "error": "Hi ha hagut un error en enviar el missatge. Si us plau, torna-ho a provar.",
+        "error": "No s’ha pogut enviar la sol·licitud. Revisa els camps o escriu-nos per correu.",
         "topicLabel": "Tema de la consulta",
         "topics": {
             "memberships": "Gestió de socis i quotes",
@@ -168,7 +168,9 @@
         },
         "sending": "S’està enviant…",
         "emailAlternative": "També ens pots escriure a",
-        "rateLimit": "Ara hi ha massa enviaments. Espera un minut i torna-ho a provar."
+        "rateLimit": "Ara hi ha massa enviaments. Espera un minut i torna-ho a provar.",
+        "unavailable": "El formulari no està disponible ara mateix. Ens pots enviar la consulta per correu.",
+        "unconfirmed": "No hem pogut confirmar l’enviament. El missatge continua al formulari perquè el puguis copiar o tornar-ho a provar."
     },
     "notices": {
         "title": "Notícies",
@@ -193,10 +195,10 @@
     },
     "cookies": {
         "banner": {
-            "text": "Utilitzem cookies per millorar la vostra experiència i analitzar el nostre trànsit. Si us plau, trieu les vostres preferències.",
+            "text": "Fem servir galetes necessàries i, si ho permets, galetes d’analítica.",
             "acceptAll": "Acceptar totes",
             "rejectAll": "Rebutjar totes",
-            "settings": "Configuració de cookies"
+            "settings": "Configura-les"
         },
         "settings": {
             "title": "Configuració de cookies",

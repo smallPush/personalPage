@@ -100,16 +100,9 @@ const CiviCrmFunnel = () => {
         <section id="contact-form" className="py-5 text-center mt-5">
           <Row className="justify-content-center">
             <Col lg={8}>
-              <GlassContainer className="p-4 p-lg-5 bg-primary bg-opacity-10 border-primary border-opacity-25 shadow-primary-lg">
-                <h2 className="display-5 fw-bold mb-3">{t('civiFunnelBcn.form.title')}</h2>
-                <p className="lead text-muted mb-5">{t('civiFunnelBcn.form.subtitle')}</p>
-                
-                {feedback && (
-                  <Alert variant={status === 'success' ? 'success' : 'danger'} className="mb-4">
-                    {status === 'rateLimit' ? feedback : t(`civiFunnelBcn.form.${status}`)}
-                  </Alert>
-                )}
-
+              <div className="contact-panel">
+                <h2 className="text-fluid-lg mb-3">{t('civiFunnelBcn.form.title')}</h2>
+                <p className="mb-4">{t('civiFunnelBcn.form.subtitle')}</p>
                 <Form action={formAction} method="post" onSubmit={handleSubmit} className="text-start">
                   <div hidden>
                     <input type="text" name="_gotcha" tabIndex={-1} autoComplete="off" />
@@ -128,7 +121,6 @@ const CiviCrmFunnel = () => {
                           autoComplete="organization"
                           maxLength={160}
                           required
-                          className="shadow-sm p-3"
                         />
                       </Form.Group>
                     </Col>
@@ -141,7 +133,6 @@ const CiviCrmFunnel = () => {
                           autoComplete="name"
                           maxLength={120}
                           required
-                          className="shadow-sm p-3"
                         />
                       </Form.Group>
                     </Col>
@@ -154,7 +145,6 @@ const CiviCrmFunnel = () => {
                           autoComplete="email"
                           maxLength={254}
                           required
-                          className="shadow-sm p-3"
                         />
                       </Form.Group>
                     </Col>
@@ -167,7 +157,6 @@ const CiviCrmFunnel = () => {
                           autoComplete="tel"
                           maxLength={40}
                           required
-                          className="shadow-sm p-3"
                         />
                       </Form.Group>
                     </Col>
@@ -180,27 +169,30 @@ const CiviCrmFunnel = () => {
                           name="message"
                           maxLength={3000}
                           required
-                          className="shadow-sm p-3"
                         />
                       </Form.Group>
                     </Col>
                   </Row>
-                  <div className="text-center">
+                  <div className="d-grid">
                     <Button
                       type="submit"
                       variant="primary"
-                      size="lg"
                       disabled={isSubmitting}
-                      className="rounded-pill px-5 py-3 fw-bold transition-all hover-scale shadow-lg w-100 w-md-auto"
+                      className="px-3 py-3 fw-bold"
                     >
                       {t(isSubmitting ? 'contact.sending' : 'civiFunnelBcn.form.submit')}
                     </Button>
                   </div>
                 </Form>
-                <p className="small mt-3 mb-0">
+                {feedback && (
+                  <Alert variant={status === 'success' ? 'success' : 'danger'} className="mt-3 mb-0">
+                    {status === 'success' ? t('civiFunnelBcn.form.success') : feedback}
+                  </Alert>
+                )}
+                <p className="contact-alternative">
                   {t('contact.emailAlternative')} <a href="mailto:info@smallpush.org">info@smallpush.org</a>
                 </p>
-              </GlassContainer>
+              </div>
             </Col>
           </Row>
         </section>
