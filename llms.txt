@@ -15,7 +15,7 @@ SmallPush provides end-to-end digital engineering and growth strategies for non-
 ## Core Pages & Tools
 
 - [SmallPush Home Page](https://smallpush.org): CiviCRM consulting for memberships, Bizum and Redsys donations, and Modelo 182 reporting. Nonprofits and foundations can request a free 30-minute consultation.
-- [Donor Funnel Solution](https://smallpush.org/donor-funnel): Specialized acquisition and donation funnel design to maximize recurring donor conversion for NGOs.
+- [AI Donor Funnel](https://smallpush.org/donor-funnel): Four steps from a first conversation on social media to a confirmed donation recorded in the CRM.
 - [Event Funnel Solution](https://smallpush.org/event-funnel): Turnkey event registration, ticketing, and participant tracking integrated with CiviCRM.
 - [Barcelona Foundations & CiviCRM](https://smallpush.org/fundaciones-barcelona): Specialized CiviCRM implementation and fiscal compliance for non-profits and foundations in Catalonia.
 - [Technical Blog & Articles](https://smallpush.org/news): Technical guides, benchmarks, and best practices for CiviCRM, Drupal, and AI programming.
