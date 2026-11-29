@@ -80,10 +80,13 @@
     });
 
     gtag('js', new Date());
-    gtag('config', 'G-3D5BPF3J6Y');
+    const analyticsPageUrl = new URL(window.location.href);
+    analyticsPageUrl.searchParams.delete('cid');
+    analyticsPageUrl.searchParams.delete('cs');
+    gtag('config', 'G-3D5BPF3J6Y', { page_location: analyticsPageUrl.href });
   </script>
-  <script type="module" crossorigin src="/assets/index-hY5k_3U5.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/index-4XvdBzeU.css">
+  <script type="module" crossorigin src="/assets/index-cQlLHu1c.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-CHjgplbD.css">
 
   <script type="application/ld+json">
 {
@@ -115,7 +118,40 @@
 </head>
 
 <body>
-  <div id="root"></div>
+  <div id="root"><link rel="preload" as="image" href="/logo.svg"/><div class="d-flex flex-column min-vh-100"><nav class="site-navbar navbar-light  navbar navbar-expand-lg navbar-light fixed-top"><div class="px-3 px-lg-4 container-xl"><a href="/" class="d-flex align-items-center me-4 navbar-brand"><img src="/logo.svg" width="36" height="36" class="d-inline-block me-2 rounded-1" alt="SmallPush Logo" style="object-fit:contain"/><span class="fw-bold tracking-tight">SmallPush</span></a><button aria-controls="basic-navbar-nav" type="button" aria-label="Toggle navigation" class="border-0 shadow-none px-2 py-1 navbar-toggler collapsed"><span class="navbar-toggler-icon"></span></button><div class="mt-2 mt-lg-0 navbar-collapse collapse" id="basic-navbar-nav"><div class="ms-auto align-items-lg-center gap-1 gap-lg-2 navbar-nav"><a href="/" data-rr-ui-event-key="/" class="nav-menu-link px-3 py-2 rounded-3 nav-link">Inicio</a><a class="nav-menu-link px-3 py-2 rounded-3  nav-link" href="/#about" data-discover="true">Sobre Nosotros</a><a class="nav-menu-link px-3 py-2 rounded-3  nav-link" href="/#services" data-discover="true">Servicios</a><a class="nav-menu-link px-3 py-2 rounded-3  nav-link" href="/#quote" data-discover="true">Presupuesto</a><a href="/donor-funnel" data-rr-ui-event-key="/donor-funnel" class="nav-menu-link px-3 py-2 rounded-3 nav-link">Embudo de Donantes</a><a href="/event-funnel" data-rr-ui-event-key="/event-funnel" class="nav-menu-link px-3 py-2 rounded-3 nav-link">Eventos y Pagos</a><a href="/news" data-rr-ui-event-key="/news" class="nav-menu-link px-3 py-2 rounded-3 nav-menu-link-active nav-link">Noticias</a><a class="nav-menu-link px-3 py-2 rounded-3  nav-link" href="/#contact" data-discover="true">Contacto</a><div class="nav-utilities-wrapper ms-lg-3 pt-2 pt-lg-0 mt-2 mt-lg-0 d-flex align-items-center gap-2"><button type="button" style="color:var(--bs-body-color);transition:var(--transition-smooth);border-radius:50%;width:40px;height:40px" aria-label="Toggle Theme" title="Switch to Dark Mode" class="p-2 text-decoration-none d-flex align-items-center justify-content-center border-0 btn btn-link">🌙</button><div class="language-selector d-flex p-1 rounded-pill"><button class="btn btn-sm rounded-pill px-3 transition-smooth border-0 opacity-75">EN</button><button class="btn btn-sm rounded-pill px-3 transition-smooth bg-primary text-white shadow-sm">ES</button><button class="btn btn-sm rounded-pill px-3 transition-smooth border-0 opacity-75">CA</button></div></div></div></div></div></nav><main class="flex-grow-1"><div class="container px-4 px-lg-5" style="padding-top:100px;padding-bottom:100px"><div id="notices" class="py-5"><div class="d-flex justify-content-between align-items-center mb-5 mt-4"><p class="text-fluid-lg fw-semibold mb-0">Detalle de Noticia</p><a role="button" tabindex="0" href="/news" class="rounded-pill px-4 btn btn-primary" data-discover="true">Volver a Noticias</a></div><div class="justify-content-center row"><div class="mb-5 col-md-12"><div class="glass-effect glass-card " style="padding:clamp(1.5rem, 5vw, 4rem)"><div class="d-flex justify-content-between text-muted mb-4 pb-3 border-bottom border-white border-opacity-10"><div class="d-flex flex-column gap-2"><span class="small tracking-widest uppercase">2026-08-22</span><div class="d-flex flex-wrap gap-1"><span style="cursor:pointer;font-size:0.75rem" class="opacity-75 badge bg-secondary">CiviCRM</span><span style="cursor:pointer;font-size:0.75rem" class="opacity-75 badge bg-secondary">Bizum</span><span style="cursor:pointer;font-size:0.75rem" class="opacity-75 badge bg-secondary">Redsys</span><span style="cursor:pointer;font-size:0.75rem" class="opacity-75 badge bg-secondary">Payment Methods</span></div></div></div><div class="markdown-content lead" style="opacity:0.9"><h1>Cómo Integrar Bizum y Redsys en CiviCRM para Multiplicar Donaciones</h1>
+<p>En España, <strong>Bizum</strong> se ha convertido en el método de pago favorito para el usuario móvil. En campañas de captación solidaria y microdonaciones puntuales, habilitar Bizum junto a la pasarela tradicional de tarjeta suele incrementar la tasa de conversión en dispositivos móviles <strong>entre un 25% y un 40%</strong>, reduciendo casi por completo la fricción de teclear números de tarjeta o códigos CVV.</p>
+<p>En esta guía técnica explicamos la arquitectura y los pasos para integrar <strong>Bizum a través del TPV virtual de Redsys</strong> con tu instalación de <strong>CiviCRM</strong>.</p>
+<hr/>
+<h2>1. ¿Por qué Bizum es imprescindible para tu captación digital?</h2>
+<ul>
+<li><strong>Cero fricción en smartphones</strong>: Más del 70% del tráfico a campañas solidarias en redes sociales proviene de móviles. Introducir el número de teléfono y confirmar la donación en la app bancaria toma menos de 10 segundos.</li>
+<li><strong>Microdonaciones inmediatas</strong>: Ideal para campañas de emergencia, eventos presenciales o donaciones impulsivas.</li>
+<li><strong>Trazabilidad directa al CRM</strong>: A diferencia del Bizum manual entre particulares (donde solo recibes un SMS o apunte sin datos identificativos), una pasarela Redsys con Bizum para ONGs registra el NIF, nombre y correo del donante antes del pago, garantizando que puedas emitir el certificado fiscal.</li>
+</ul>
+<hr/>
+<h2>2. Arquitectura de Integración: Redsys + Bizum en CiviCRM</h2>
+<p>Bizum para organizaciones sin ánimo de lucro no funciona como un número de teléfono suelto, sino a través de un <strong>código de donación solidaria</strong> o un <strong>TPV Virtual de Redsys</strong> configurado para admitir el método Bizum.</p>
+<div class="mermaid-container d-flex justify-content-center py-4 overflow-auto"></div>
+<hr/>
+<h2>3. Pasos de Configuración en CiviCRM</h2>
+<ol>
+<li><strong>Contratación del TPV Redsys con modalidad Bizum</strong>: Solicita a tu entidad bancaria (CaixaBank, BBVA, Santander, etc.) un TPV virtual que tenga habilitado el método de pago Bizum para donaciones.</li>
+<li><strong>Instalación de la Extensión Redsys en CiviCRM</strong>: Instalar la extensión oficial o comunitaria de procesador de pago Redsys con soporte para firma <code node="[object Object]">HMAC SHA256</code> y selección de métodos de pago en el checkout.</li>
+<li><strong>Configuración de URLs de Notificación (IPN)</strong>:<!-- -->
+<ul>
+<li>Configurar la URL de notificación online para que el servidor de Redsys avise al webhook de CiviCRM cuando el pago se complete.</li>
+<li>Asegurar que el firewall o el servidor no bloqueen las IPs de los servidores de Redsys.</li>
+</ul>
+</li>
+<li><strong>Página de Contribución y Seguimiento</strong>: Habilitar Bizum en tu formulario de donación (<code node="[object Object]">civicrm/contribute/transact</code>) y testear el flujo completo en el entorno de pruebas (<code node="[object Object]">sis-t.redsys.es:25443</code>).</li>
+</ol>
+<hr/>
+<h2>4. Buenas Prácticas y Conciliación</h2>
+<ul>
+<li><strong>Solicitar siempre NIF y código postal</strong>: Aunque Bizum sea rápido, no prescindas de los campos fiscales si el donante quiere deducirse la aportación en su IRPF (Modelo 182).</li>
+<li><strong>Procesar devoluciones desde el CRM</strong>: Mantén un registro transparente de cualquier error o cancelación para que las cifras cuadradas coincidan exactamente con el extracto bancario.</li>
+</ul>
+<p>¿Quieres activar Bizum en tu web o conectar tus formularios de donación con CiviCRM? En SmallPush te ayudamos a poner en marcha tu pasarela de cobro en tiempo récord.</p></div><div class="mt-5 pt-4 border-top border-white border-opacity-10 text-center"><div class="p-4 rounded-4 bg-primary bg-opacity-10 border border-primary border-opacity-25 mx-auto" style="max-width:720px"><span class="rounded-pill px-3 py-2 mb-3 badge bg-primary">Soporte Especializado para ONGs</span><h3 class="h5 fw-bold mb-2">¿Necesitas implantar esto en tu entidad?</h3><p class="small text-muted mb-4">En SmallPush te ayudamos a configurar tu CiviCRM, pasarelas de pago y modelos fiscales. Solicita una sesión de diagnóstico gratuita de 30 minutos.</p><a role="button" tabindex="0" href="/?tema=payments&amp;origen=%2Fnews%2Fcivicrm-bizum-redsys-donaciones#contact" class="rounded-pill px-4 py-2 fw-semibold btn btn-primary" data-discover="true">Revisar mis opciones de cobro</a></div></div></div></div></div></div></div></main><footer class="py-5 text-center mt-5"><div class="container"><div class="d-flex flex-wrap justify-content-center gap-3 gap-md-4 mb-4 small"><a class="text-muted text-decoration-none hover-text-primary" href="/donor-funnel" data-discover="true">Embudo de Donantes</a><a class="text-muted text-decoration-none hover-text-primary" href="/event-funnel" data-discover="true">Eventos y Pagos</a><a class="text-muted text-decoration-none hover-text-primary" href="/fundaciones-barcelona" data-discover="true">Fundaciones Barcelona</a><a class="text-muted text-decoration-none hover-text-primary" href="/news" data-discover="true">Noticias</a><a href="mailto:info@smallpush.org" class="text-muted text-decoration-none hover-text-primary">info@smallpush.org</a></div><div class="mb-3 border-top border-secondary-subtle mx-auto" style="max-width:240px"></div><p class="small mb-0 text-muted">© <!-- -->2026<!-- --> SMALLPUSH. <!-- -->Todos los derechos reservados.</p></div></footer></div></div>
 </body>
 
 </html>

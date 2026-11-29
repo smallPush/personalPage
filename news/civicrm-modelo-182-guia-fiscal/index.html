@@ -80,10 +80,13 @@
     });
 
     gtag('js', new Date());
-    gtag('config', 'G-3D5BPF3J6Y');
+    const analyticsPageUrl = new URL(window.location.href);
+    analyticsPageUrl.searchParams.delete('cid');
+    analyticsPageUrl.searchParams.delete('cs');
+    gtag('config', 'G-3D5BPF3J6Y', { page_location: analyticsPageUrl.href });
   </script>
-  <script type="module" crossorigin src="/assets/index-hY5k_3U5.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/index-4XvdBzeU.css">
+  <script type="module" crossorigin src="/assets/index-cQlLHu1c.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-CHjgplbD.css">
 
   <script type="application/ld+json">
 {
@@ -115,7 +118,43 @@
 </head>
 
 <body>
-  <div id="root"></div>
+  <div id="root"><link rel="preload" as="image" href="/logo.svg"/><div class="d-flex flex-column min-vh-100"><nav class="site-navbar navbar-light  navbar navbar-expand-lg navbar-light fixed-top"><div class="px-3 px-lg-4 container-xl"><a href="/" class="d-flex align-items-center me-4 navbar-brand"><img src="/logo.svg" width="36" height="36" class="d-inline-block me-2 rounded-1" alt="SmallPush Logo" style="object-fit:contain"/><span class="fw-bold tracking-tight">SmallPush</span></a><button aria-controls="basic-navbar-nav" type="button" aria-label="Toggle navigation" class="border-0 shadow-none px-2 py-1 navbar-toggler collapsed"><span class="navbar-toggler-icon"></span></button><div class="mt-2 mt-lg-0 navbar-collapse collapse" id="basic-navbar-nav"><div class="ms-auto align-items-lg-center gap-1 gap-lg-2 navbar-nav"><a href="/" data-rr-ui-event-key="/" class="nav-menu-link px-3 py-2 rounded-3 nav-link">Inicio</a><a class="nav-menu-link px-3 py-2 rounded-3  nav-link" href="/#about" data-discover="true">Sobre Nosotros</a><a class="nav-menu-link px-3 py-2 rounded-3  nav-link" href="/#services" data-discover="true">Servicios</a><a class="nav-menu-link px-3 py-2 rounded-3  nav-link" href="/#quote" data-discover="true">Presupuesto</a><a href="/donor-funnel" data-rr-ui-event-key="/donor-funnel" class="nav-menu-link px-3 py-2 rounded-3 nav-link">Embudo de Donantes</a><a href="/event-funnel" data-rr-ui-event-key="/event-funnel" class="nav-menu-link px-3 py-2 rounded-3 nav-link">Eventos y Pagos</a><a href="/news" data-rr-ui-event-key="/news" class="nav-menu-link px-3 py-2 rounded-3 nav-menu-link-active nav-link">Noticias</a><a class="nav-menu-link px-3 py-2 rounded-3  nav-link" href="/#contact" data-discover="true">Contacto</a><div class="nav-utilities-wrapper ms-lg-3 pt-2 pt-lg-0 mt-2 mt-lg-0 d-flex align-items-center gap-2"><button type="button" style="color:var(--bs-body-color);transition:var(--transition-smooth);border-radius:50%;width:40px;height:40px" aria-label="Toggle Theme" title="Switch to Dark Mode" class="p-2 text-decoration-none d-flex align-items-center justify-content-center border-0 btn btn-link">🌙</button><div class="language-selector d-flex p-1 rounded-pill"><button class="btn btn-sm rounded-pill px-3 transition-smooth border-0 opacity-75">EN</button><button class="btn btn-sm rounded-pill px-3 transition-smooth bg-primary text-white shadow-sm">ES</button><button class="btn btn-sm rounded-pill px-3 transition-smooth border-0 opacity-75">CA</button></div></div></div></div></div></nav><main class="flex-grow-1"><div class="container px-4 px-lg-5" style="padding-top:100px;padding-bottom:100px"><div id="notices" class="py-5"><div class="d-flex justify-content-between align-items-center mb-5 mt-4"><p class="text-fluid-lg fw-semibold mb-0">Detalle de Noticia</p><a role="button" tabindex="0" href="/news" class="rounded-pill px-4 btn btn-primary" data-discover="true">Volver a Noticias</a></div><div class="justify-content-center row"><div class="mb-5 col-md-12"><div class="glass-effect glass-card " style="padding:clamp(1.5rem, 5vw, 4rem)"><div class="d-flex justify-content-between text-muted mb-4 pb-3 border-bottom border-white border-opacity-10"><div class="d-flex flex-column gap-2"><span class="small tracking-widest uppercase">2026-08-15</span><div class="d-flex flex-wrap gap-1"><span style="cursor:pointer;font-size:0.75rem" class="opacity-75 badge bg-secondary">CiviCRM</span><span style="cursor:pointer;font-size:0.75rem" class="opacity-75 badge bg-secondary">Modelo 182</span><span style="cursor:pointer;font-size:0.75rem" class="opacity-75 badge bg-secondary">Fiscal</span><span style="cursor:pointer;font-size:0.75rem" class="opacity-75 badge bg-secondary">Nonprofit</span></div></div></div><div class="markdown-content lead" style="opacity:0.9"><h1>Guía del Modelo 182 en CiviCRM: Donaciones y Hacienda sin Errores</h1>
+<p>Para cualquier fundación, asociación u ONG declarada de utilidad pública en España, el <strong>mes de enero</strong> suele ser sinónimo de estrés administrativo: es el momento de presentar el <strong>Modelo 182</strong> ante la Agencia Tributaria (AEAT) y emitir los certificados fiscales de donación para los socios y colaboradores.</p>
+<p>En este artículo explicamos cómo configurar y optimizar <strong>CiviCRM</strong> para automatizar el cálculo de deducciones (hasta el 80% en los primeros 250 €), validar NIF/CIFs y generar el archivo oficial que exige Hacienda con un solo clic.</p>
+<hr/>
+<h2>1. El Marco Fiscal de Donaciones en España (Ley 49/2002)</h2>
+<p>Desde la última reforma de mecenazgo, los incentivos fiscales por donar a entidades acogidas a la Ley 49/2002 son más atractivos que nunca:</p>
+<ul>
+<li><strong>Primeros 250 € donados</strong>: 80% de deducción en el IRPF.</li>
+<li><strong>Resto de donaciones</strong>: 40% de deducción general.</li>
+<li><strong>Recurrencia (fidelidad)</strong>: Si el donante ha donado importes iguales o superiores en los dos años anteriores a la misma entidad, la deducción sube al <strong>45%</strong>.</li>
+</ul>
+<p>Calcular esto manualmente en una hoja de cálculo con cientos o miles de donantes es una fuente constante de discrepancias y sanciones. CiviCRM permite modelar este cálculo de forma determinista.</p>
+<hr/>
+<h2>2. Requisitos de Datos en CiviCRM para el Modelo 182</h2>
+<p>Para que el archivo generado sea aceptado por el validador oficial de la AEAT, cada registro de contacto y contribución debe cumplir:</p>
+<ol>
+<li><strong>Identificador Fiscal Válido</strong>: NIF o NIE para personas físicas (con letra de control correcta) y CIF para personas jurídicas.</li>
+<li><strong>Código de Provincia y Municipio</strong>: Obligatorio según las tablas de codificación del INE.</li>
+<li><strong>Tipo de Donación (Clave)</strong>: Dineraria (clave A) o en especie (clave B).</li>
+<li><strong>Porcentaje de Deducción y Revocaciones</strong>: Registro de cualquier donación cancelada o devuelta durante el ejercicio fiscal.</li>
+</ol>
+<div class="mermaid-container d-flex justify-content-center py-4 overflow-auto"></div>
+<hr/>
+<h2>3. Automatización de Certificados de Donación</h2>
+<p>Uno de los mayores cuellos de botella para los equipos de captación es el envío individual de certificados a cada socio. Con CiviCRM y la extensión de plantillas PDF:</p>
+<ul>
+<li>Se diseña una plantilla corporativa con los datos fiscales de la entidad, el número de registro en el Ministerio y la firma digital.</li>
+<li>Se vincula a un flujo programado (<em>Scheduled Reminder</em> o <em>CiviRules</em>) para que en cuanto se cierre el ejercicio, cada socio reciba por correo electrónico su certificado en PDF adjunto.</li>
+</ul>
+<hr/>
+<h2>4. Checklist para Evitar Errores Comunes</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" disabled=""/> <strong>Limpieza de NIFs duplicados</strong>: Ejecuta las reglas de deduplicación de CiviCRM en noviembre antes de preparar las remesas finales.</li>
+<li class="task-list-item"><input type="checkbox" disabled=""/> <strong>Conciliación bancaria al día</strong>: Asegúrate de que las devoluciones de recibos SEPA de diciembre no se computen como donaciones efectivas.</li>
+<li class="task-list-item"><input type="checkbox" disabled=""/> <strong>Validación previa en el portal de la AEAT</strong>: Descarga el fichero generado por CiviCRM y pásalo por el validador en pruebas de la web de la Agencia Tributaria antes del plazo límite del 31 de enero.</li>
+</ul>
+<p>¿Tu entidad necesita ayuda para poner a punto su Modelo 182 o migrar su base social a CiviCRM? En SmallPush somos especialistas técnicos en el Tercer Sector español.</p></div><div class="mt-5 pt-4 border-top border-white border-opacity-10 text-center"><div class="p-4 rounded-4 bg-primary bg-opacity-10 border border-primary border-opacity-25 mx-auto" style="max-width:720px"><span class="rounded-pill px-3 py-2 mb-3 badge bg-primary">Soporte Especializado para ONGs</span><h3 class="h5 fw-bold mb-2">¿Necesitas implantar esto en tu entidad?</h3><p class="small text-muted mb-4">En SmallPush te ayudamos a configurar tu CiviCRM, pasarelas de pago y modelos fiscales. Solicita una sesión de diagnóstico gratuita de 30 minutos.</p><a role="button" tabindex="0" href="/?tema=modelo182&amp;origen=%2Fnews%2Fcivicrm-modelo-182-guia-fiscal#contact" class="rounded-pill px-4 py-2 fw-semibold btn btn-primary" data-discover="true">Revisar mi proceso del Modelo 182</a></div></div></div></div></div></div></div></main><footer class="py-5 text-center mt-5"><div class="container"><div class="d-flex flex-wrap justify-content-center gap-3 gap-md-4 mb-4 small"><a class="text-muted text-decoration-none hover-text-primary" href="/donor-funnel" data-discover="true">Embudo de Donantes</a><a class="text-muted text-decoration-none hover-text-primary" href="/event-funnel" data-discover="true">Eventos y Pagos</a><a class="text-muted text-decoration-none hover-text-primary" href="/fundaciones-barcelona" data-discover="true">Fundaciones Barcelona</a><a class="text-muted text-decoration-none hover-text-primary" href="/news" data-discover="true">Noticias</a><a href="mailto:info@smallpush.org" class="text-muted text-decoration-none hover-text-primary">info@smallpush.org</a></div><div class="mb-3 border-top border-secondary-subtle mx-auto" style="max-width:240px"></div><p class="small mb-0 text-muted">© <!-- -->2026<!-- --> SMALLPUSH. <!-- -->Todos los derechos reservados.</p></div></footer></div></div>
 </body>
 
 </html>

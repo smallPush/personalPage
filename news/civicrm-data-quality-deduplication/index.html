@@ -80,10 +80,13 @@
     });
 
     gtag('js', new Date());
-    gtag('config', 'G-3D5BPF3J6Y');
+    const analyticsPageUrl = new URL(window.location.href);
+    analyticsPageUrl.searchParams.delete('cid');
+    analyticsPageUrl.searchParams.delete('cs');
+    gtag('config', 'G-3D5BPF3J6Y', { page_location: analyticsPageUrl.href });
   </script>
-  <script type="module" crossorigin src="/assets/index-hY5k_3U5.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/index-4XvdBzeU.css">
+  <script type="module" crossorigin src="/assets/index-cQlLHu1c.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-CHjgplbD.css">
 
   <script type="application/ld+json">
 {
@@ -115,7 +118,86 @@
 </head>
 
 <body>
-  <div id="root"></div>
+  <div id="root"><link rel="preload" as="image" href="/logo.svg"/><link rel="preload" as="image" href="/notices/civicrm-data-quality.svg"/><div class="d-flex flex-column min-vh-100"><nav class="site-navbar navbar-light  navbar navbar-expand-lg navbar-light fixed-top"><div class="px-3 px-lg-4 container-xl"><a href="/" class="d-flex align-items-center me-4 navbar-brand"><img src="/logo.svg" width="36" height="36" class="d-inline-block me-2 rounded-1" alt="SmallPush Logo" style="object-fit:contain"/><span class="fw-bold tracking-tight">SmallPush</span></a><button aria-controls="basic-navbar-nav" type="button" aria-label="Toggle navigation" class="border-0 shadow-none px-2 py-1 navbar-toggler collapsed"><span class="navbar-toggler-icon"></span></button><div class="mt-2 mt-lg-0 navbar-collapse collapse" id="basic-navbar-nav"><div class="ms-auto align-items-lg-center gap-1 gap-lg-2 navbar-nav"><a href="/" data-rr-ui-event-key="/" class="nav-menu-link px-3 py-2 rounded-3 nav-link">Inicio</a><a class="nav-menu-link px-3 py-2 rounded-3  nav-link" href="/#about" data-discover="true">Sobre Nosotros</a><a class="nav-menu-link px-3 py-2 rounded-3  nav-link" href="/#services" data-discover="true">Servicios</a><a class="nav-menu-link px-3 py-2 rounded-3  nav-link" href="/#quote" data-discover="true">Presupuesto</a><a href="/donor-funnel" data-rr-ui-event-key="/donor-funnel" class="nav-menu-link px-3 py-2 rounded-3 nav-link">Embudo de Donantes</a><a href="/event-funnel" data-rr-ui-event-key="/event-funnel" class="nav-menu-link px-3 py-2 rounded-3 nav-link">Eventos y Pagos</a><a href="/news" data-rr-ui-event-key="/news" class="nav-menu-link px-3 py-2 rounded-3 nav-menu-link-active nav-link">Noticias</a><a class="nav-menu-link px-3 py-2 rounded-3  nav-link" href="/#contact" data-discover="true">Contacto</a><div class="nav-utilities-wrapper ms-lg-3 pt-2 pt-lg-0 mt-2 mt-lg-0 d-flex align-items-center gap-2"><button type="button" style="color:var(--bs-body-color);transition:var(--transition-smooth);border-radius:50%;width:40px;height:40px" aria-label="Toggle Theme" title="Switch to Dark Mode" class="p-2 text-decoration-none d-flex align-items-center justify-content-center border-0 btn btn-link">🌙</button><div class="language-selector d-flex p-1 rounded-pill"><button class="btn btn-sm rounded-pill px-3 transition-smooth border-0 opacity-75">EN</button><button class="btn btn-sm rounded-pill px-3 transition-smooth bg-primary text-white shadow-sm">ES</button><button class="btn btn-sm rounded-pill px-3 transition-smooth border-0 opacity-75">CA</button></div></div></div></div></div></nav><main class="flex-grow-1"><div class="container px-4 px-lg-5" style="padding-top:100px;padding-bottom:100px"><div id="notices" class="py-5"><div class="d-flex justify-content-between align-items-center mb-5 mt-4"><p class="text-fluid-lg fw-semibold mb-0">Detalle de Noticia</p><a role="button" tabindex="0" href="/news" class="rounded-pill px-4 btn btn-primary" data-discover="true">Volver a Noticias</a></div><div class="justify-content-center row"><div class="mb-5 col-md-12"><div class="glass-effect glass-card " style="padding:clamp(1.5rem, 5vw, 4rem)"><div class="d-flex justify-content-between text-muted mb-4 pb-3 border-bottom border-white border-opacity-10"><div class="d-flex flex-column gap-2"><span class="small tracking-widest uppercase">2026-07-18</span><div class="d-flex flex-wrap gap-1"><span style="cursor:pointer;font-size:0.75rem" class="opacity-75 badge bg-secondary">CiviCRM</span><span style="cursor:pointer;font-size:0.75rem" class="opacity-75 badge bg-secondary">Data Quality</span><span style="cursor:pointer;font-size:0.75rem" class="opacity-75 badge bg-secondary">Deduplication</span><span style="cursor:pointer;font-size:0.75rem" class="opacity-75 badge bg-secondary">CRM</span></div></div></div><div class="markdown-content lead" style="opacity:0.9"><h1>Calidad de datos en CiviCRM: guía práctica de deduplicación</h1>
+<p><img src="/notices/civicrm-data-quality.svg" alt="Dos contactos duplicados que se convierten en un único registro verificado en CiviCRM"/></p>
+<p>Un CRM solo resulta útil cuando el equipo puede confiar en sus datos. Los contactos duplicados dividen el historial de donaciones, generan comunicaciones repetidas y reducen la fiabilidad de los informes. Para una ONG no es únicamente un problema técnico: afecta a la relación con personas socias, donantes y voluntarias.</p>
+<p>Esta guía explica cómo detectar duplicados en CiviCRM, configurar reglas de coincidencia razonables y prevenir nuevos problemas durante las importaciones y el trabajo diario.</p>
+<h2>1. Empieza con una auditoría de calidad</h2>
+<p>Antes de cambiar reglas o fusionar registros, mide la situación actual. Revisa una muestra representativa y busca:</p>
+<ol>
+<li>Direcciones de correo repetidas en contactos diferentes.</li>
+<li>Nombres similares con el mismo teléfono o dirección postal.</li>
+<li>Organizaciones registradas unas veces con siglas y otras con su nombre legal.</li>
+<li>Contactos sin un identificador estable, como correo, teléfono o número de persona socia.</li>
+<li>Registros incompletos creados por formularios, integraciones o importaciones antiguas.</li>
+</ol>
+<p>Haz una copia de seguridad antes de iniciar una limpieza amplia. Una fusión modifica el historial de los contactos, por lo que debe tratarse como una operación de datos controlada y no como una tarea estética.</p>
+<h2>2. Entiende las reglas de deduplicación</h2>
+<p>CiviCRM compara campos y les asigna pesos para determinar si dos contactos pueden representar a la misma persona u organización. Las reglas se configuran por separado para individuos, organizaciones y hogares.</p>
+<p>Los tres usos habituales cumplen funciones diferentes:</p>
+<ol>
+<li><strong>No supervisado:</strong> reglas estrictas para procesos automáticos en los que nadie revisa el resultado, como formularios públicos o determinadas importaciones.</li>
+<li><strong>Supervisado:</strong> reglas más amplias que muestran posibles coincidencias para que una persona las revise.</li>
+<li><strong>General:</strong> reglas disponibles para búsquedas y flujos administrativos concretos.</li>
+</ol>
+<p>Una regla automática debe dar prioridad a identificadores sólidos. La coincidencia exacta del correo o del número de persona socia suele ser más segura que usar solo el nombre. Una regla supervisada puede combinar nombre, teléfono, código postal o fecha de nacimiento.</p>
+<h2>3. Diseña las reglas según tus datos reales</h2>
+<p>No existe una regla universal válida para todas las organizaciones. Una buena configuración refleja cómo recoge los datos tu entidad.</p>
+<p>Para individuos, puedes valorar combinaciones como:</p>
+<ol>
+<li>Correo electrónico exacto.</li>
+<li>Nombre, apellidos y teléfono.</li>
+<li>Nombre, apellidos y código postal.</li>
+<li>Un identificador externo o número de persona socia único.</li>
+</ol>
+<p>Para organizaciones, combina el nombre con el dominio web, teléfono, identificador fiscal o código postal. Evita las fusiones automáticas basadas únicamente en nombres comunes: dos personas pueden llamarse igual y distintas sedes pueden pertenecer a una misma organización.</p>
+<p>Prueba cada regla nueva con duplicados y no duplicados conocidos. Si no detecta coincidencias evidentes, puede ser demasiado estricta. Si produce muchos falsos positivos, probablemente sea demasiado amplia.</p>
+<h2>4. Revisa y fusiona con seguridad</h2>
+<p>Utiliza <strong>Contactos &gt; Buscar y fusionar contactos duplicados</strong> para ejecutar una regla y revisar las parejas candidatas. Antes de fusionar:</p>
+<ol>
+<li>Compara nombres, correos, direcciones e identificadores externos.</li>
+<li>Revisa contribuciones, membresías, actividades, grupos y relaciones.</li>
+<li>Elige como registro principal el que contenga la información más fiable.</li>
+<li>Decide campo por campo qué valores deben conservarse.</li>
+<li>Confirma que ambos registros pertenecen realmente a la misma persona u organización.</li>
+</ol>
+<p>No fusiones coincidencias dudosas solo para reducir la lista de resultados. Una fusión incorrecta suele ser más difícil de reparar que un duplicado pendiente de revisión.</p>
+<h2>5. Evita duplicados en las importaciones CSV</h2>
+<p>Las importaciones son una de las fuentes más frecuentes de duplicados. Antes de subir un archivo CSV:</p>
+<ol>
+<li>Elimina filas vacías y normaliza espacios, mayúsculas y códigos de país.</li>
+<li>Separa los individuos de las organizaciones.</li>
+<li>Valida los correos y estandariza el formato de los teléfonos.</li>
+<li>Incluye un identificador estable siempre que sea posible.</li>
+<li>Selecciona la regla de deduplicación y el comportamiento de importación adecuados.</li>
+<li>Haz una prueba con un lote pequeño antes de procesar el archivo completo.</li>
+<li>Guarda el mapeo de campos si la importación se repetirá.</li>
+</ol>
+<p>Documenta si la importación debe omitir contactos existentes, actualizarlos o rellenar únicamente campos vacíos. Esta decisión debe ser explícita; de lo contrario, se puede sobrescribir información válida o crear registros innecesarios.</p>
+<h2>6. Mejora la entrada de datos desde el origen</h2>
+<p>La limpieza resuelve el problema actual, pero la prevención reduce el trabajo futuro. Mantén los formularios públicos breves, solicita solo información útil y valida los campos antes de que lleguen a CiviCRM. Al integrar plataformas externas, define qué sistema es responsable de cada campo y utiliza identificadores estables entre sistemas.</p>
+<p>Dentro del equipo, acordad convenciones sencillas para nombres de organizaciones, teléfonos, direcciones y etiquetas. Limita los campos de texto libre innecesarios y explica cómo buscar antes de crear un contacto nuevo.</p>
+<p>La minimización de datos también favorece la privacidad: almacenar menos información irrelevante u obsoleta facilita el mantenimiento de la base de datos y reduce riesgos.</p>
+<h2>7. Establece una rutina de mantenimiento</h2>
+<p>Una revisión mensual ligera es más eficaz que una gran limpieza anual. Controla algunos indicadores:</p>
+<ol>
+<li>Número de posibles parejas duplicadas.</li>
+<li>Porcentaje de contactos sin correo u otro identificador útil.</li>
+<li>Direcciones de correo no válidas o con rebotes.</li>
+<li>Importaciones e integraciones que generan más duplicados.</li>
+<li>Registros que no se han actualizado durante un periodo definido.</li>
+</ol>
+<p>Asigna la responsabilidad de revisar los resultados y documentar las decisiones. La calidad mejora cuando forma parte del gobierno habitual del CRM y no de un proyecto técnico ocasional.</p>
+<h2>Lista de comprobación final</h2>
+<ol>
+<li>Haz una copia de seguridad antes de realizar fusiones masivas.</li>
+<li>Utiliza reglas más estrictas para coincidencias automáticas que para revisiones humanas.</li>
+<li>Prueba las reglas con ejemplos reales antes de aplicarlas ampliamente.</li>
+<li>Revisa el historial económico y de membresías antes de cada fusión.</li>
+<li>Ejecuta importaciones de prueba pequeñas y conserva los mapeos reutilizables.</li>
+<li>Mide periódicamente la calidad y corrige los problemas en su origen.</li>
+</ol>
+<p>En <strong>SmallPush</strong>, ayudamos a las ONG a auditar, limpiar y configurar CiviCRM para que sus equipos trabajen con datos fiables. Si los contactos duplicados afectan a tus comunicaciones o informes, <a href="/#contact" node="[object Object]" data-discover="true">contacta con nosotros</a>.</p></div><div class="mt-5 pt-4 border-top border-white border-opacity-10 text-center"><div class="p-4 rounded-4 bg-primary bg-opacity-10 border border-primary border-opacity-25 mx-auto" style="max-width:720px"><span class="rounded-pill px-3 py-2 mb-3 badge bg-primary">Soporte Especializado para ONGs</span><h3 class="h5 fw-bold mb-2">¿Necesitas implantar esto en tu entidad?</h3><p class="small text-muted mb-4">En SmallPush te ayudamos a configurar tu CiviCRM, pasarelas de pago y modelos fiscales. Solicita una sesión de diagnóstico gratuita de 30 minutos.</p><a role="button" tabindex="0" href="/?origen=%2Fnews%2Fcivicrm-data-quality-deduplication#contact" class="rounded-pill px-4 py-2 fw-semibold btn btn-primary" data-discover="true">Solicitar diagnóstico gratuito</a></div></div></div></div></div></div></div></main><footer class="py-5 text-center mt-5"><div class="container"><div class="d-flex flex-wrap justify-content-center gap-3 gap-md-4 mb-4 small"><a class="text-muted text-decoration-none hover-text-primary" href="/donor-funnel" data-discover="true">Embudo de Donantes</a><a class="text-muted text-decoration-none hover-text-primary" href="/event-funnel" data-discover="true">Eventos y Pagos</a><a class="text-muted text-decoration-none hover-text-primary" href="/fundaciones-barcelona" data-discover="true">Fundaciones Barcelona</a><a class="text-muted text-decoration-none hover-text-primary" href="/news" data-discover="true">Noticias</a><a href="mailto:info@smallpush.org" class="text-muted text-decoration-none hover-text-primary">info@smallpush.org</a></div><div class="mb-3 border-top border-secondary-subtle mx-auto" style="max-width:240px"></div><p class="small mb-0 text-muted">© <!-- -->2026<!-- --> SMALLPUSH. <!-- -->Todos los derechos reservados.</p></div></footer></div></div>
 </body>
 
 </html>

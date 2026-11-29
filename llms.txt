@@ -14,7 +14,7 @@ SmallPush provides end-to-end digital engineering and growth strategies for non-
 
 ## Core Pages & Tools
 
-- [SmallPush Home Page](https://smallpush.org): Main portal outlining core services, AI integration, and quote calculator for non-profits.
+- [SmallPush Home Page](https://smallpush.org): CiviCRM consulting for memberships, Bizum and Redsys donations, and Modelo 182 reporting. Nonprofits and foundations can request a free 30-minute consultation.
 - [Donor Funnel Solution](https://smallpush.org/donor-funnel): Specialized acquisition and donation funnel design to maximize recurring donor conversion for NGOs.
 - [Event Funnel Solution](https://smallpush.org/event-funnel): Turnkey event registration, ticketing, and participant tracking integrated with CiviCRM.
 - [Barcelona Foundations & CiviCRM](https://smallpush.org/fundaciones-barcelona): Specialized CiviCRM implementation and fiscal compliance for non-profits and foundations in Catalonia.
@@ -22,6 +22,7 @@ SmallPush provides end-to-end digital engineering and growth strategies for non-
 
 ## Featured Technical Articles & Case Studies
 
+- [Public Drupal and CiviCRM project](https://github.com/smallPush/civicrm_drupal): A reproducible Drupal 11 and CiviCRM environment with Composer, Docker, and MariaDB, documented for Docker Compose or Dokploy.
 - [PHP2Shell and CiviCRM: PHP Security Updates](https://smallpush.org/news/civicrm-php-compatibilidad): PHP2Shell advisories for CVE-2026-109618 and CVE-2026-109619, first fixed PHP versions, hosting verification and the implications for CiviCRM deployments. Distinguishes published research from inferred CiviCRM exposure.
 - [The 80% Tax Deduction Pitch in Spain's Ley de Mecenazgo](https://smallpush.org/news/civicrm-ley-mecenazgo-ticket-medio): How to double average donation sizes using tax relief framing and CiviCRM automations.
 - [CiviCRM vs Salesforce Nonprofit Cloud](https://smallpush.org/news/civicrm-vs-salesforce-ong): Cost, data sovereignty, and Spanish fiscal compliance comparison for non-profits.
