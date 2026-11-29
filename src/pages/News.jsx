@@ -2,7 +2,7 @@ import React, { useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 import Notices from '../components/Notices';
 
-function News() {
+function News({ initialPosts }) {
     const { id } = useParams();
 
     useEffect(() => {
@@ -11,7 +11,7 @@ function News() {
 
     return (
         <div className="container px-4 px-lg-5" style={{ paddingTop: '100px', paddingBottom: '100px' }}>
-            <Notices singleNoticeId={id} />
+            <Notices singleNoticeId={id} initialPosts={initialPosts} />
         </div>
     );
 }

@@ -5,26 +5,30 @@ const useScrollReveal = (options = {}) => {
   const { root = null, rootMargin = '0px', threshold = 0.1, triggerOnce = true } = options;
 
   useEffect(() => {
+    const element = ref.current;
+    if (!element || typeof IntersectionObserver === 'undefined' ||
+        window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+
+    if (element.getBoundingClientRect().top >= window.innerHeight) {
+      element.classList.add('reveal-pending');
+    }
+
     const observer = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting) {
-        entry.target.classList.add('reveal-visible');
+        entry.target.classList.remove('reveal-pending');
         if (triggerOnce) {
           observer.unobserve(entry.target);
         }
       } else if (!triggerOnce) {
-        entry.target.classList.remove('reveal-visible');
+        entry.target.classList.add('reveal-pending');
       }
     }, { root, rootMargin, threshold });
 
-    const currentRef = ref.current;
-    if (currentRef) {
-      observer.observe(currentRef);
-    }
+    observer.observe(element);
 
     return () => {
-      if (currentRef) {
-        observer.unobserve(currentRef);
-      }
+      observer.unobserve(element);
+      element.classList.remove('reveal-pending');
     };
   }, [root, rootMargin, threshold, triggerOnce]);
 

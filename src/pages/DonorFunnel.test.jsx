@@ -50,7 +50,7 @@ describe('DonorFunnel Page', () => {
 
     const ctaButton = screen.getByRole('button', { name: 'donorFunnel.cta.button' });
     expect(ctaButton).toBeInTheDocument();
-    expect(ctaButton).toHaveAttribute('href', '/#contact');
+    expect(ctaButton).toHaveAttribute('href', '/?tema=donors&origen=%2Fdonor-funnel#contact');
   });
 
   it('calls useSeo with expected parameters', () => {

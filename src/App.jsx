@@ -10,7 +10,7 @@ import CiviCrmFunnel from './pages/CiviCrmFunnel';
 import CookieBanner from './components/CookieBanner';
 import { initializeConsent } from './utils/cookieConsent';
 
-function App() {
+function App({ initialPosts, prerender = false }) {
   React.useEffect(() => {
     initializeConsent();
   }, []);
@@ -21,15 +21,15 @@ function App() {
       <main className="flex-grow-1">
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/news" element={<News />} />
-          <Route path="/news/:id" element={<News />} />
+          <Route path="/news" element={<News initialPosts={initialPosts} />} />
+          <Route path="/news/:id" element={<News initialPosts={initialPosts} />} />
           <Route path="/donor-funnel" element={<DonorFunnel />} />
           <Route path="/event-funnel" element={<EventFunnel />} />
           <Route path="/fundaciones-barcelona" element={<CiviCrmFunnel />} />
         </Routes>
       </main>
       <Footer />
-      <CookieBanner />
+      {!prerender && <CookieBanner />}
     </div>
   );
 }

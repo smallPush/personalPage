@@ -2,7 +2,7 @@
 
 ## Repo At A Glance
 - Vite + React SPA, routed with `BrowserRouter` (`src/main.jsx`), so route URLs use clean paths (`/news`, `/donor-funnel`) with GitHub Pages SPA fallback (`public/404.html`).
-- Main app wiring is in `src/App.jsx` (routes for `/`, `/news`, `/news/:id`, `/donor-funnel`).
+- Main app wiring is in `src/App.jsx`. The build renders route content in Spanish into static HTML using `scripts/prerender-routes.js`.
 - `README.md` is boilerplate from Vite; rely on scripts/config as source of truth.
 
 ## Commands That Matter
@@ -23,12 +23,13 @@
 - News content is metadata + markdown:
   - Metadata: `src/data/notices.js`
   - Markdown bodies: `public/notices/*.md`
-- Notices loader in `src/components/Notices.jsx` uses `import.meta.glob('/public/notices/*.md', { eager: true })` and locale prefixes (`es_`, `ca_`) with fallback to base file.
+- Notices loader in `src/components/Notices.jsx` loads Markdown on demand and uses locale prefixes (`es_`, `ca_`) with fallback to the base file.
 - Keep `notices.js` IDs/filenames aligned with markdown filenames, or posts/sitemap routes will break.
 - Sitemap generator (`scripts/generate-sitemap.js`) builds clean URLs (`https://smallpush.org/...`) from `notices.js` IDs.
 
 ## Environment + Deploy Facts
-- Contact form send path requires `VITE_TELEGRAM_BOT_TOKEN` and `VITE_TELEGRAM_CHAT_ID` (`src/hooks/useContactSubmit.js`).
+- Both contact forms submit to Formspree via `src/hooks/useContactSubmit.js`. Use the public form ID as `VITE_FORMSPREE_ID`. Configure delivery, validation, and spam protection in the Formspree dashboard.
+- Confirmed submissions emit GA4 `generate_lead` events with the known page path and topic after analytics consent. Register `contact_origin` and `contact_topic` as event-scoped custom dimensions to report on them.
 - Analytics tag in `index.html` uses `%VITE_GA_MEASUREMENT_ID%`.
 - GitHub Pages deploy workflow is `.github/workflows/deploy.yml`; it runs on tag pushes (`'*'`) and manual dispatch, then builds and deploys `dist/`.
 

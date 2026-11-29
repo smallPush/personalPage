@@ -1,6 +1,7 @@
 import { Container, Row, Col, Card, Button, Badge } from 'react-bootstrap';
 import { useTranslation } from 'react-i18next';
 import { HashLink } from 'react-router-hash-link';
+import { contactHref } from '../config/contact';
 import GlassContainer from '../components/GlassContainer';
 import useSeo from '../utils/useSeo';
 
@@ -38,7 +39,7 @@ const EventFunnel = () => {
     t('eventFunnel.seo.description', 'Landing, registrations, attendance tracking and payments for nonprofit events.'),
     {
       image: '/logo.png',
-      url: window.location.href,
+      url: globalThis.location?.href,
       keywords: 'event funnel, nonprofit events, registrations, attendance, payments, CiviCRM'
     }
   );
@@ -62,7 +63,7 @@ const EventFunnel = () => {
                 <Button
                   as={HashLink}
                   smooth
-                  to="/#contact"
+                  to={contactHref({ topic: 'events', source: '/event-funnel' })}
                   variant="primary"
                   size="lg"
                   className="rounded-pill px-4 fw-bold"
@@ -171,7 +172,7 @@ const EventFunnel = () => {
             <Button
               as={HashLink}
               smooth
-              to="/#contact"
+              to={contactHref({ topic: 'events', source: '/event-funnel' })}
               variant="primary"
               size="lg"
               className="rounded-pill px-5 fw-bold"

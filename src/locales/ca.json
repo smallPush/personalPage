@@ -1,8 +1,8 @@
 {
     "seo": {
         "home": {
-            "title": "SmallPush - Consultoria CiviCRM per a ONGs i Partits Polítics",
-            "description": "Experts en implementació ràpida de CiviCRM. Ajudem a ONGs i partits polítics a centralitzar dades, gestionar donants i potenciar el seu impacte en temps rècord.",
+            "title": "SmallPush | CiviCRM per a ONG i fundacions",
+            "description": "Consultoria CiviCRM per gestionar socis, integrar donacions amb Bizum, Redsys i SEPA i automatitzar el Model 182.",
             "keywords": "CiviCRM, Mètodes de Pagament, Stripe, Redsys, Drupal, CRM, ONG, partits polítics, implementació ràpida"
         }
     },
@@ -17,9 +17,15 @@
         "contact": "Contacte"
     },
     "hero": {
-        "subtitle": "Impulsem la teva ONG o fundació amb CiviCRM: centralitza socis, automatitza remeses SEPA i Model 182, integra donacions amb Bizum i Redsys, i redueix el treball manual del teu equip.",
-        "cta": "Comença a impulsar la teva organització",
-        "tagline": "Especialistes en tecnologia, captació i fiscalitat per a projectes amb impacte social."
+        "title": "CiviCRM per a ONG i fundacions",
+        "subtitle": "Centralitza la gestió de socis, donacions i esdeveniments. Integrem Bizum, Redsys i SEPA i t’ajudem a automatitzar el Model 182.",
+        "cta": "Sol·licita un diagnòstic gratuït de 30 min",
+        "needs": {
+            "memberships": "Gestionar socis i quotes",
+            "payments": "Rebre donacions amb Bizum i Redsys",
+            "modelo182": "Preparar el Model 182"
+        },
+        "foundations": "Consultoria per a fundacions a Barcelona"
     },
     "about": {
         "title": "Per què SmallPush",
@@ -143,21 +149,26 @@
         "contactEmail": "info@smallpush.org"
     },
     "contact": {
-        "title": "Contacta'ns",
-        "auditBadge": "Diagnòstic Gratuït de 30 min",
-        "auditTitle": "Vols revisar la captació o el CRM de la teva organització?",
-        "auditDesc": "Oferim una sessió tècnica gratuïta de 30 minuts per a fundacions i ONGs. Analitzem el teu cas sense compromís.",
+        "title": "Sol·licita un diagnòstic gratuït",
+        "auditDesc": "Explica’ns què vols resoldre. Revisarem el teu cas amb tu en una sessió tècnica de 30 minuts.",
         "name": "Nom",
         "email": "Correu Electrònic",
         "message": "Missatge",
-        "captcha": {
-            "question": "Selecciona la icona diferent",
-            "label": "Selecciona la icona diferent",
-            "error": "Incorrecte. Si us plau, torna-ho a provar."
-        },
         "submit": "Enviar Missatge",
         "success": "Missatge enviat amb èxit!",
-        "error": "Hi ha hagut un error en enviar el missatge. Si us plau, torna-ho a provar."
+        "error": "Hi ha hagut un error en enviar el missatge. Si us plau, torna-ho a provar.",
+        "topicLabel": "Tema de la consulta",
+        "topics": {
+            "memberships": "Gestió de socis i quotes",
+            "payments": "Donacions amb Bizum i Redsys",
+            "modelo182": "Model 182",
+            "events": "Inscripcions i pagaments d’esdeveniments",
+            "donors": "Captació de donants",
+            "foundations": "CiviCRM per a fundacions"
+        },
+        "sending": "S’està enviant…",
+        "emailAlternative": "També ens pots escriure a",
+        "rateLimit": "Ara hi ha massa enviaments. Espera un minut i torna-ho a provar."
     },
     "notices": {
         "title": "Notícies",
@@ -175,7 +186,9 @@
             "badge": "Suport Especialitzat per a ONGs",
             "title": "Necessites implantar això a la teva entitat?",
             "text": "A SmallPush t'ajudem a configurar el teu CiviCRM, passarel·les de pagament i models fiscals. Demana una sessió de diagnòstic gratuïta de 30 minuts.",
-            "button": "Demanar diagnòstic gratuït"
+            "button": "Demanar diagnòstic gratuït",
+            "payments": "Revisar les meves opcions de cobrament",
+            "modelo182": "Revisar el meu procés del Model 182"
         }
     },
     "cookies": {
@@ -363,5 +376,21 @@
             "success": "Gràcies! Hem rebut la teva sol·licitud. Ens posarem en contacte amb tu aviat.",
             "error": "Hi ha hagut un error en enviar el formulari. Si us plau, torna-ho a provar."
         }
+    },
+    "project": {
+        "title": "Projecte públic de Drupal i CiviCRM",
+        "goal": {
+            "label": "Objectiu",
+            "text": "Preparar una base reutilitzable per desplegar Drupal i CiviCRM junts."
+        },
+        "implementation": {
+            "label": "Implementació",
+            "text": "Integrem Drupal 11 i CiviCRM amb Composer i Docker, amb MariaDB i comprovacions de l’estat dels serveis."
+        },
+        "result": {
+            "label": "Resultat",
+            "text": "El repositori inclou un entorn reproduïble i una guia per desplegar-lo amb Docker Compose o Dokploy."
+        },
+        "link": "Consulta el codi i la guia a GitHub"
     }
 }

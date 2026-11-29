@@ -1,6 +1,7 @@
 import { Container, Row, Col, Card, Button } from 'react-bootstrap';
 import { useTranslation } from 'react-i18next';
 import { HashLink } from 'react-router-hash-link';
+import { contactHref } from '../config/contact';
 import GlassContainer from '../components/GlassContainer';
 import useSeo from '../utils/useSeo';
 
@@ -45,7 +46,7 @@ const DonorFunnel = () => {
     t('donorFunnel.narrative.text', 'Transforming interactions into impact through AI.'),
     {
       image: '/logo.png',
-      url: window.location.href,
+      url: globalThis.location?.href,
       keywords: 'donor funnel, AI, CiviCRM, Symfony, LangChain, automation'
     }
   );
@@ -158,7 +159,7 @@ const DonorFunnel = () => {
             <Button
               as={HashLink}
               smooth
-              to="/#contact"
+              to={contactHref({ topic: 'donors', source: '/donor-funnel' })}
               variant="primary"
               size="lg"
               className="rounded-pill px-5 py-3 fw-bold transition-all hover-scale shadow-lg"

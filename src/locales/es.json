@@ -1,8 +1,8 @@
 {
     "seo": {
         "home": {
-            "title": "SmallPush - Consultoría CiviCRM para ONGs y Partidos Políticos",
-            "description": "Expertos en implementación rápida de CiviCRM. Ayudamos a ONGs y partidos políticos a centralizar sus datos, gestionar donantes y potenciar su impacto en tiempo récord.",
+            "title": "SmallPush | CiviCRM para ONG y fundaciones",
+            "description": "Consultoría CiviCRM para gestionar socios, integrar donaciones con Bizum, Redsys y SEPA y automatizar el Modelo 182.",
             "keywords": "CiviCRM, Métodos de Pago, Stripe, Redsys, Drupal, CRM, ONG, partidos políticos, implementación rápida"
         }
     },
@@ -17,9 +17,15 @@
         "contact": "Contacto"
     },
     "hero": {
-        "subtitle": "Impulsamos tu ONG o fundación con CiviCRM: centraliza socios, automatiza remesas SEPA y Modelo 182, integra donaciones con Bizum y Redsys, y reduce el trabajo manual de tu equipo.",
-        "cta": "Empieza a impulsar tu organización",
-        "tagline": "Especialistas en tecnología, captación y fiscalidad para proyectos con impacto social."
+        "title": "CiviCRM para ONG y fundaciones",
+        "subtitle": "Centraliza la gestión de socios, donaciones y eventos. Integramos Bizum, Redsys y SEPA y te ayudamos a automatizar el Modelo 182.",
+        "cta": "Solicitar diagnóstico gratuito de 30 min",
+        "needs": {
+            "memberships": "Gestionar socios y cuotas",
+            "payments": "Recibir donaciones con Bizum y Redsys",
+            "modelo182": "Preparar el Modelo 182"
+        },
+        "foundations": "Consultoría para fundaciones en Barcelona"
     },
     "about": {
         "title": "Por qué SmallPush",
@@ -143,21 +149,26 @@
         "contactEmail": "info@smallpush.org"
     },
     "contact": {
-        "title": "Contáctanos",
-        "auditBadge": "Diagnóstico Gratuito de 30 min",
-        "auditTitle": "¿Quieres revisar la captación o el CRM de tu organización?",
-        "auditDesc": "Ofrecemos una sesión técnica gratuita de 30 minutos para fundaciones y ONGs. Analizamos tu caso sin compromiso.",
+        "title": "Solicita tu diagnóstico gratuito",
+        "auditDesc": "Cuéntanos qué quieres resolver. Revisaremos tu caso contigo en una sesión técnica de 30 minutos.",
         "name": "Nombre",
         "email": "Correo Electrónico",
         "message": "Mensaje",
-        "captcha": {
-            "question": "Selecciona el icono diferente",
-            "label": "Selecciona el icono diferente",
-            "error": "Incorrecto. Por favor inténtalo de nuevo."
-        },
         "submit": "Enviar Mensaje",
         "success": "¡Mensaje enviado con éxito!",
-        "error": "Hubo un error al enviar el mensaje. Por favor, inténtalo de nuevo."
+        "error": "Hubo un error al enviar el mensaje. Por favor, inténtalo de nuevo.",
+        "topicLabel": "Tema de la consulta",
+        "topics": {
+            "memberships": "Gestión de socios y cuotas",
+            "payments": "Donaciones con Bizum y Redsys",
+            "modelo182": "Modelo 182",
+            "events": "Inscripciones y pagos de eventos",
+            "donors": "Captación de donantes",
+            "foundations": "CiviCRM para fundaciones"
+        },
+        "sending": "Enviando…",
+        "emailAlternative": "También puedes escribir a",
+        "rateLimit": "Hay demasiados envíos en este momento. Espera un minuto y vuelve a intentarlo."
     },
     "notices": {
         "title": "Noticias",
@@ -175,7 +186,9 @@
             "badge": "Soporte Especializado para ONGs",
             "title": "¿Necesitas implantar esto en tu entidad?",
             "text": "En SmallPush te ayudamos a configurar tu CiviCRM, pasarelas de pago y modelos fiscales. Solicita una sesión de diagnóstico gratuita de 30 minutos.",
-            "button": "Solicitar diagnóstico gratuito"
+            "button": "Solicitar diagnóstico gratuito",
+            "payments": "Revisar mis opciones de cobro",
+            "modelo182": "Revisar mi proceso del Modelo 182"
         }
     },
     "cookies": {
@@ -363,5 +376,21 @@
             "success": "¡Gracias! Hemos recibido tu solicitud. Nos pondremos en contacto contigo pronto.",
             "error": "Hubo un error al enviar el formulario. Por favor, inténtalo de nuevo."
         }
+    },
+    "project": {
+        "title": "Proyecto público de Drupal y CiviCRM",
+        "goal": {
+            "label": "Objetivo",
+            "text": "Preparar una base reutilizable para desplegar Drupal y CiviCRM juntos."
+        },
+        "implementation": {
+            "label": "Implementación",
+            "text": "Integramos Drupal 11 y CiviCRM con Composer y Docker, con MariaDB y comprobaciones de estado para los servicios."
+        },
+        "result": {
+            "label": "Resultado",
+            "text": "El repositorio incluye un entorno reproducible y una guía para desplegarlo con Docker Compose o Dokploy."
+        },
+        "link": "Ver el código y la guía en GitHub"
     }
 }

@@ -1,8 +1,8 @@
 {
     "seo": {
         "home": {
-            "title": "SmallPush - CiviCRM Consulting for NGOs & Political Parties",
-            "description": "Experts in rapid CiviCRM implementation. We help NGOs and political parties centralize data, manage donors, and boost impact in record time.",
+            "title": "SmallPush | CiviCRM for nonprofits and foundations",
+            "description": "CiviCRM consulting for membership, donations with Bizum, Redsys and SEPA, and automated Modelo 182 reporting.",
             "keywords": "CiviCRM, Payment Methods, Stripe, Redsys, Drupal, CRM, Non-profit, political parties, rapid implementation"
         }
     },
@@ -17,9 +17,15 @@
         "contact": "Contact"
     },
     "hero": {
-        "subtitle": "Empowering your organization with CiviCRM: centralize contacts, automate processes, and dedicate more time to your mission.",
-        "cta": "Start empowering your organization",
-        "tagline": "Technology specialists for projects with social impact."
+        "title": "CiviCRM for nonprofits and foundations",
+        "subtitle": "Manage members, donations and events in one place. We integrate Bizum, Redsys and SEPA and help you automate Spain’s Modelo 182 reporting.",
+        "cta": "Request a free 30-minute consultation",
+        "needs": {
+            "memberships": "Manage members and dues",
+            "payments": "Accept donations with Bizum and Redsys",
+            "modelo182": "Prepare Modelo 182 reporting"
+        },
+        "foundations": "Consulting for foundations in Barcelona"
     },
     "about": {
         "title": "Why SmallPush",
@@ -143,21 +149,26 @@
         "contactEmail": "info@smallpush.org"
     },
     "contact": {
-        "title": "Contact Us",
-        "auditBadge": "Free 30-min Technical Audit",
-        "auditTitle": "Want to review your organization's CRM or donor acquisition?",
-        "auditDesc": "We offer a free 30-minute technical session for foundations and NGOs. No commitment required.",
+        "title": "Request a free consultation",
+        "auditDesc": "Tell us what you want to solve. We’ll review it with you in a 30-minute technical consultation.",
         "name": "Name",
         "email": "Email Address",
         "message": "Message",
-        "captcha": {
-            "question": "Select the different icon",
-            "label": "Select the different icon",
-            "error": "Incorrect. Please try again."
-        },
         "submit": "Send Message",
         "success": "Message sent successfully!",
-        "error": "There was an error sending the message. Please try again."
+        "error": "There was an error sending the message. Please try again.",
+        "topicLabel": "Inquiry topic",
+        "topics": {
+            "memberships": "Membership and dues",
+            "payments": "Donations with Bizum and Redsys",
+            "modelo182": "Modelo 182 reporting",
+            "events": "Event registration and payments",
+            "donors": "Donor acquisition",
+            "foundations": "CiviCRM for foundations"
+        },
+        "sending": "Sending…",
+        "emailAlternative": "You can also email",
+        "rateLimit": "There are too many submissions right now. Wait a minute and try again."
     },
     "notices": {
         "title": "News",
@@ -175,7 +186,9 @@
             "badge": "Specialized Support for Nonprofits",
             "title": "Need help implementing this in your organization?",
             "text": "At SmallPush, we help configure CiviCRM, payment gateways, and tax workflows. Request a free 30-minute consultation.",
-            "button": "Request Free Consultation"
+            "button": "Request Free Consultation",
+            "payments": "Review my payment options",
+            "modelo182": "Review my Modelo 182 process"
         }
     },
     "cookies": {
@@ -363,5 +376,21 @@
             "success": "Thank you! We have received your request. We will contact you shortly.",
             "error": "There was an error submitting the form. Please try again."
         }
+    },
+    "project": {
+        "title": "Public Drupal and CiviCRM project",
+        "goal": {
+            "label": "Goal",
+            "text": "Build a reusable starting point for deploying Drupal and CiviCRM together."
+        },
+        "implementation": {
+            "label": "Implementation",
+            "text": "We integrated Drupal 11 and CiviCRM using Composer and Docker, with MariaDB and service health checks."
+        },
+        "result": {
+            "label": "Result",
+            "text": "The repository provides a reproducible environment and a guide to deploying it with Docker Compose or Dokploy."
+        },
+        "link": "View the code and guide on GitHub"
     }
 }

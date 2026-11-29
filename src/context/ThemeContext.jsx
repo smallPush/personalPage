@@ -3,8 +3,7 @@ import { ThemeContext } from './themeContextValue';
 
 export const ThemeProvider = ({ children }) => {
   const [theme, setTheme] = useState(() => {
-    // Light is default as requested
-    return localStorage.getItem('app-theme') || 'light';
+    return typeof window === 'undefined' ? 'light' : localStorage.getItem('app-theme') || 'light';
   });
 
   useEffect(() => {

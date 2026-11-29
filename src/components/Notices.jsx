@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { HashLink } from 'react-router-hash-link';
 import { notices } from '../data/notices';
+import { contactHref, GUIDE_TOPICS } from '../config/contact';
 import useSeo from '../utils/useSeo';
 import GlassContainer from './GlassContainer';
 import remarkGfm from 'remark-gfm';
@@ -64,6 +65,7 @@ const NoticeContent = ({ content, singleNoticeId, noticeId, t }) => {
             <ReactMarkdown
                 remarkPlugins={[remarkGfm]}
                 components={{
+                    h1: ({ children }) => singleNoticeId ? <h1>{children}</h1> : <h2>{children}</h2>,
                     a: ({ ...props }) => {
                         const href = props.href || '';
                         const isInternal = href.startsWith('/') || href.startsWith('#');
@@ -190,7 +192,7 @@ const NoticeFilter = ({ selectedTag, setSelectedTag, t }) => {
     );
 };
 
-const Notices = ({ singleNoticeId }) => {
+const Notices = ({ singleNoticeId, initialPosts }) => {
     const { t, i18n } = useTranslation();
     const [selectedTag, setSelectedTag] = useState(null);
 
@@ -207,6 +209,7 @@ const Notices = ({ singleNoticeId }) => {
 
     // SEO management for single notice view
     const currentNotice = singleNoticeId ? noticesById.get(singleNoticeId)?.[0] : null;
+    const contactTopic = GUIDE_TOPICS.get(singleNoticeId);
 
     // Helper to get localized field or fallback to English
     const getLocalizedField = useCallback((fieldObj) => {
@@ -221,12 +224,12 @@ const Notices = ({ singleNoticeId }) => {
         {
             keywords: getLocalizedField(currentNotice?.keywords) || t('notices.seoKeywords', 'news, updates, technology, smallpush'),
             type: singleNoticeId ? 'article' : 'website',
-            url: window.location.href,
+            url: globalThis.location?.href,
             image: currentNotice?.image || '/logo.png' // Fallback to logo if no image
         }
     );
 
-    const [posts, setPosts] = useState({});
+    const [posts, setPosts] = useState(initialPosts || {});
 
     useEffect(() => {
         let ignore = false;
@@ -276,21 +279,17 @@ const Notices = ({ singleNoticeId }) => {
         };
     }, [currentLang, displayNotices]);
 
-    // structured data for SEO
-    const jsonLd = useMemo(() => {
-        if (!currentNotice) return null;
-        return {
-            "@context": "https://schema.org",
-            "@type": "NewsArticle",
-            "headline": getLocalizedField(currentNotice.seoTitle),
-            "datePublished": currentNotice.date,
-            "description": getLocalizedField(currentNotice.seoDescription),
-            "author": {
-                "@type": "Organization",
-                "name": "SmallPush"
-            }
-        };
-    }, [currentNotice, getLocalizedField]);
+    const jsonLd = currentNotice && !initialPosts ? {
+        "@context": "https://schema.org",
+        "@type": "NewsArticle",
+        "headline": getLocalizedField(currentNotice.seoTitle),
+        "datePublished": currentNotice.date,
+        "description": getLocalizedField(currentNotice.seoDescription),
+        "author": {
+            "@type": "Organization",
+            "name": "SmallPush"
+        }
+    } : null;
 
     return (
         <div id="notices" className="py-5">
@@ -300,7 +299,11 @@ const Notices = ({ singleNoticeId }) => {
                 </script>
             )}
             <div className="d-flex justify-content-between align-items-center mb-5 mt-4">
-                <h2 className="text-fluid-lg mb-0">{singleNoticeId ? t('notices.itemTitle', 'News Item') : t('notices.title', 'News')}</h2>
+                {singleNoticeId ? (
+                    <p className="text-fluid-lg fw-semibold mb-0">{t('notices.itemTitle', 'News Item')}</p>
+                ) : (
+                    <h1 className="text-fluid-lg mb-0">{t('notices.title', 'News')}</h1>
+                )}
                 {singleNoticeId && (
                     <Button as={Link} to="/news" variant="primary" className="rounded-pill px-4">
                         {t('notices.back', 'Back to News')}
@@ -367,8 +370,16 @@ const Notices = ({ singleNoticeId }) => {
                                         <p className="small text-muted mb-4">
                                             {t('notices.cta.text', 'En SmallPush te ayudamos a configurar tu CiviCRM, pasarelas de pago y modelos fiscales. Solicita una sesión de diagnóstico gratuita de 30 minutos.')}
                                         </p>
-                                        <Button as={HashLink} smooth to="/#contact" variant="primary" className="rounded-pill px-4 py-2 fw-semibold">
-                                            {t('notices.cta.button', 'Solicitar diagnóstico gratuito')}
+                                        <Button
+                                            as={HashLink}
+                                            smooth
+                                            to={contactHref({ topic: contactTopic, source: `/news/${notice.id}` })}
+                                            variant="primary"
+                                            className="rounded-pill px-4 py-2 fw-semibold"
+                                        >
+                                            {contactTopic
+                                                ? t(`notices.cta.${contactTopic}`)
+                                                : t('notices.cta.button', 'Solicitar diagnóstico gratuito')}
                                         </Button>
                                     </div>
                                 </div>

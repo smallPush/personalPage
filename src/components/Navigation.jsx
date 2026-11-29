@@ -48,7 +48,7 @@ const Navigation = () => {
             window.scrollTo(0, 0);
           }}>
             <img
-              src="logo.svg"
+              src="/logo.svg"
               width="36"
               height="36"
               className="d-inline-block me-2 rounded-1"

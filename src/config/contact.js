@@ -1,0 +1,31 @@
+import { notices } from '../data/notices';
+
+export const CONTACT_TOPICS = ['memberships', 'payments', 'modelo182', 'events', 'donors', 'foundations'];
+
+export const GUIDE_TOPICS = new Map([
+    ['civicrm-bizum-redsys-donaciones', 'payments'],
+    ['civicrm-modelo-182-guia-fiscal', 'modelo182'],
+]);
+
+const contactSources = new Set([
+    '/', '/fundaciones-barcelona', '/event-funnel', '/donor-funnel',
+    ...notices.map(({ id }) => `/news/${id}`),
+]);
+
+export function contactHref({ topic, source }) {
+    const params = new URLSearchParams();
+    if (topic) params.set('tema', topic);
+    if (source && source !== '/') params.set('origen', source);
+    return params.size ? `/?${params}#contact` : '/#contact';
+}
+
+export function getContactContext(search) {
+    const params = new URLSearchParams(search);
+    const topic = params.get('tema');
+    const source = params.get('origen');
+
+    return {
+        topic: CONTACT_TOPICS.includes(topic) ? topic : '',
+        source: contactSources.has(source) ? source : '/',
+    };
+}

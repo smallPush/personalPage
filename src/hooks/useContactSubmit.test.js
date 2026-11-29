@@ -1,111 +1,67 @@
-import { renderHook, act } from '@testing-library/react';
-import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { act, renderHook } from '@testing-library/react';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import useContactSubmit from './useContactSubmit';
+import { COOKIE_CONSENT_KEY } from '../utils/cookieConsent';
 
-vi.mock('react-i18next', () => ({
-    useTranslation: () => ({
-        t: (key) => key,
-    }),
-}));
+vi.mock('react-i18next', () => ({ useTranslation: () => ({ t: (key) => key }) }));
 
-// Mock fetch
-globalThis.fetch = vi.fn();
+function submission() {
+  const form = document.createElement('form');
+  form.innerHTML = '<input name="name" value="Test User"><input name="email" value="test@example.com">';
+  return { currentTarget: form, preventDefault: vi.fn() };
+}
 
 describe('useContactSubmit', () => {
-    const mockFormData = { name: 'John Doe', email: 'john@example.com', message: 'Hello' };
+  beforeEach(() => {
+    vi.stubEnv('VITE_FORMSPREE_ID', 'testForm123');
+    vi.stubGlobal('fetch', vi.fn());
+    vi.stubGlobal('gtag', vi.fn());
+  });
 
-    beforeEach(() => {
-        vi.clearAllMocks();
-        vi.stubEnv('VITE_TELEGRAM_BOT_TOKEN', 'test-bot-token');
-        vi.stubEnv('VITE_TELEGRAM_CHAT_ID', 'test-chat-id');
+  afterEach(() => {
+    localStorage.removeItem(COOKIE_CONSENT_KEY);
+    vi.unstubAllEnvs();
+    vi.unstubAllGlobals();
+  });
+
+  it.each(['', '//example.com'])('rejects an unconfigured or malformed form ID (%s)', async (id) => {
+    vi.stubEnv('VITE_FORMSPREE_ID', id);
+    const { result } = renderHook(() => useContactSubmit());
+    const event = submission();
+    await act(() => result.current.submitContactForm(event));
+    expect(event.preventDefault).toHaveBeenCalled();
+    expect(result.current.formAction).toBeUndefined();
+    expect(result.current.status).toBe('error');
+    expect(fetch).not.toHaveBeenCalled();
+  });
+
+  it('prevents concurrent delivery and only tracks with analytics consent', async () => {
+    let finish;
+    fetch.mockImplementationOnce(() => new Promise((resolve) => { finish = resolve; }));
+    localStorage.setItem(COOKIE_CONSENT_KEY, JSON.stringify({ analytics: false }));
+    const { result } = renderHook(() => useContactSubmit());
+    let first;
+    act(() => { first = result.current.submitContactForm(submission()); });
+
+    expect(result.current.isSubmitting).toBe(true);
+    expect(await result.current.submitContactForm(submission())).toBe(false);
+    expect(fetch).toHaveBeenCalledTimes(1);
+
+    await act(async () => {
+      finish({ ok: true });
+      expect(await first).toBe(true);
     });
+    expect(result.current.status).toBe('success');
+    expect(result.current.isSubmitting).toBe(false);
+    expect(window.gtag).not.toHaveBeenCalled();
+  });
 
-    it('initializes with default state', () => {
-        const { result } = renderHook(() => useContactSubmit());
-
-        expect(result.current.status).toEqual({ type: '', msg: '' });
-        expect(result.current.isSubmitting).toBe(false);
-    });
-
-    it('sets error if captcha is not verified', async () => {
-        const { result } = renderHook(() => useContactSubmit());
-
-        await act(async () => {
-            await result.current.submitContactForm(mockFormData, false);
-        });
-
-        expect(result.current.status).toEqual({ type: 'danger', msg: 'contact.captcha.error' });
-        expect(fetch).not.toHaveBeenCalled();
-    });
-
-    it('submits successfully and calls onSuccess', async () => {
-        fetch.mockResolvedValueOnce({ ok: true });
-        const onSuccess = vi.fn();
-
-        const { result } = renderHook(() => useContactSubmit());
-
-        await act(async () => {
-            await result.current.submitContactForm(mockFormData, true, onSuccess);
-        });
-
-        expect(fetch).toHaveBeenCalledTimes(1);
-        expect(result.current.status).toEqual({ type: 'success', msg: 'contact.success' });
-        expect(result.current.isSubmitting).toBe(false);
-        expect(onSuccess).toHaveBeenCalledTimes(1);
-    });
-
-    it('submits successfully without onSuccess callback', async () => {
-        fetch.mockResolvedValueOnce({ ok: true });
-
-        const { result } = renderHook(() => useContactSubmit());
-
-        await act(async () => {
-            await result.current.submitContactForm(mockFormData, true);
-        });
-
-        expect(fetch).toHaveBeenCalledTimes(1);
-        expect(result.current.status).toEqual({ type: 'success', msg: 'contact.success' });
-        expect(result.current.isSubmitting).toBe(false);
-    });
-
-    it('sets error on fetch failure', async () => {
-        fetch.mockResolvedValueOnce({ ok: false });
-
-        const { result } = renderHook(() => useContactSubmit());
-
-        await act(async () => {
-            await result.current.submitContactForm(mockFormData, true);
-        });
-
-        expect(result.current.status).toEqual({ type: 'danger', msg: 'contact.error' });
-        expect(result.current.isSubmitting).toBe(false);
-    });
-
-    it('sets error on fetch exception', async () => {
-        fetch.mockRejectedValueOnce(new Error('Network error'));
-
-        const { result } = renderHook(() => useContactSubmit());
-
-        await act(async () => {
-            await result.current.submitContactForm(mockFormData, true);
-        });
-
-        expect(result.current.status).toEqual({ type: 'danger', msg: 'contact.error' });
-        expect(result.current.isSubmitting).toBe(false);
-    });
-
-    it('sets error if environment variables are missing', async () => {
-        vi.stubEnv('VITE_TELEGRAM_BOT_TOKEN', '');
-        vi.stubEnv('VITE_TELEGRAM_CHAT_ID', '');
-
-        const { result } = renderHook(() => useContactSubmit());
-
-        await act(async () => {
-            await result.current.submitContactForm(mockFormData, true);
-        });
-
-        expect(result.current.status).toEqual({ type: 'danger', msg: 'contact.error' });
-        expect(fetch).not.toHaveBeenCalled();
-        expect(result.current.isSubmitting).toBe(false);
-    });
+  it('reports delivery failures without tracking a lead', async () => {
+    fetch.mockRejectedValueOnce(new Error('Network error'));
+    const { result } = renderHook(() => useContactSubmit());
+    await act(() => result.current.submitContactForm(submission()));
+    expect(result.current.status).toBe('error');
+    expect(result.current.isSubmitting).toBe(false);
+    expect(window.gtag).not.toHaveBeenCalled();
+  });
 });

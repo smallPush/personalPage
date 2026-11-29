@@ -57,6 +57,18 @@ describe('Notices Component', () => {
     expect(screen.getByText('News')).toBeInTheDocument();
   });
 
+  it.each([
+    ['civicrm-bizum-redsys-donaciones', 'payments'],
+    ['civicrm-modelo-182-guia-fiscal', 'modelo182'],
+  ])('links %s to its contact topic', async (id, topic) => {
+    await act(async () => {
+      renderNotices({ singleNoticeId: id });
+    });
+    expect(screen.getByRole('button', { name: `notices.cta.${topic}` })).toHaveAttribute(
+      'href', `/?tema=${topic}&origen=%2Fnews%2F${id}#contact`,
+    );
+  });
+
   it('renders notices tags', async () => {
     await act(async () => {
       renderNotices();

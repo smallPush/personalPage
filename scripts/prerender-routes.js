@@ -2,6 +2,7 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { createServer } from 'vite';
 import { notices } from '../src/data/notices.js';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -21,14 +22,19 @@ if (!fs.existsSync(templatePath)) {
   process.exit(1);
 }
 
-const baseHtml = fs.readFileSync(templatePath, 'utf8');
+const baseHtml = fs.readFileSync(templatePath, 'utf8')
+  .replace(/(<div id="root">)[\s\S]*?(<\/div>\s*<\/body>)/, '$1$2');
+const noticesDir = path.join(__dirname, '../public/notices');
+const homeSeo = JSON.parse(fs.readFileSync(path.join(__dirname, '../src/locales/es.json'), 'utf8')).seo.home;
+
+function readSpanishNotice(notice) {
+  const localizedFile = path.join(noticesDir, `es_${notice.filename}`);
+  const filename = fs.existsSync(localizedFile) ? localizedFile : path.join(noticesDir, notice.filename);
+  return fs.readFileSync(filename, 'utf8');
+}
 
 const staticRouteMeta = {
-  '/': {
-    title: 'SmallPush | Consultoría CiviCRM, Donaciones y Automatización para ONGs y Fundaciones',
-    description: 'Especialistas en CiviCRM, pasarelas de pago (Redsys, Bizum, Stripe, SEPA) y automatización del Modelo 182 para entidades del Tercer Sector.',
-    keywords: 'CiviCRM España, CiviCRM Redsys, CiviCRM Bizum, Modelo 182, donaciones recurrentes, CRM para ONG, Drupal fundaciones'
-  },
+  '/': homeSeo,
   '/donor-funnel': {
     title: 'Embudo de Donantes con IA | Captación para ONGs y Fundaciones - SmallPush',
     description: 'Automatiza la captación y fidelización de donantes para tu ONG o fundación con IA conversacional, LangChain y CiviCRM.',
@@ -58,8 +64,8 @@ const escapeHtml = (str = '') =>
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;');
 
-function generateHtmlForRoute(route, meta, noticeData = null) {
-  let html = baseHtml;
+function generateHtmlForRoute(route, meta, body, noticeData = null) {
+  let html = baseHtml.replace('<div id="root"></div>', () => `<div id="root">${body}</div>`);
   const fullUrl = route === '/' ? BASE_URL : `${BASE_URL}${route}`;
   const title = meta.title;
   const description = meta.description;
@@ -165,41 +171,40 @@ function generateHtmlForRoute(route, meta, noticeData = null) {
   return html;
 }
 
-// Generate static routes
-for (const [route, meta] of Object.entries(staticRouteMeta)) {
-  if (route === '/') {
-    const homeHtml = generateHtmlForRoute('/', meta);
-    fs.writeFileSync(templatePath, homeHtml);
-    console.log('✓ Prerendered / (index.html)');
-    continue;
-  }
-
-  const targetDir = path.join(DIST_DIR, route.replace(/^\//, ''));
-  if (!fs.existsSync(targetDir)) {
-    fs.mkdirSync(targetDir, { recursive: true });
-  }
-  const filePath = path.join(targetDir, 'index.html');
-  fs.writeFileSync(filePath, generateHtmlForRoute(route, meta));
-  console.log(`✓ Prerendered ${route} -> ${filePath.replace(DIST_DIR, '')}`);
+function writeRoute(route, html) {
+  const targetDir = path.join(DIST_DIR, route.slice(1));
+  fs.mkdirSync(targetDir, { recursive: true });
+  fs.writeFileSync(path.join(targetDir, 'index.html'), html);
+  console.log(`✓ Prerendered ${route}`);
 }
 
-// Generate dynamic notice routes
-for (const notice of notices) {
-  const route = `/news/${notice.id}`;
-  const meta = {
-    title: notice.seoTitle?.es || notice.seoTitle?.en || `${notice.id} - SmallPush`,
-    description: notice.seoDescription?.es || notice.seoDescription?.en || '',
-    keywords: notice.keywords?.es || notice.keywords?.en || '',
-    image: `${BASE_URL}/logo.png`
-  };
+const vite = await createServer({
+  mode: 'production',
+  appType: 'custom',
+  server: { middlewareMode: true, hmr: false, watch: null, ws: false },
+});
 
-  const targetDir = path.join(DIST_DIR, 'news', notice.id);
-  if (!fs.existsSync(targetDir)) {
-    fs.mkdirSync(targetDir, { recursive: true });
+try {
+  const { createPageRenderer } = await vite.ssrLoadModule('/scripts/render-page.jsx');
+  const renderPage = await createPageRenderer();
+  const posts = Object.fromEntries(notices.map((notice) => [notice.id, readSpanishNotice(notice)]));
+
+  for (const [route, meta] of Object.entries(staticRouteMeta)) {
+    const body = renderPage(route, route === '/news' ? posts : undefined);
+    writeRoute(route, generateHtmlForRoute(route, meta, body));
   }
-  const filePath = path.join(targetDir, 'index.html');
-  fs.writeFileSync(filePath, generateHtmlForRoute(route, meta, notice));
-  console.log(`✓ Prerendered ${route} -> ${filePath.replace(DIST_DIR, '')}`);
-}
 
-console.log('All routes prerendered successfully for GitHub Pages SEO (HTTP 200).');
+  for (const notice of notices) {
+    const route = `/news/${notice.id}`;
+    const meta = {
+      title: notice.seoTitle?.es || notice.seoTitle?.en || `${notice.id} - SmallPush`,
+      description: notice.seoDescription?.es || notice.seoDescription?.en || '',
+      keywords: notice.keywords?.es || notice.keywords?.en || '',
+      image: `${BASE_URL}/logo.png`,
+    };
+    const body = renderPage(route, { [notice.id]: posts[notice.id] });
+    writeRoute(route, generateHtmlForRoute(route, meta, body, notice));
+  }
+} finally {
+  await vite.close();
+}

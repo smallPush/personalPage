@@ -1,8 +1,9 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { Container, Row, Col, Card, Button, Badge, Form, Alert } from 'react-bootstrap';
 import { useTranslation } from 'react-i18next';
 import { useSearchParams } from 'react-router-dom';
 import GlassContainer from '../components/GlassContainer';
+import useContactSubmit from '../hooks/useContactSubmit';
 import useSeo from '../utils/useSeo';
 
 const ValueCard = ({ icon, title, text }) => (
@@ -20,75 +21,25 @@ const ValueCard = ({ icon, title, text }) => (
 const CiviCrmFunnel = () => {
   const { t } = useTranslation();
   const [searchParams] = useSearchParams();
-  
-  // Extraer parámetros cid y cs si provienen de un mailing de CiviCRM
-  const cid = searchParams.get('cid') || '';
-  const cs = searchParams.get('cs') || '';
-
-  const [formData, setFormData] = useState({
-    foundationName: '',
-    contactName: '',
-    email: '',
-    phone: '',
-    problem: '',
-    cid: cid,
-    cs: cs
-  });
-
-  const [status, setStatus] = useState({ submitting: false, success: false, error: false });
+  const cid = searchParams.get('cid');
+  const source = '/fundaciones-barcelona';
+  const topic = 'foundations';
+  const { status, feedback, isSubmitting, formAction, submitContactForm } = useContactSubmit({ source, topic });
 
   useSeo(
     t('civiFunnelBcn.seo.title', 'Integración CiviCRM para Fundaciones en Barcelona - SmallPush'),
     t('civiFunnelBcn.seo.description', 'Centraliza la gestión de socios, donativos y modelos fiscales de tu fundación con CiviCRM.'),
     {
       image: '/logo.png',
-      url: window.location.href,
+      url: globalThis.location ? new URL(source, globalThis.location.origin).href : undefined,
       keywords: 'CiviCRM, fundaciones, Barcelona, tercer sector, CRM, modelo 182, donativos'
     }
   );
 
-  const handleChange = (e) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value
-    });
-  };
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    setStatus({ submitting: true, success: false, error: false });
-    
-    try {
-      const botToken = import.meta.env.VITE_TELEGRAM_BOT_TOKEN;
-      const chatId = import.meta.env.VITE_TELEGRAM_CHAT_ID;
-
-      if (botToken && chatId) {
-        const text = `🏛️ *Nueva Solicitud: Fundaciones Barcelona*\n\n*Fundación:* ${formData.foundationName}\n*Contacto:* ${formData.contactName}\n*Email:* ${formData.email}\n*Teléfono:* ${formData.phone}\n*Reto/Problema:*\n${formData.problem}${formData.cid ? `\n\n*CiviCRM CID:* ${formData.cid}` : ''}`;
-        const response = await fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            chat_id: chatId,
-            text: text,
-            parse_mode: 'Markdown'
-          })
-        });
-
-        if (!response.ok) {
-          throw new Error('Error al enviar el formulario a través del bot');
-        }
-      } else {
-        // Simulación para entornos de desarrollo o tests
-        await new Promise(resolve => setTimeout(resolve, 800));
-      }
-      
-      setStatus({ submitting: false, success: true, error: false });
-      setFormData({ ...formData, foundationName: '', contactName: '', email: '', phone: '', problem: '' });
-    } catch (err) {
-      console.error(err);
-      setStatus({ submitting: false, success: false, error: true });
-    }
-  };
+  async function handleSubmit(event) {
+    const form = event.currentTarget;
+    if (await submitContactForm(event)) form.reset();
+  }
 
   return (
     <div className="civicrm-funnel-page py-5">
@@ -153,24 +104,19 @@ const CiviCrmFunnel = () => {
                 <h2 className="display-5 fw-bold mb-3">{t('civiFunnelBcn.form.title')}</h2>
                 <p className="lead text-muted mb-5">{t('civiFunnelBcn.form.subtitle')}</p>
                 
-                {status.success && (
-                  <Alert variant="success" className="mb-4">
-                    <i className="fa-solid fa-check-circle me-2"></i>
-                    {t('civiFunnelBcn.form.success')}
-                  </Alert>
-                )}
-                
-                {status.error && (
-                  <Alert variant="danger" className="mb-4">
-                    <i className="fa-solid fa-triangle-exclamation me-2"></i>
-                    {t('civiFunnelBcn.form.error')}
+                {feedback && (
+                  <Alert variant={status === 'success' ? 'success' : 'danger'} className="mb-4">
+                    {status === 'rateLimit' ? feedback : t(`civiFunnelBcn.form.${status}`)}
                   </Alert>
                 )}
 
-                <Form onSubmit={handleSubmit} className="text-start">
-                  {/* Campos ocultos para mantener la traza de CiviCRM si vienen del mailing */}
-                  <input type="hidden" name="cid" value={formData.cid} />
-                  <input type="hidden" name="cs" value={formData.cs} />
+                <Form action={formAction} method="post" onSubmit={handleSubmit} className="text-start">
+                  <div hidden>
+                    <input type="text" name="_gotcha" tabIndex={-1} autoComplete="off" />
+                  </div>
+                  <input type="hidden" name="contact_origin" value={source} />
+                  <input type="hidden" name="contact_topic" value={topic} />
+                  {/^\d{1,12}$/.test(cid || '') && <input type="hidden" name="cid" value={cid} />}
 
                   <Row className="g-4 mb-4">
                     <Col md={6}>
@@ -179,10 +125,10 @@ const CiviCrmFunnel = () => {
                         <Form.Control
                           type="text"
                           name="foundationName"
-                          value={formData.foundationName}
-                          onChange={handleChange}
+                          autoComplete="organization"
+                          maxLength={160}
                           required
-                          className="bg-white border-0 shadow-sm p-3"
+                          className="shadow-sm p-3"
                         />
                       </Form.Group>
                     </Col>
@@ -191,11 +137,11 @@ const CiviCrmFunnel = () => {
                         <Form.Label className="fw-bold">{t('civiFunnelBcn.form.contactName', 'Persona de Contacto')}</Form.Label>
                         <Form.Control
                           type="text"
-                          name="contactName"
-                          value={formData.contactName}
-                          onChange={handleChange}
+                          name="name"
+                          autoComplete="name"
+                          maxLength={120}
                           required
-                          className="bg-white border-0 shadow-sm p-3"
+                          className="shadow-sm p-3"
                         />
                       </Form.Group>
                     </Col>
@@ -205,10 +151,10 @@ const CiviCrmFunnel = () => {
                         <Form.Control
                           type="email"
                           name="email"
-                          value={formData.email}
-                          onChange={handleChange}
+                          autoComplete="email"
+                          maxLength={254}
                           required
-                          className="bg-white border-0 shadow-sm p-3"
+                          className="shadow-sm p-3"
                         />
                       </Form.Group>
                     </Col>
@@ -218,10 +164,10 @@ const CiviCrmFunnel = () => {
                         <Form.Control
                           type="tel"
                           name="phone"
-                          value={formData.phone}
-                          onChange={handleChange}
+                          autoComplete="tel"
+                          maxLength={40}
                           required
-                          className="bg-white border-0 shadow-sm p-3"
+                          className="shadow-sm p-3"
                         />
                       </Form.Group>
                     </Col>
@@ -231,11 +177,10 @@ const CiviCrmFunnel = () => {
                         <Form.Control
                           as="textarea"
                           rows={4}
-                          name="problem"
-                          value={formData.problem}
-                          onChange={handleChange}
+                          name="message"
+                          maxLength={3000}
                           required
-                          className="bg-white border-0 shadow-sm p-3"
+                          className="shadow-sm p-3"
                         />
                       </Form.Group>
                     </Col>
@@ -245,17 +190,16 @@ const CiviCrmFunnel = () => {
                       type="submit"
                       variant="primary"
                       size="lg"
-                      disabled={status.submitting}
+                      disabled={isSubmitting}
                       className="rounded-pill px-5 py-3 fw-bold transition-all hover-scale shadow-lg w-100 w-md-auto"
                     >
-                      {status.submitting ? (
-                        <span><i className="fa-solid fa-circle-notch fa-spin me-2"></i>Enviando...</span>
-                      ) : (
-                        t('civiFunnelBcn.form.submit')
-                      )}
+                      {t(isSubmitting ? 'contact.sending' : 'civiFunnelBcn.form.submit')}
                     </Button>
                   </div>
                 </Form>
+                <p className="small mt-3 mb-0">
+                  {t('contact.emailAlternative')} <a href="mailto:info@smallpush.org">info@smallpush.org</a>
+                </p>
               </GlassContainer>
             </Col>
           </Row>

@@ -35,8 +35,8 @@ describe('EventFunnel Page', () => {
     expect(screen.getByText('eventFunnel.deliverables.title')).toBeInTheDocument();
     expect(screen.getByText('eventFunnel.cta.title')).toBeInTheDocument();
 
-    expect(screen.getByRole('button', { name: 'eventFunnel.hero.primaryCta' })).toHaveAttribute('href', '/#contact');
-    expect(screen.getByRole('button', { name: 'eventFunnel.cta.button' })).toHaveAttribute('href', '/#contact');
+    expect(screen.getByRole('button', { name: 'eventFunnel.hero.primaryCta' })).toHaveAttribute('href', '/?tema=events&origen=%2Fevent-funnel#contact');
+    expect(screen.getByRole('button', { name: 'eventFunnel.cta.button' })).toHaveAttribute('href', '/?tema=events&origen=%2Fevent-funnel#contact');
   });
 
   it('calls useSeo with expected parameters', () => {

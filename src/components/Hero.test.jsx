@@ -22,7 +22,7 @@ describe('Hero Component', () => {
 
   it('renders the main title', () => {
     renderHero();
-    const titleElement = screen.getByRole('heading', { level: 1, name: 'SmallPush' });
+    const titleElement = screen.getByRole('heading', { level: 1, name: 'hero.title' });
     expect(titleElement).toBeInTheDocument();
   });
 
@@ -43,6 +43,6 @@ describe('Hero Component', () => {
     renderHero();
     const imageElement = screen.getByRole('img', { name: 'SmallPush Icon' });
     expect(imageElement).toBeInTheDocument();
-    expect(imageElement).toHaveAttribute('src', 'logo-alt.svg');
+    expect(imageElement).toHaveAttribute('src', '/logo-alt.svg');
   });
 });

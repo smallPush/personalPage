@@ -1,7 +1,7 @@
 import React from 'react';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
-import { vi, describe, it, expect, beforeEach } from 'vitest';
+import { vi, describe, it, expect, beforeEach, afterEach } from 'vitest';
 import CiviCrmFunnel from './CiviCrmFunnel';
 import useSeo from '../utils/useSeo';
 
@@ -15,16 +15,21 @@ vi.mock('react-i18next', () => ({
   })
 }));
 
-globalThis.fetch = vi.fn();
-
 describe('CiviCrmFunnel Page', () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    vi.stubEnv('VITE_FORMSPREE_ID', 'testForm123');
+    vi.stubGlobal('fetch', vi.fn());
   });
 
-  const renderComponent = () =>
+  afterEach(() => {
+    vi.unstubAllEnvs();
+    vi.unstubAllGlobals();
+  });
+
+  const renderComponent = (url = '/fundaciones-barcelona') =>
     render(
-      <MemoryRouter>
+      <MemoryRouter initialEntries={[url]}>
         <CiviCrmFunnel />
       </MemoryRouter>
     );
@@ -49,7 +54,8 @@ describe('CiviCrmFunnel Page', () => {
   });
 
   it('submits form successfully', async () => {
-    renderComponent();
+    fetch.mockResolvedValueOnce({ ok: true });
+    renderComponent('/fundaciones-barcelona?cid=1234&cs=private-checksum');
 
     fireEvent.change(screen.getByLabelText('civiFunnelBcn.form.foundationName'), {
       target: { value: 'Fundación Solidaria' }
@@ -72,7 +78,19 @@ describe('CiviCrmFunnel Page', () => {
 
     await waitFor(() => {
       expect(screen.getByText('civiFunnelBcn.form.success')).toBeInTheDocument();
-    }, { timeout: 3000 });
+    });
+    expect(fetch).toHaveBeenCalledTimes(1);
+    const [[url, request]] = fetch.mock.calls;
+    expect(url).toBe('https://formspree.io/f/testForm123');
+    expect(Object.fromEntries(request.body)).toMatchObject({
+      foundationName: 'Fundación Solidaria',
+      name: 'Laura García',
+      contact_origin: '/fundaciones-barcelona',
+      contact_topic: 'foundations',
+      cid: '1234',
+    });
+    expect(request.body.has('cs')).toBe(false);
+    expect(screen.getByLabelText('civiFunnelBcn.form.foundationName')).toHaveValue('');
   });
 
   it('calls useSeo with expected parameters', () => {
