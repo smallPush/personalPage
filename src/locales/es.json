@@ -286,59 +286,65 @@
         }
     },
     "donorFunnel": {
-        "hero": {
-            "title": "Embudo de Donantes con IA",
-            "subtitle": "Automatización Empática con LangChain y Symfony"
+        "seo": {
+            "title": "Embudo de donantes con IA | SmallPush",
+            "description": "Conecta campañas en redes sociales, IA conversacional y CRM para acompañar a los donantes desde el primer mensaje hasta la donación.",
+            "keywords": "captación de donantes, embudo de donantes, inteligencia artificial, ONG, CiviCRM, LangChain, Symfony"
         },
-        "narrative": {
-            "title": "De Seguidores a Embajadores",
-            "text": "Transformando interacciones en redes sociales en impacto real mediante IA conversacional y arquitectura CRM."
+        "hero": {
+            "title": "Embudo de donantes",
+            "accent": "con IA",
+            "subtitle": "Responde a las personas interesadas en tu causa, resuelve sus dudas y conecta cada donación con su seguimiento en el CRM.",
+            "primaryCta": "Pedir un diagnóstico",
+            "secondaryCta": "Ver cómo funciona",
+            "imageAlt": "Tres personas planifican una campaña alrededor de una mesa de trabajo.",
+            "exampleLabel": "Ejemplo de consulta",
+            "exampleQuestion": "¿Puedo colaborar cada mes?"
+        },
+        "journey": {
+            "title": "Del primer mensaje a la donación",
+            "intro": "Cuatro pasos para acompañar a quien se interesa por tu causa.",
+            "phase1": {
+                "title": "Descubrimiento",
+                "desc": "Una persona descubre tu campaña en redes y deja un comentario o envía un mensaje."
+            },
+            "phase2": {
+                "title": "Conversación",
+                "desc": "La IA identifica el motivo de la consulta y responde las primeras preguntas."
+            },
+            "phase3": {
+                "title": "Decisión",
+                "desc": "La persona aclara sus dudas con respuestas basadas en la información de tu entidad y recibe el enlace para colaborar."
+            },
+            "phase4": {
+                "title": "Donación",
+                "desc": "Una vez confirmado el pago, la donación se vincula al contacto en el CRM y se envía un agradecimiento."
+            }
         },
         "ecosystem": {
-            "title": "El Ecosistema Tecnológico",
+            "title": "Cómo se conecta",
+            "intro": "Los mensajes, las respuestas y el historial quedan enlazados para que tu equipo pueda retomar cada conversación.",
             "meta": {
                 "title": "Meta API",
-                "role": "Los Oídos",
-                "desc": "Captura comentarios y DMs en tiempo real vía Webhooks."
+                "desc": "Recibe comentarios y mensajes privados de las campañas en redes."
             },
             "fastapi": {
                 "title": "FastAPI",
-                "role": "El Conector",
-                "desc": "Microservicio Python que une eventos sociales con la IA."
+                "desc": "Envía las interacciones al servicio de IA y coordina el intercambio de datos."
             },
             "langchain": {
                 "title": "LangChain",
-                "role": "El Cerebro",
-                "desc": "Clasifica intenciones y genera respuestas humanas."
+                "desc": "Identifica el motivo de la consulta y prepara respuestas a partir de la información de la entidad."
             },
             "symfony": {
-                "title": "Symfony",
-                "role": "La Memoria",
-                "desc": "CRM robusto que almacena perfiles e historial con seguridad."
-            }
-        },
-        "journey": {
-            "title": "El Viaje del Donante",
-            "phase1": {
-                "title": "Fase 1: Descubrimiento",
-                "desc": "Perfilado silencioso mediante micro-interacciones iniciales."
-            },
-            "phase2": {
-                "title": "Fase 2: Engagement",
-                "desc": "Respuestas empáticas e identificación de intenciones."
-            },
-            "phase3": {
-                "title": "Fase 3: Consideración",
-                "desc": "Agente RAG respondiendo dudas complejas vía DM."
-            },
-            "phase4": {
-                "title": "Fase 4: Conversión",
-                "desc": "Pago validado y gratitud híper-personalizada."
+                "title": "Symfony y CRM",
+                "desc": "Vinculan el historial de conversaciones y las donaciones con cada contacto."
             }
         },
         "cta": {
-            "title": "¿Listo para transformar tu captación?",
-            "button": "Hablemos de tu funnel"
+            "title": "¿Cómo capta donantes tu entidad?",
+            "text": "En un diagnóstico gratuito de 30 minutos revisamos tus canales de captación y dónde tendría sentido incorporar la IA.",
+            "button": "Hablemos de tu captación"
         }
     },
     "civiFunnelBcn": {

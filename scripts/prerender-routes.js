@@ -25,7 +25,7 @@ if (!fs.existsSync(templatePath)) {
 const baseHtml = fs.readFileSync(templatePath, 'utf8')
   .replace(/(<div id="root">)[\s\S]*?(<\/div>\s*<\/body>)/, '$1$2');
 const noticesDir = path.join(__dirname, '../public/notices');
-const homeSeo = JSON.parse(fs.readFileSync(path.join(__dirname, '../src/locales/es.json'), 'utf8')).seo.home;
+const spanish = JSON.parse(fs.readFileSync(path.join(__dirname, '../src/locales/es.json'), 'utf8'));
 
 function readSpanishNotice(notice) {
   const localizedFile = path.join(noticesDir, `es_${notice.filename}`);
@@ -34,11 +34,10 @@ function readSpanishNotice(notice) {
 }
 
 const staticRouteMeta = {
-  '/': homeSeo,
+  '/': spanish.seo.home,
   '/donor-funnel': {
-    title: 'Embudo de Donantes con IA | Captación para ONGs y Fundaciones - SmallPush',
-    description: 'Automatiza la captación y fidelización de donantes para tu ONG o fundación con IA conversacional, LangChain y CiviCRM.',
-    keywords: 'donaciones, donor funnel, captación socios, CRM para ONG, CiviCRM, LangChain, automatización donantes'
+    ...spanish.donorFunnel.seo,
+    image: `${BASE_URL}/images/donor-team.webp`,
   },
   '/event-funnel': {
     title: 'Funnel de Eventos para ONGs y Fundaciones | Registro y Pagos - SmallPush',

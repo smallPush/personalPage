@@ -1,71 +1,60 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
-import { vi, describe, it, expect, beforeEach } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import DonorFunnel from './DonorFunnel';
 import useSeo from '../utils/useSeo';
 
-// Mock useSeo
-vi.mock('../utils/useSeo', () => ({
-  default: vi.fn()
-}));
+vi.mock('../utils/useSeo', () => ({ default: vi.fn() }));
 
-// Mock react-i18next
 vi.mock('react-i18next', () => ({
-  useTranslation: () => ({
-    t: (key, defaultValue) => defaultValue || key
-  })
+  useTranslation: () => ({ t: (key) => key }),
 }));
 
 describe('DonorFunnel Page', () => {
-  beforeEach(() => {
-    vi.clearAllMocks();
-  });
+  beforeEach(() => vi.clearAllMocks());
 
-  const renderComponent = () =>
-    render(
-      <MemoryRouter>
-        <DonorFunnel />
-      </MemoryRouter>
-    );
+  const renderComponent = () => render(
+    <MemoryRouter initialEntries={['/donor-funnel']}>
+      <DonorFunnel />
+    </MemoryRouter>,
+  );
 
-  it('renders the main sections using translation keys', () => {
+  it('shows an introductory example and the four stages in order', () => {
     renderComponent();
 
-    // Hero Section
-    expect(screen.getByText('donorFunnel.hero.title')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: 'donorFunnel.hero.title donorFunnel.hero.accent' })).toBeInTheDocument();
     expect(screen.getByText('donorFunnel.hero.subtitle')).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: 'donorFunnel.hero.imageAlt' })).toBeInTheDocument();
+    expect(screen.getByText('donorFunnel.hero.exampleQuestion')).toBeInTheDocument();
 
-    // Narrative Section
-    expect(screen.getByText('donorFunnel.narrative.title')).toBeInTheDocument();
-    expect(screen.getByText('donorFunnel.narrative.text')).toBeInTheDocument();
-
-    // Tech Ecosystem Section
-    expect(screen.getByText('donorFunnel.ecosystem.title')).toBeInTheDocument();
-
-    // Donor Journey Section
-    expect(screen.getByText('donorFunnel.journey.title')).toBeInTheDocument();
-
-    // CTA Section
-    expect(screen.getByText('donorFunnel.cta.title')).toBeInTheDocument();
-
-    const ctaButton = screen.getByRole('button', { name: 'donorFunnel.cta.button' });
-    expect(ctaButton).toBeInTheDocument();
-    expect(ctaButton).toHaveAttribute('href', '/?tema=donors&origen=%2Fdonor-funnel#contact');
+    const journey = screen.getByRole('region', { name: 'donorFunnel.journey.title' });
+    const phases = within(journey).getAllByRole('listitem').map((phase) =>
+      within(phase).getByRole('heading').textContent,
+    );
+    expect(phases).toEqual([1, 2, 3, 4].map((number) => `donorFunnel.journey.phase${number}.title`));
+    expect(screen.getByRole('heading', { name: 'donorFunnel.ecosystem.title' })).toBeInTheDocument();
   });
 
-  it('calls useSeo with expected parameters', () => {
-    // Need to set window.location.href or use what jsdom provides natively.
-    // jsdom defaults to http://localhost:3000/
+  it('links to the journey and preserves the contact topic from both consultation links', () => {
+    renderComponent();
+
+    expect(screen.getByRole('link', { name: 'donorFunnel.hero.secondaryCta' })).toHaveAttribute('href', '#donor-journey');
+    for (const name of ['donorFunnel.hero.primaryCta', 'donorFunnel.cta.button']) {
+      expect(screen.getByRole('link', { name })).toHaveAttribute('href', '/?tema=donors&origen=%2Fdonor-funnel#contact');
+    }
+  });
+
+  it('uses the localized metadata and the new photograph when the page is shared', () => {
     renderComponent();
 
     expect(useSeo).toHaveBeenCalledWith(
-      'AI Donor Funnel - SmallPush',
-      'Transforming interactions into impact through AI.',
+      'donorFunnel.seo.title',
+      'donorFunnel.seo.description',
       {
-        image: '/logo.png',
-        url: window.location.href,
-        keywords: 'donor funnel, AI, CiviCRM, Symfony, LangChain, automation'
-      }
+        image: '/images/donor-team.webp',
+        url: new URL('/donor-funnel', window.location.origin).href,
+        keywords: 'donorFunnel.seo.keywords',
+      },
     );
   });
 });
