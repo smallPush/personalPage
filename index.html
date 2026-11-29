@@ -3,6 +3,15 @@
 
 <head>
   <meta charset="UTF-8" />
+  <script>
+    try {
+      if (localStorage.getItem('app-theme') === 'dark') {
+        document.documentElement.dataset.theme = 'dark';
+      }
+    } catch {
+      // Keep the default theme when browser storage is unavailable.
+    }
+  </script>
   <script type="text/javascript">
     // Single Page Apps for GitHub Pages
     (function(l) {

@@ -24,6 +24,8 @@ describe('LanguageSelector', () => {
     expect(screen.getByText('EN')).toBeInTheDocument();
     expect(screen.getByText('ES')).toBeInTheDocument();
     expect(screen.getByText('CA')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'EN' })).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByRole('button', { name: 'ES' })).toHaveAttribute('aria-pressed', 'false');
   });
 
   it('calls changeLanguage with correct argument when EN button is clicked', () => {

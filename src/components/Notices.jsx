@@ -305,7 +305,7 @@ const Notices = ({ singleNoticeId, initialPosts }) => {
                             )}
                         </div>
                         {singleNoticeId ? (
-                            <div className="editorial-callout notice-cta">
+                            <div className="inverse-panel editorial-callout notice-cta">
                                 <div>
                                     <h2>{t('notices.cta.title', '¿Necesitas implantar esto en tu entidad?')}</h2>
                                     <p className="editorial-lead">

@@ -1,110 +1,87 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { getStoredConsent, setStoredConsent } from '../utils/cookieConsent';
-import './CookieBanner.css';
 
-const CookieSettings = ({ isOpen, onSave, currentConsent }) => {
+function CookieSettings({ isOpen, onSave, currentConsent }) {
     const { t } = useTranslation();
     const [preferences, setPreferences] = useState(currentConsent || { analytics: false, ads: false });
 
     if (!isOpen) return null;
 
-    const handleToggle = (key) => {
-        setPreferences(prev => ({ ...prev, [key]: !prev[key] }));
-    };
-
     return (
-        <div className="cookie-modal-overlay">
-            <div className="cookie-modal">
-                <h2>{t('cookies.settings.title')}</h2>
+        <div className="cookie-overlay">
+            <div className="cookie-dialog" role="dialog" aria-labelledby="cookie-settings-title">
+                <h2 id="cookie-settings-title">{t('cookies.settings.title')}</h2>
                 <p>{t('cookies.settings.description')}</p>
-
-                <div className="cookie-setting-item">
-                    <div className="cookie-setting-header">
-                        <label>{t('cookies.settings.necessary.label')}</label>
-                        <label className="switch">
-                            <input type="checkbox" checked disabled />
-                            <span className="slider"></span>
-                        </label>
-                    </div>
+                <div className="cookie-setting">
+                    <label>
+                        {t('cookies.settings.necessary.label')}
+                        <input type="checkbox" checked disabled />
+                    </label>
                     <p>{t('cookies.settings.necessary.desc')}</p>
                 </div>
-
-                <div className="cookie-setting-item">
-                    <div className="cookie-setting-header">
-                        <label>{t('cookies.settings.analytics.label')}</label>
-                        <label className="switch">
-                            <input
-                                type="checkbox"
-                                checked={preferences.analytics}
-                                onChange={() => handleToggle('analytics')}
-                            />
-                            <span className="slider"></span>
-                        </label>
-                    </div>
+                <div className="cookie-setting">
+                    <label>
+                        {t('cookies.settings.analytics.label')}
+                        <input
+                            type="checkbox"
+                            checked={preferences.analytics}
+                            onChange={(event) => {
+                                const analytics = event.target.checked;
+                                setPreferences((previous) => ({ ...previous, analytics }));
+                            }}
+                        />
+                    </label>
                     <p>{t('cookies.settings.analytics.desc')}</p>
                 </div>
-
-                <div className="cookie-banner-buttons">
-                    <button className="cookie-btn cookie-btn-primary" onClick={() => onSave(preferences)}>
+                <div className="cookie-actions">
+                    <button type="button" className="editorial-button editorial-button--primary" onClick={() => onSave(preferences)}>
                         {t('cookies.settings.save')}
                     </button>
                 </div>
             </div>
         </div>
     );
-};
+}
 
-const CookieBanner = () => {
+export default function CookieBanner() {
     const { t } = useTranslation();
     const [isVisible, setIsVisible] = useState(() => !getStoredConsent());
     const [isModalOpen, setIsModalOpen] = useState(false);
 
-    const handleAcceptAll = () => {
-        const consent = { analytics: true, ads: true };
+    function saveConsent(consent) {
         setStoredConsent(consent);
-        setIsVisible(false);
-    };
-
-    const handleRejectAll = () => {
-        const consent = { analytics: false, ads: false };
-        setStoredConsent(consent);
-        setIsVisible(false);
-    };
-
-    const handleSaveSettings = (preferences) => {
-        setStoredConsent(preferences);
         setIsModalOpen(false);
         setIsVisible(false);
-    };
+    }
 
     if (!isVisible) return null;
 
     return (
         <>
             <div className="cookie-banner">
-                <div className="cookie-banner-content">
-                    <p>{t('cookies.banner.text')}</p>
-                </div>
-                <div className="cookie-banner-buttons">
-                    <button className="cookie-btn cookie-btn-text" onClick={() => setIsModalOpen(true)}>
+                <p className="mb-0">{t('cookies.banner.text')}</p>
+                <div className="cookie-actions">
+                    <button type="button" className="editorial-button editorial-button--text" onClick={() => setIsModalOpen(true)}>
                         {t('cookies.banner.settings')}
                     </button>
-                    <button className="cookie-btn cookie-btn-secondary" onClick={handleRejectAll}>
+                    <button
+                        type="button"
+                        className="editorial-button editorial-button--outline"
+                        onClick={() => saveConsent({ analytics: false, ads: false })}
+                    >
                         {t('cookies.banner.rejectAll')}
                     </button>
-                    <button className="cookie-btn cookie-btn-primary" onClick={handleAcceptAll}>
+                    <button
+                        type="button"
+                        className="editorial-button editorial-button--primary"
+                        onClick={() => saveConsent({ analytics: true, ads: true })}
+                    >
                         {t('cookies.banner.acceptAll')}
                     </button>
                 </div>
             </div>
-            <CookieSettings
-                isOpen={isModalOpen}
-                onSave={handleSaveSettings}
-                currentConsent={getStoredConsent()}
-            />
+            <CookieSettings isOpen={isModalOpen} onSave={saveConsent} currentConsent={getStoredConsent()} />
         </>
     );
-};
-
-export default CookieBanner;
+}

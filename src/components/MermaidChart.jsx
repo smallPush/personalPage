@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState, useContext } from 'react';
+import { useEffect, useRef, useState, useContext } from 'react';
 import mermaid from 'mermaid';
 import DOMPurify from 'dompurify';
 import { ThemeContext } from '../context/themeContextValue';
@@ -8,20 +8,44 @@ const MermaidChart = ({ chart }) => {
   const [svg, setSvg] = useState('');
   const [error, setError] = useState(false);
   const themeContext = useContext(ThemeContext);
-  const currentTheme = themeContext?.theme === 'dark' ? 'dark' : 'default';
+  const theme = themeContext?.theme === 'dark' ? 'dark' : 'light';
 
   useEffect(() => {
-    if (!chart || !containerRef.current) return;
+    const container = containerRef.current;
+    if (!chart || !container) return;
 
     let isMounted = true;
 
     const renderChart = async () => {
       try {
+        const styles = getComputedStyle(container);
+        const value = (token) => styles.getPropertyValue(token).trim();
+        const paper = value('--site-paper');
+        const ink = value('--site-ink');
+        const line = value('--site-line');
         mermaid.initialize({
           startOnLoad: false,
-          theme: currentTheme,
+          theme: 'base',
           securityLevel: 'strict',
-          fontFamily: 'Inter, Segoe UI, sans-serif',
+          themeVariables: {
+            darkMode: theme === 'dark',
+            fontFamily: value('--font-interface'),
+            background: value('--site-background'),
+            textColor: ink,
+            primaryColor: value('--site-tint'),
+            primaryTextColor: ink,
+            primaryBorderColor: value('--site-accent'),
+            secondaryColor: paper,
+            secondaryTextColor: ink,
+            secondaryBorderColor: line,
+            tertiaryColor: paper,
+            tertiaryTextColor: ink,
+            tertiaryBorderColor: line,
+            lineColor: value('--site-muted'),
+            clusterBkg: paper,
+            clusterBorder: line,
+            edgeLabelBackground: paper,
+          },
         });
         const id = `mermaid-chart-${window.crypto.randomUUID()}`;
         const { svg } = await mermaid.render(id, chart);
@@ -46,20 +70,21 @@ const MermaidChart = ({ chart }) => {
     return () => {
       isMounted = false;
     };
-  }, [chart, currentTheme]);
+  }, [chart, theme]);
 
   if (error) {
     return (
-      <div className="mermaid-error text-danger p-3 border border-danger rounded bg-dark bg-opacity-50">
+      <div className="alert alert-danger mermaid-error" role="alert">
         <p className="mb-2 fw-bold">Failed to render Mermaid chart.</p>
-        <pre className="text-muted small mb-0">{chart}</pre>
+        <pre>{chart}</pre>
       </div>
     );
   }
 
   return (
     <div
-      className="mermaid-container d-flex justify-content-center py-4 overflow-auto"
+      className="mermaid-container"
+      data-theme={theme}
       ref={containerRef}
       dangerouslySetInnerHTML={{ __html: svg }}
     />

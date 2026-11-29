@@ -40,11 +40,11 @@ const Navigation = () => {
       fixed="top"
       expanded={expanded}
       onToggle={(toggle) => setExpanded(toggle)}
-      className={`site-navbar navbar-light ${scrolled || expanded ? 'site-navbar-scrolled' : ''}`}
+      className={`site-navbar ${scrolled || expanded ? 'site-navbar-scrolled' : ''}`}
     >
       <Container fluid="xxl" className="px-3 px-xxl-4">
         <LinkContainer to="/">
-          <Navbar.Brand className="d-flex align-items-center me-2" style={{ cursor: 'pointer' }} onClick={() => {
+          <Navbar.Brand className="d-flex align-items-center me-2" onClick={() => {
             setExpanded(false);
             window.scrollTo(0, 0);
           }}>
@@ -54,7 +54,6 @@ const Navigation = () => {
               height="36"
               className="d-inline-block me-2 rounded-1"
               alt="SmallPush Logo"
-              style={{ objectFit: 'contain' }}
             />
             <span className="fw-bold tracking-tight">SmallPush</span>
           </Navbar.Brand>
@@ -84,7 +83,6 @@ const Navigation = () => {
                 <Nav.Link
                   key={link.to}
                   as={HashLink}
-                  smooth
                   to={link.to}
                   className={className}
                   onClick={linkHandlers[index]}

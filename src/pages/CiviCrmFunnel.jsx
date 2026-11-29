@@ -1,4 +1,4 @@
-import { Button, Form, Alert } from 'react-bootstrap';
+import { Form, Alert } from 'react-bootstrap';
 import { useTranslation } from 'react-i18next';
 import { useSearchParams } from 'react-router-dom';
 import useContactSubmit from '../hooks/useContactSubmit';
@@ -126,14 +126,14 @@ const CiviCrmFunnel = () => {
                 </Form.Group>
               </div>
               <div className="d-grid">
-                <Button
+                <button
                   type="submit"
-                  variant="primary"
+
                   disabled={isSubmitting}
-                  className="px-3 py-3 fw-bold"
+                  className="editorial-button editorial-button--primary"
                 >
                   {t(isSubmitting ? 'contact.sending' : 'civiFunnelBcn.form.submit')}
-                </Button>
+                </button>
               </div>
             </Form>
             {feedback && (

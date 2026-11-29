@@ -82,7 +82,7 @@ export default function QuoteCalculator() {
           </div>
         </div>
 
-        <div className="quote-result">
+        <div className="inverse-panel quote-result">
           <h3>{t('quote.result.title')}</h3>
           <p className="quote-result__total" aria-live="polite">{estimatedCost}</p>
           <p className="quote-result__note">{t('quote.result.disclaimer')}</p>

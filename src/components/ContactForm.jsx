@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Alert, Button, Form } from 'react-bootstrap';
+import { Alert, Form } from 'react-bootstrap';
 import { useTranslation } from 'react-i18next';
 import useContactSubmit from '../hooks/useContactSubmit';
 
@@ -66,9 +66,9 @@ export default function ContactForm({ topic = '', source = '/' }) {
                         </Form.Group>
                     </div>
                     <div className="d-grid">
-                        <Button variant="primary" type="submit" disabled={isSubmitting} className="px-3 py-3 fw-bold">
+                        <button type="submit" disabled={isSubmitting} className="editorial-button editorial-button--primary">
                             {t(isSubmitting ? 'contact.sending' : 'contact.submit')}
-                        </Button>
+                        </button>
                     </div>
                 </Form>
                 {feedback && (

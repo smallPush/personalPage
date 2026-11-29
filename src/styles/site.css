@@ -1,0 +1,227 @@
+.site-navbar {
+  --bs-navbar-color: var(--site-ink);
+  --bs-navbar-brand-color: var(--site-ink);
+  --bs-navbar-brand-hover-color: var(--site-ink);
+  --bs-navbar-padding-y: 0.75rem;
+  background: var(--site-paper);
+  border-bottom: 1px solid var(--site-line);
+}
+
+.site-navbar-scrolled {
+  --bs-navbar-padding-y: 0.55rem;
+}
+
+.site-navbar .navbar-brand {
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  letter-spacing: -0.02em;
+}
+
+.site-navbar .navbar-brand img {
+  object-fit: contain;
+}
+
+.site-navbar .navbar-toggler {
+  color: var(--site-ink);
+  border-color: var(--site-control-border);
+  border-radius: var(--radius-control);
+}
+
+.site-navbar .navbar-toggler-icon {
+  background: currentColor;
+  mask: var(--bs-navbar-toggler-icon-bg) center / contain no-repeat;
+}
+
+.nav-menu-link {
+  color: var(--site-ink);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.4;
+  transition: background var(--control-transition), color var(--control-transition);
+}
+
+.nav-menu-link:hover,
+.nav-menu-link-active,
+.navbar-nav .nav-link.active {
+  color: var(--site-accent);
+  background: var(--site-tint);
+}
+
+.nav-menu-link-active {
+  font-weight: 650;
+}
+
+.language-selector {
+  display: flex;
+  padding: 0.25rem;
+  border: 1px solid var(--site-line);
+  border-radius: 999px;
+  background: var(--site-tint);
+}
+
+.language-selector button,
+.theme-toggle {
+  display: grid;
+  min-width: 2.25rem;
+  min-height: 2.25rem;
+  place-items: center;
+  padding: 0.25rem 0.5rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--site-ink);
+  font-size: 0.875rem;
+}
+
+.language-selector button:hover,
+.theme-toggle:hover {
+  background: var(--site-paper);
+  color: var(--site-accent);
+}
+
+.language-selector button[aria-pressed="true"] {
+  background: var(--site-action);
+  color: var(--site-white);
+}
+
+.theme-toggle {
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
+.theme-toggle:hover {
+  background: var(--site-tint);
+}
+
+.site-footer {
+  background: var(--site-paper);
+  border-top: 1px solid var(--site-line);
+}
+
+.site-footer a:hover {
+  text-decoration: underline !important;
+}
+
+.site-footer__rule {
+  max-width: 15rem;
+  margin: 0 auto 1rem;
+  border-top: 1px solid var(--site-line);
+}
+
+.cookie-banner,
+.cookie-dialog {
+  border: 1px solid var(--site-line);
+  border-radius: var(--radius-panel);
+  background: var(--site-paper);
+  box-shadow: 0 6px 24px var(--site-shadow);
+}
+
+.cookie-banner {
+  position: fixed;
+  inset: auto 0.75rem max(0.75rem, env(safe-area-inset-bottom));
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.625rem;
+  max-width: 70rem;
+  margin-inline: auto;
+  padding: 0.875rem 1rem;
+  font-size: 0.875rem;
+}
+
+.cookie-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.375rem;
+}
+
+.cookie-actions .editorial-button {
+  min-height: 2.75rem;
+  padding: 0.375rem 0.625rem;
+  font-size: 0.875rem;
+}
+
+.cookie-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1050;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: var(--site-overlay);
+}
+
+.cookie-dialog {
+  width: min(100%, 31.25rem);
+  max-height: calc(100dvh - 2rem);
+  overflow-y: auto;
+  padding: clamp(1.25rem, 5vw, 2.5rem);
+}
+
+.cookie-dialog p {
+  color: var(--site-muted);
+}
+
+.cookie-setting {
+  margin-bottom: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--site-line);
+}
+
+.cookie-setting label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.35rem;
+  font-weight: 650;
+}
+
+.cookie-setting input {
+  width: 1.2rem;
+  height: 1.2rem;
+  accent-color: var(--site-action);
+}
+
+.cookie-setting p {
+  margin: 0;
+  font-size: 0.85rem;
+}
+
+@media (min-width: 768px) {
+  .cookie-banner {
+    inset-inline: 1rem;
+    bottom: max(1rem, env(safe-area-inset-bottom));
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+  }
+
+  .cookie-banner .cookie-actions {
+    flex: 0 0 auto;
+  }
+}
+
+@media (max-width: 1399.98px) {
+  .site-navbar .navbar-collapse {
+    max-height: calc(100dvh - 5.5rem);
+    overflow-y: auto;
+    padding: 0.75rem;
+    border: 1px solid var(--site-line);
+    border-radius: var(--radius-panel);
+    background: var(--site-paper);
+  }
+
+  .nav-utilities-wrapper {
+    border-top: 1px solid var(--site-line);
+  }
+}
+
+@media (min-width: 1400px) {
+  .site-navbar .nav-menu-link {
+    white-space: nowrap;
+  }
+}

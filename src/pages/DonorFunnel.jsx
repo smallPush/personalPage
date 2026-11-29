@@ -2,7 +2,6 @@ import { useTranslation } from 'react-i18next';
 import { HashLink } from 'react-router-hash-link';
 import { contactHref } from '../config/contact';
 import useSeo from '../utils/useSeo';
-import './DonorFunnel.css';
 
 const contactUrl = contactHref({ topic: 'donors', source: '/donor-funnel' });
 const heroImage = '/images/donor-team.webp';
@@ -98,7 +97,7 @@ export default function DonorFunnel() {
       </section>
 
       <section className="page-wrap donor-contact" aria-labelledby="donor-contact-title">
-        <div className="editorial-callout">
+        <div className="inverse-panel editorial-callout">
           <div>
             <h2 id="donor-contact-title" className="editorial-heading">{t('donorFunnel.cta.title')}</h2>
             <p className="editorial-lead">{t('donorFunnel.cta.text')}</p>

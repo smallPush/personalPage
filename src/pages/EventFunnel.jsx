@@ -44,7 +44,7 @@ export default function EventFunnel() {
           </div>
         </div>
 
-        <div className="event-snapshot">
+        <div className="inverse-panel event-snapshot">
           <h2 className="editorial-heading">{t('eventFunnel.snapshot.label')}</h2>
           <dl>
             {snapshot.map((item) => (
@@ -94,7 +94,7 @@ export default function EventFunnel() {
         </ul>
       </section>
 
-      <section className="editorial-callout">
+      <section className="inverse-panel editorial-callout">
         <div>
           <h2 className="editorial-heading">{t('eventFunnel.cta.title')}</h2>
           <p className="editorial-lead">{t('eventFunnel.cta.text')}</p>

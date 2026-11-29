@@ -1,7 +1,6 @@
 import { useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 import Notices from '../components/Notices';
-import './News.css';
 
 function News({ initialPosts }) {
     const { id } = useParams();

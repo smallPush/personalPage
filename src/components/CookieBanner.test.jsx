@@ -100,11 +100,7 @@ describe('CookieBanner interactions', () => {
         // Modal should be visible
         expect(screen.getByText('cookies.settings.title')).toBeInTheDocument();
 
-        // Find analytics toggle (it's a checkbox)
-        // Since the label doesn't directly wrap the input with htmlFor, we can just find it by role
-        const checkboxes = screen.getAllByRole('checkbox');
-        // The second one is analytics (the first is necessary and disabled)
-        const analyticsCheckbox = checkboxes[1];
+        const analyticsCheckbox = screen.getByRole('checkbox', { name: 'cookies.settings.analytics.label' });
 
         // Toggle analytics on
         fireEvent.click(analyticsCheckbox);

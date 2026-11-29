@@ -24,7 +24,7 @@ const Footer = () => {
             info@smallpush.org
           </a>
         </div>
-        <div className="mb-3 border-top site-footer__rule mx-auto" style={{ maxWidth: '240px' }}></div>
+        <div className="site-footer__rule" aria-hidden="true" />
         <p className="small mb-0 text-muted">&copy; {new Date().getFullYear()} SMALLPUSH. {t('footer.rights')}</p>
       </Container>
     </footer>

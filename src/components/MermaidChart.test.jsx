@@ -3,6 +3,7 @@ import { render, screen, act, waitFor } from '@testing-library/react';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import MermaidChart from './MermaidChart';
 import mermaid from 'mermaid';
+import { ThemeContext } from '../context/themeContextValue';
 
 // Mock mermaid module
 vi.mock('mermaid', () => ({
@@ -96,18 +97,44 @@ describe('MermaidChart Component', () => {
     });
   });
 
-  it('initializes mermaid with default theme when light mode and dark theme when dark mode', async () => {
+  it('initializes Mermaid with the site palette when the theme changes', async () => {
     mermaid.render.mockResolvedValue({ svg: '<svg id="chart"></svg>' });
+    const style = document.createElement('style');
+    style.textContent = `
+      .mermaid-container[data-theme="light"] { --site-tint: #e8eeff; --site-ink: #17252a; }
+      .mermaid-container[data-theme="dark"] { --site-tint: #233553; --site-ink: #f1f4f1; }
+    `;
+    document.head.append(style);
 
-    await act(async () => {
-      render(<MermaidChart chart="graph TD; A-->B;" />);
-    });
-
-    expect(mermaid.initialize).toHaveBeenCalledWith(
-      expect.objectContaining({
-        theme: 'default',
-        securityLevel: 'strict',
-      })
+    const chart = (theme) => (
+      <ThemeContext.Provider value={{ theme }}>
+        <MermaidChart chart="graph TD; A-->B;" />
+      </ThemeContext.Provider>
     );
+
+    try {
+      const { rerender } = render(chart('light'));
+      await waitFor(() => {
+        expect(mermaid.initialize).toHaveBeenLastCalledWith(expect.objectContaining({
+          theme: 'base',
+          securityLevel: 'strict',
+          themeVariables: expect.objectContaining({
+            darkMode: false, primaryColor: '#e8eeff', primaryTextColor: '#17252a',
+          }),
+        }));
+      });
+
+      rerender(chart('dark'));
+      await waitFor(() => {
+        expect(mermaid.initialize).toHaveBeenLastCalledWith(expect.objectContaining({
+          theme: 'base',
+          themeVariables: expect.objectContaining({
+            darkMode: true, primaryColor: '#233553', primaryTextColor: '#f1f4f1',
+          }),
+        }));
+      });
+    } finally {
+      style.remove();
+    }
   });
 });

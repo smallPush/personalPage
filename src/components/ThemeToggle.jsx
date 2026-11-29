@@ -1,30 +1,20 @@
-import React, { useContext } from 'react';
-import { Button } from 'react-bootstrap';
+import { useContext } from 'react';
 import { ThemeContext } from '../context/themeContextValue';
 
-const ThemeToggle = () => {
+export default function ThemeToggle() {
   const context = useContext(ThemeContext);
-  const theme = context?.theme || 'light';
-  const toggleTheme = context?.toggleTheme || (() => {});
+  const dark = context?.theme === 'dark';
 
   return (
-    <Button
-      variant="link"
-      onClick={toggleTheme}
-      className="p-2 text-decoration-none d-flex align-items-center justify-content-center border-0"
-      style={{
-        color: 'var(--bs-body-color)',
-        transition: 'var(--transition-smooth)',
-        borderRadius: '50%',
-        width: '40px',
-        height: '40px'
-      }}
+    <button
+      type="button"
+      onClick={context?.toggleTheme}
+      className="theme-toggle"
       aria-label="Toggle Theme"
-      title={theme === 'light' ? 'Switch to Dark Mode' : 'Switch to Light Mode'}
+      aria-pressed={dark}
+      title={dark ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
     >
-      {theme === 'light' ? '🌙' : '☀️'}
-    </Button>
+      <i className={`fa-solid ${dark ? 'fa-sun' : 'fa-moon'}`} aria-hidden="true" />
+    </button>
   );
-};
-
-export default ThemeToggle;
+}
