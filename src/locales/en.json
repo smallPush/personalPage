@@ -32,6 +32,12 @@
     "about": {
         "title": "Why SmallPush",
         "text": "With over 14 years of experience in technology for the non-profit sector and political organizations, we help you bring order to your social base, automate tasks, and deploy CiviCRM in a fast, robust manner tailored to your real needs.",
+        "profile": {
+            "role": "Independent consultant · Barcelona",
+            "name": "Rubén · Founder of SmallPush",
+            "bio": "Direct collaboration with no middlemen: we review your case, agree on scope, and you work directly with the engineer building your CiviCRM integration.",
+            "github": "GitHub"
+        },
         "pillars": {
             "experience": {
                 "title": "+14 Years in Non-Profit Sector",
@@ -87,68 +93,89 @@
         }
     },
     "quote": {
-        "title": "Request a Quote",
-        "projectType": {
-            "label": "Project Type",
-            "civi": "CiviCRM Development",
-            "drupal": "Drupal Development",
-            "payment": "Payment Integration",
-            "fiscal": "Fiscal Models",
-            "ads": "Ads Development",
-            "ai": "AI Integration"
-        },
-        "subtitle": "Build your custom project estimate in seconds.",
-        "hours": {
-            "label": "Estimated Hours",
-            "unit": "hrs"
-        },
-        "submit": "Estimate Cost",
-        "cta": "Discuss This Project",
-        "result": {
-            "title": "Estimated Cost:",
-            "disclaimer": "*This is a rough estimate. Contact us for a detailed quote."
-        },
-        "exampleTitle": "Estimated Scope Example",
-        "examples": {
-            "civi": {
-                "small": "Resolution of specific issues or basic configuration of an extension.",
-                "medium": "CiviCRM installation, initial setup, and data import of a small database.",
-                "large": "Development of a complex workflow with custom integrations and a member portal."
+        "title": "Fixed-scope packages",
+        "subtitle": "Clear scope, indicative timelines and transparent starting prices so you know what to expect.",
+        "fromLabel": "From",
+        "featuredBadge": "Most requested",
+        "cta": "Request this package",
+        "prefillMessage": "Hello, I'm interested in the \"{{title}}\" package ({{price}}). I'd like to schedule the free 30-minute consultation to review our case.",
+        "packages": {
+            "audit": {
+                "title": "CiviCRM & Modelo 182 Audit",
+                "price": "From €650",
+                "timeline": "1 week",
+                "summary": "For organizations already on CiviCRM that want clean tax reporting without manual fixes.",
+                "deliverables": [
+                    "Technical review of setup, duplicates and tax ID quality",
+                    "Validation of Modelo 182 export and donor certificate workflow",
+                    "Prioritized roadmap with quick wins and key risks"
+                ]
             },
-            "drupal": {
-                "small": "Security updates or small design tweaks on an existing theme.",
-                "medium": "Development of a custom landing page or setup of new content types.",
-                "large": "Creation of a full web portal from scratch with custom design and data migration."
+            "payments": {
+                "title": "Bizum, Redsys & SEPA Integration",
+                "price": "From €950",
+                "timeline": "1–2 weeks",
+                "summary": "Enable mobile donations and recurring dues connected straight to your CRM.",
+                "deliverables": [
+                    "Setup and connection of Bizum/Redsys or Stripe with donation forms",
+                    "Recurring membership billing and SEPA direct debit configuration",
+                    "Live-flow testing and basic reconciliation in CiviCRM"
+                ]
             },
-            "payment": {
-                "small": "Standard configuration of Stripe or PayPal without complex customizations.",
-                "medium": "Integration of a payment processor (e.g., Redsys) with 3 rounds of client revisions.",
-                "large": "Development of a recurring payments system, bank reconciliation, and multiple gateways."
-            },
-            "fiscal": {
-                "small": "Quick adjustments to the export format of an existing fiscal model.",
-                "medium": "Generation or revision of Model 182 adapted to current regulations.",
-                "large": "Full automation of fiscal models, donation certificates, and data processing."
-            },
-            "ads": {
-                "small": "Quick audit of existing campaigns or basic initial setup.",
-                "medium": "Setup of 2-3 new campaigns with conversion tracking and Google Analytics.",
-                "large": "Comprehensive multi-channel acquisition strategy and custom advanced dashboards."
-            },
-            "ai": {
-                "small": "Technical consultation on feasibility or quick test script with the OpenAI API.",
-                "medium": "Integration of a smart chatbot into your web trained with your own documents (FAQ).",
-                "large": "Orchestration of advanced agents (LLMs) to automate complex processes in the CRM."
+            "implementation": {
+                "title": "CiviCRM Setup or Migration",
+                "price": "From €2,400",
+                "timeline": "3–5 weeks",
+                "summary": "Move from spreadsheets or a rigid CRM to a sustainable setup you own.",
+                "deliverables": [
+                    "CiviCRM deployment integrated with Drupal or WordPress",
+                    "Data cleaning, deduplication and member-base import",
+                    "Team onboarding and core operational documentation"
+                ]
             }
         },
-        "prefillIntro": "Hello, I calculated an estimate on the website for:",
-        "prefillMessage": "{{intro}} {{name}} (~{{hours}} {{hoursUnit}}, approx. {{estimatedCost}}). I’d like to learn more and discuss my project."
+        "custom": {
+            "title": "Need custom scope or ongoing support?",
+            "note": "Prices are indicative (VAT excluded) and confirmed in writing after the free 30-minute consultation.",
+            "cta": "Tell us about your project"
+        }
+    },
+    "cases": {
+        "title": "Common scenarios we solve",
+        "subtitle": "Concrete examples of the technical and operational challenges we solve for nonprofits and foundations.",
+        "labels": {
+            "situation": "Challenge",
+            "solution": "Solution",
+            "outcome": "Outcome"
+        },
+        "items": {
+            "modelo182": {
+                "title": "Modelo 182 tax reporting without spreadsheets",
+                "situation": "Days spent every January reconciling bank exports, missing tax IDs and duplicate donations before filing with the Spanish Tax Agency.",
+                "solution": "Deduplication rules, tax ID validation and direct Modelo 182 export and donor certificates from CiviCRM.",
+                "outcome": "Fewer filing errors and donor tax certificates ready in one click."
+            },
+            "payments": {
+                "title": "Mobile donations with Bizum, Redsys and SEPA",
+                "situation": "Slow donation forms or bank-transfer-only flows that hurt mobile conversion and require manual reconciliation.",
+                "solution": "Bizum and Redsys integration connected to CiviCRM alongside recurring membership billing via SEPA direct debits.",
+                "outcome": "Faster donation checkout and every payment automatically linked to its contact record."
+            },
+            "migration": {
+                "title": "Unified member base and data sovereignty",
+                "situation": "Members, donors and event attendees scattered across spreadsheets and third-party tools with rising per-contact fees.",
+                "solution": "Drupal and CiviCRM deployment with clean, deduplicated data import and automated welcome and renewal reminders.",
+                "outcome": "One database 100% owned by the organization, with zero per-contact licensing fees."
+            }
+        }
     },
     "footer": {
         "rights": "All rights reserved.",
         "donorFunnel": "Donor Funnel",
         "eventFunnel": "Events & Payments",
         "bcnFunnel": "Foundations Barcelona",
+        "github": "GitHub",
+        "location": "Barcelona · CiviCRM consulting for nonprofits and foundations across Spain",
         "contactEmail": "info@smallpush.org"
     },
     "contact": {
@@ -157,6 +184,14 @@
         "name": "Name",
         "email": "Email Address",
         "message": "Message",
+        "messagePlaceholder": "E.g. We want to enable Bizum donations or automate Modelo 182 reporting.",
+        "bookingCta": "Book a 30-minute call directly",
+        "privacyNote": "We only use your details to reply to this inquiry. No newsletters or third-party sharing.",
+        "trust": {
+            "response": "Direct reply within 24 business hours.",
+            "noPressure": "30-minute technical session with no sales pressure.",
+            "privacy": "Confidential (GDPR) direct work with the consultant."
+        },
         "submit": "Send Message",
         "success": "Message sent successfully!",
         "error": "Your request could not be sent. Check the form fields or email us directly.",
@@ -380,8 +415,8 @@
             "foundationName": "Foundation Name",
             "contactName": "Contact Person",
             "email": "Email Address",
-            "phone": "Contact Phone",
-            "problem": "What main challenge do you want to solve?",
+            "phone": "Contact Phone (optional)",
+            "problem": "What main challenge do you want to solve? (optional)",
             "submit": "Request Free Analysis",
             "success": "Thank you! We have received your request. We will contact you shortly.",
             "error": "There was an error submitting the form. Please try again."

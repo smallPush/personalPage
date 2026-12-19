@@ -32,4 +32,11 @@ describe('About Component', () => {
       'about.pillars.automation.title',
     ]);
   });
+
+  it('renders the consultant profile block with email and GitHub links', () => {
+    render(<About />);
+    expect(screen.getByText('about.profile.name')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'info@smallpush.org' })).toHaveAttribute('href', 'mailto:info@smallpush.org');
+    expect(screen.getByRole('link', { name: 'about.profile.github' })).toHaveAttribute('href', 'https://github.com/smallPush');
+  });
 });

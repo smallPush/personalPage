@@ -32,6 +32,12 @@
     "about": {
         "title": "Por qué SmallPush",
         "text": "Con más de 14 años de experiencia en tecnología para el tercer sector y organizaciones políticas, te ayudamos a poner orden en tu base social, automatizar tareas y desplegar CiviCRM de manera rápida, robusta y adaptada a tus necesidades reales.",
+        "profile": {
+            "role": "Consultor independiente · Barcelona",
+            "name": "Rubén · Fundador de SmallPush",
+            "bio": "Trato directo sin intermediarios: analizas tu caso, defines el alcance y trabajas directamente con quien desarrolla e integra tu CiviCRM.",
+            "github": "GitHub"
+        },
         "pillars": {
             "experience": {
                 "title": "+14 Años en el Tercer Sector",
@@ -87,68 +93,89 @@
         }
     },
     "quote": {
-        "title": "Solicitar Presupuesto",
-        "projectType": {
-            "label": "Tipo de Proyecto",
-            "civi": "Desarrollo CiviCRM",
-            "drupal": "Desarrollo Drupal",
-            "payment": "Integración de Pagos",
-            "fiscal": "Modelos Fiscales",
-            "ads": "Desarrollo de ADs",
-            "ai": "Integración con IA"
-        },
-        "subtitle": "Crea una estimación a medida para tu proyecto en segundos.",
-        "hours": {
-            "label": "Horas Estimadas",
-            "unit": "h"
-        },
-        "submit": "Estimar Coste",
-        "cta": "Hablemos de tu Proyecto",
-        "result": {
-            "title": "Coste Estimado:",
-            "disclaimer": "*Esta es una estimación aproximada. Contáctenos para un presupuesto detallado."
-        },
-        "exampleTitle": "Ejemplo de Alcance",
-        "examples": {
-            "civi": {
-                "small": "Resolución de incidencias puntuales o configuración básica de una extensión.",
-                "medium": "Instalación de CiviCRM, configuración inicial e importación de base de datos pequeña.",
-                "large": "Desarrollo de un flujo de trabajo complejo con integraciones personalizadas y portal de socios."
+        "title": "Paquetes cerrados",
+        "subtitle": "Alcance claro, plazos orientativos y precio transparente para empezar sin sorpresas.",
+        "fromLabel": "Desde",
+        "featuredBadge": "Más solicitado",
+        "cta": "Solicitar este paquete",
+        "prefillMessage": "Hola, me interesa el paquete «{{title}}» ({{price}}). Me gustaría agendar el diagnóstico gratuito de 30 minutos para revisar nuestro caso.",
+        "packages": {
+            "audit": {
+                "title": "Auditoría CiviCRM y Modelo 182",
+                "price": "Desde 650 €",
+                "timeline": "1 semana",
+                "summary": "Para entidades que ya usan CiviCRM y quieren llegar al cierre fiscal sin errores.",
+                "deliverables": [
+                    "Revisión técnica de estado, duplicados y calidad de NIFs",
+                    "Validación del flujo de Modelo 182 y certificados de donación",
+                    "Hoja de ruta priorizada con mejoras rápidas y riesgos"
+                ]
             },
-            "drupal": {
-                "small": "Actualizaciones de seguridad o pequeños ajustes de diseño en un tema existente.",
-                "medium": "Desarrollo de una landing page personalizada o configuración de nuevos tipos de contenido.",
-                "large": "Creación de un portal web completo desde cero con diseño a medida y migración de datos."
+            "payments": {
+                "title": "Integración Bizum, Redsys y SEPA",
+                "price": "Desde 950 €",
+                "timeline": "1–2 semanas",
+                "summary": "Activa cobros móviles y cuotas periódicas conectadas directamente a tu CRM.",
+                "deliverables": [
+                    "Alta y conexión de Bizum/Redsys o Stripe con formularios de donación",
+                    "Configuración de cuotas recurrentes y remesas bancarias SEPA",
+                    "Pruebas en entorno real y conciliación básica en CiviCRM"
+                ]
             },
-            "payment": {
-                "small": "Configuración estándar de Stripe o PayPal sin personalizaciones complejas.",
-                "medium": "Integración de un procesador de pago (ej. Redsys) con 3 rondas de revisiones con el cliente.",
-                "large": "Desarrollo de un sistema de pagos recurrentes, conciliación bancaria y múltiples pasarelas."
-            },
-            "fiscal": {
-                "small": "Ajustes rápidos en la exportación de un modelo fiscal existente.",
-                "medium": "Generación o revisión del Modelo 182 adaptado a la normativa vigente.",
-                "large": "Automatización completa de modelos fiscales, certificados de donación y cruce de datos."
-            },
-            "ads": {
-                "small": "Auditoría rápida de campañas existentes o configuración inicial básica.",
-                "medium": "Configuración de 2-3 campañas nuevas con configuración de conversiones y Google Analytics.",
-                "large": "Estrategia integral de captación en múltiples canales y dashboards avanzados a medida."
-            },
-            "ai": {
-                "small": "Consulta técnica sobre viabilidad o script de prueba rápida con la API de OpenAI.",
-                "medium": "Integración de un chatbot inteligente en su web entrenado con sus propios documentos (FAQ).",
-                "large": "Orquestación de agentes avanzados (LLMs) para automatizar procesos complejos en el CRM."
+            "implementation": {
+                "title": "Implantación o migración a CiviCRM",
+                "price": "Desde 2.400 €",
+                "timeline": "3–5 semanas",
+                "summary": "Pasa de hojas de cálculo o un CRM rígido a un entorno propio y sostenible.",
+                "deliverables": [
+                    "Despliegue de CiviCRM integrado con Drupal o WordPress",
+                    "Limpieza, deduplicación e importación de la base social",
+                    "Formación al equipo y documentación operativa básica"
+                ]
             }
         },
-        "prefillIntro": "Hola, he calculado una estimación en la web para:",
-        "prefillMessage": "{{intro}} {{name}} (~{{hours}} {{hoursUnit}}, aprox. {{estimatedCost}}). Me gustaría recibir más información y analizar mi proyecto."
+        "custom": {
+            "title": "¿Necesitas un proyecto a medida o soporte evolutivo?",
+            "note": "Los importes son orientativos (IVA no incluido) y se cierran por escrito tras el diagnóstico gratuito de 30 minutos.",
+            "cta": "Cuéntanos tu caso"
+        }
+    },
+    "cases": {
+        "title": "Escenarios habituales que resolvemos",
+        "subtitle": "Ejemplos concretos del tipo de retos técnicos y operativos que abordamos en ONG y fundaciones.",
+        "labels": {
+            "situation": "Situación",
+            "solution": "Solución",
+            "outcome": "Resultado"
+        },
+        "items": {
+            "modelo182": {
+                "title": "Cierre fiscal y Modelo 182 sin Excels",
+                "situation": "Días enteros cada enero cruzando extractos bancarios, NIFs incompletos y donaciones duplicadas antes de presentar a la AEAT.",
+                "solution": "Reglas de deduplicación, validación de datos fiscales y generación directa del Modelo 182 y certificados de donación desde CiviCRM.",
+                "outcome": "Menos errores en la declaración y certificados listos para enviar en un clic."
+            },
+            "payments": {
+                "title": "Donaciones móviles con Bizum, Redsys y SEPA",
+                "situation": "Formularios de donación lentos o solo con transferencia que frenan las aportaciones desde móvil y obligan a conciliar a mano.",
+                "solution": "Integración de Bizum y Redsys conectada a CiviCRM junto con cobro recurrente de cuotas mediante remesas SEPA.",
+                "outcome": "Proceso de donación más ágil y cada cobro vinculado automáticamente a su socio o donante."
+            },
+            "migration": {
+                "title": "Base social unificada y soberanía del dato",
+                "situation": "Socios, donantes y eventos repartidos en hojas de cálculo y herramientas externas con costes crecientes por contacto.",
+                "solution": "Implantación de Drupal y CiviCRM con importación limpia, deduplicada y automatizaciones de bienvenida y renovación.",
+                "outcome": "Una única base de datos 100% propiedad de la entidad, sin licencias por volumen de contactos."
+            }
+        }
     },
     "footer": {
         "rights": "Todos los derechos reservados.",
         "donorFunnel": "Embudo de Donantes",
         "eventFunnel": "Eventos y Pagos",
         "bcnFunnel": "Fundaciones Barcelona",
+        "github": "GitHub",
+        "location": "Barcelona · Consultoría CiviCRM para ONG y fundaciones en toda España",
         "contactEmail": "info@smallpush.org"
     },
     "contact": {
@@ -157,6 +184,14 @@
         "name": "Nombre",
         "email": "Correo Electrónico",
         "message": "Mensaje",
+        "messagePlaceholder": "Ej.: Queremos activar Bizum en donaciones o automatizar el Modelo 182 antes de enero.",
+        "bookingCta": "Reservar cita directamente (30 min)",
+        "privacyNote": "Solo usaremos tus datos para responder a esta consulta. Sin newsletters ni cesión a terceros.",
+        "trust": {
+            "response": "Respuesta directa en menos de 24 h laborables.",
+            "noPressure": "Sesión técnica de 30 min sin compromiso comercial.",
+            "privacy": "Trato confidencial (RGPD) directo con el consultor."
+        },
         "submit": "Enviar Mensaje",
         "success": "¡Mensaje enviado con éxito!",
         "error": "No se pudo enviar la solicitud. Revisa los campos o escríbenos por correo.",
@@ -380,8 +415,8 @@
             "foundationName": "Nombre de la Fundación",
             "contactName": "Persona de Contacto",
             "email": "Correo Electrónico",
-            "phone": "Teléfono de Contacto",
-            "problem": "¿Qué reto principal quieres resolver?",
+            "phone": "Teléfono de Contacto (opcional)",
+            "problem": "¿Qué reto principal quieres resolver? (opcional)",
             "submit": "Solicitar Análisis Gratuito",
             "success": "¡Gracias! Hemos recibido tu solicitud. Nos pondremos en contacto contigo pronto.",
             "error": "Hubo un error al enviar el formulario. Por favor, inténtalo de nuevo."

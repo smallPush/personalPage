@@ -1,16 +1,31 @@
 import { useEffect, useState } from 'react';
 import { Alert, Form } from 'react-bootstrap';
 import { useTranslation } from 'react-i18next';
+import { CONTACT_TOPICS, getBookingUrl } from '../config/contact';
 import useContactSubmit from '../hooks/useContactSubmit';
+
+const trustItems = ['response', 'noPressure', 'privacy'];
 
 export default function ContactForm({ topic = '', source = '/' }) {
     const { t } = useTranslation();
-    const { status, feedback, isSubmitting, formAction, submitContactForm } = useContactSubmit({ topic, source });
+    const [selectedTopic, setSelectedTopic] = useState(topic);
+    const { status, feedback, isSubmitting, formAction, submitContactForm } = useContactSubmit({
+        topic: selectedTopic,
+        source,
+    });
     const [message, setMessage] = useState('');
+    const bookingUrl = getBookingUrl();
+
+    useEffect(() => {
+        setSelectedTopic(topic);
+    }, [topic]);
 
     useEffect(() => {
         const handlePrefill = (event) => {
             if (event.detail?.message) setMessage(event.detail.message);
+            if (CONTACT_TOPICS.includes(event.detail?.topic)) {
+                setSelectedTopic(event.detail.topic);
+            }
         };
         window.addEventListener('prefill-contact', handlePrefill);
         return () => window.removeEventListener('prefill-contact', handlePrefill);
@@ -29,11 +44,29 @@ export default function ContactForm({ topic = '', source = '/' }) {
             <div>
                 <h2 className="editorial-heading">{t('contact.title')}</h2>
                 <p className="editorial-lead">{t('contact.auditDesc')}</p>
+                <ul className="contact-trust" role="list">
+                    {trustItems.map((item) => (
+                        <li key={item}>
+                            <span aria-hidden="true">✓</span>
+                            <span>{t(`contact.trust.${item}`)}</span>
+                        </li>
+                    ))}
+                </ul>
+                {bookingUrl && (
+                    <a
+                        href={bookingUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="editorial-button editorial-button--outline contact-booking"
+                    >
+                        {t('contact.bookingCta')} <span aria-hidden="true">↗</span>
+                    </a>
+                )}
             </div>
             <div className="contact-panel">
-                {topic && (
+                {selectedTopic && (
                     <p className="contact-topic mb-4">
-                        <strong>{t('contact.topicLabel')}</strong> {t(`contact.topics.${topic}`)}
+                        <strong>{t('contact.topicLabel')}</strong> {t(`contact.topics.${selectedTopic}`)}
                     </p>
                 )}
                 <Form action={formAction} method="post" onSubmit={handleSubmit}>
@@ -41,7 +74,7 @@ export default function ContactForm({ topic = '', source = '/' }) {
                         <input type="text" name="_gotcha" tabIndex={-1} autoComplete="off" />
                     </div>
                     <input type="hidden" name="contact_origin" value={source} />
-                    {topic && <input type="hidden" name="contact_topic" value={topic} />}
+                    {selectedTopic && <input type="hidden" name="contact_topic" value={selectedTopic} />}
 
                     <div className="contact-fields">
                         <Form.Group controlId="contact-name">
@@ -59,6 +92,7 @@ export default function ContactForm({ topic = '', source = '/' }) {
                                 name="message"
                                 rows={4}
                                 value={message}
+                                placeholder={t('contact.messagePlaceholder')}
                                 onChange={(event) => setMessage(event.target.value)}
                                 maxLength={3000}
                                 required
@@ -70,6 +104,7 @@ export default function ContactForm({ topic = '', source = '/' }) {
                             {t(isSubmitting ? 'contact.sending' : 'contact.submit')}
                         </button>
                     </div>
+                    <p className="contact-privacy">{t('contact.privacyNote')}</p>
                 </Form>
                 {feedback && (
                     <Alert className="mt-3 mb-0" variant={status === 'success' ? 'success' : 'danger'}>

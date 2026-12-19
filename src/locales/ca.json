@@ -32,6 +32,12 @@
     "about": {
         "title": "Per què SmallPush",
         "text": "Amb més de 14 anys d’experiència en tecnologia per al tercer sector i organitzacions polítiques, t’ajudem a posar ordre a la teva base social, automatitzar tasques i desplegar CiviCRM de manera ràpida, robusta i adaptada a les teves necessitats reals.",
+        "profile": {
+            "role": "Consultor independent · Barcelona",
+            "name": "Rubén · Fundador de SmallPush",
+            "bio": "Tracte directe sense intermediaris: analitzes el teu cas, defineixes l'abast i treballes directament amb qui desenvolupa i integra el teu CiviCRM.",
+            "github": "GitHub"
+        },
         "pillars": {
             "experience": {
                 "title": "+14 Anys al Tercer Sector",
@@ -87,68 +93,89 @@
         }
     },
     "quote": {
-        "title": "Sol·licitar Pressupost",
-        "projectType": {
-            "label": "Tipus de Projecte",
-            "civi": "Desenvolupament CiviCRM",
-            "drupal": "Desenvolupament Drupal",
-            "payment": "Integració de Pagaments",
-            "fiscal": "Models Fiscals",
-            "ads": "Desenvolupament d'ADs",
-            "ai": "Integració amb IA"
-        },
-        "subtitle": "Crea una estimació a mida per al teu projecte en segons.",
-        "hours": {
-            "label": "Hores Estimades",
-            "unit": "h"
-        },
-        "submit": "Estimar Cost",
-        "cta": "Parlem del teu Projecte",
-        "result": {
-            "title": "Cost Estimat:",
-            "disclaimer": "*Aquesta és una estimació aproximada. Contacteu-nos per a un pressupost detallat."
-        },
-        "exampleTitle": "Exemple d'Abast",
-        "examples": {
-            "civi": {
-                "small": "Resolució d'incidències puntuals o configuració bàsica d'una extensió.",
-                "medium": "Instal·lació de CiviCRM, configuració inicial i importació de base de dades petita.",
-                "large": "Desenvolupament d'un flux de treball complex amb integracions personalitzades i portal de socis."
+        "title": "Paquets tancats",
+        "subtitle": "Abast clar, terminis orientatius i preu transparent per començar sense sorpreses.",
+        "fromLabel": "Des de",
+        "featuredBadge": "Més sol·licitat",
+        "cta": "Sol·licitar aquest paquet",
+        "prefillMessage": "Hola, m'interessa el paquet «{{title}}» ({{price}}). M'agradaria agendar el diagnòstic gratuït de 30 minuts per revisar el nostre cas.",
+        "packages": {
+            "audit": {
+                "title": "Auditoria CiviCRM i Model 182",
+                "price": "Des de 650 €",
+                "timeline": "1 setmana",
+                "summary": "Per a entitats que ja fan servir CiviCRM i volen arribar al tancament fiscal sense errors.",
+                "deliverables": [
+                    "Revisió tècnica d'estat, duplicats i qualitat de NIFs",
+                    "Validació del flux del Model 182 i certificats de donació",
+                    "Full de ruta prioritzat amb millores ràpides i riscos"
+                ]
             },
-            "drupal": {
-                "small": "Actualitzacions de seguretat o petits ajustos de disseny en un tema existent.",
-                "medium": "Desenvolupament d'una landing page personalitzada o configuració de nous tipus de contingut.",
-                "large": "Creació d'un portal web complet des de zero amb disseny a mida i migració de dades."
+            "payments": {
+                "title": "Integració Bizum, Redsys i SEPA",
+                "price": "Des de 950 €",
+                "timeline": "1–2 setmanes",
+                "summary": "Activa cobraments mòbils i quotes periòdiques connectades directament al teu CRM.",
+                "deliverables": [
+                    "Alta i connexió de Bizum/Redsys o Stripe amb formularis de donació",
+                    "Configuració de quotes recurrents i remeses bancàries SEPA",
+                    "Proves en entorn real i conciliació bàsica a CiviCRM"
+                ]
             },
-            "payment": {
-                "small": "Configuració estàndard de Stripe o PayPal sense personalitzacions complexes.",
-                "medium": "Integració d'un processador de pagament (ex. Redsys) amb 3 rondes de revisions amb el client.",
-                "large": "Desenvolupament d'un sistema de pagaments recurrents, conciliació bancària i múltiples passarel·les."
-            },
-            "fiscal": {
-                "small": "Ajustos ràpids en l'exportació d'un model fiscal existent.",
-                "medium": "Generació o revisió del Model 182 adaptat a la normativa vigent.",
-                "large": "Automatització completa de models fiscals, certificats de donació i encreuament de dades."
-            },
-            "ads": {
-                "small": "Auditoria ràpida de campanyes existents o configuració inicial bàsica.",
-                "medium": "Configuració de 2-3 campanyes noves amb seguiment de conversions i Google Analytics.",
-                "large": "Estratègia integral de captació en múltiples canals i quadres de comandament avançats a mida."
-            },
-            "ai": {
-                "small": "Consulta tècnica sobre viabilitat o script de prova ràpida amb l'API d'OpenAI.",
-                "medium": "Integració d'un xatbot intel·ligent al seu web entrenat amb els seus propis documents (FAQ).",
-                "large": "Orquestració d'agents avançats (LLMs) per automatitzar processos complexos en el CRM."
+            "implementation": {
+                "title": "Implantació o migració a CiviCRM",
+                "price": "Des de 2.400 €",
+                "timeline": "3–5 setmanes",
+                "summary": "Passa de fulls de càlcul o un CRM rígid a un entorn propi i sostenible.",
+                "deliverables": [
+                    "Desplegament de CiviCRM integrat amb Drupal o WordPress",
+                    "Neteja, deduplicació i importació de la base social",
+                    "Formació a l'equip i documentació operativa bàsica"
+                ]
             }
         },
-        "prefillIntro": "Hola, he calculat una estimació al web per a:",
-        "prefillMessage": "{{intro}} {{name}} (~{{hours}} {{hoursUnit}}, aprox. {{estimatedCost}}). M’agradaria rebre més informació i analitzar el meu projecte."
+        "custom": {
+            "title": "Necessites un projecte a mida o suport evolutiu?",
+            "note": "Els imports són orientatius (IVA no inclòs) i es tanquen per escrit després del diagnòstic gratuït de 30 minuts.",
+            "cta": "Explica'ns el teu cas"
+        }
+    },
+    "cases": {
+        "title": "Escenaris habituals que resolem",
+        "subtitle": "Exemples concrets dels reptes tècnics i operatius que abordem en ONG i fundacions.",
+        "labels": {
+            "situation": "Situació",
+            "solution": "Solució",
+            "outcome": "Resultat"
+        },
+        "items": {
+            "modelo182": {
+                "title": "Tancament fiscal i Model 182 sense Excels",
+                "situation": "Dies sencers cada gener creuant extractes bancaris, NIFs incomplets i donacions duplicades abans de presentar a l'AEAT.",
+                "solution": "Regles de deduplicació, validació de dades fiscals i generació directa del Model 182 i certificats de donació des de CiviCRM.",
+                "outcome": "Menys errors a la declaració i certificats llestos per enviar en un clic."
+            },
+            "payments": {
+                "title": "Donacions mòbils amb Bizum, Redsys i SEPA",
+                "situation": "Formularis de donació lents o només amb transferència que frenen les aportacions des del mòbil i obliguen a conciliar a mà.",
+                "solution": "Integració de Bizum i Redsys connectada a CiviCRM juntament amb cobrament recurrent de quotes mitjançant remeses SEPA.",
+                "outcome": "Procés de donació més àgil i cada cobrament vinculat automàticament al seu soci o donant."
+            },
+            "migration": {
+                "title": "Base social unificada i sobirania de dades",
+                "situation": "Socis, donants i esdeveniments repartits en fulls de càlcul i eines externes amb costos creixents per contacte.",
+                "solution": "Implantació de Drupal i CiviCRM amb importació neta, deduplicada i automatitzacions de benvinguda i renovació.",
+                "outcome": "Una única base de dades 100% propietat de l'entitat, sense llicències per volum de contactes."
+            }
+        }
     },
     "footer": {
         "rights": "Tots els drets reservats.",
         "donorFunnel": "Embut de donants",
         "eventFunnel": "Esdeveniments i Pagaments",
         "bcnFunnel": "Fundacions Barcelona",
+        "github": "GitHub",
+        "location": "Barcelona · Consultoria CiviCRM per a ONG i fundacions a tot Espanya",
         "contactEmail": "info@smallpush.org"
     },
     "contact": {
@@ -157,6 +184,14 @@
         "name": "Nom",
         "email": "Correu Electrònic",
         "message": "Missatge",
+        "messagePlaceholder": "Ex.: Volem activar Bizum en donacions o automatitzar el Model 182 abans del gener.",
+        "bookingCta": "Reservar cita directament (30 min)",
+        "privacyNote": "Només farem servir les teves dades per respondre a aquesta consulta. Sense butlletins ni cessió a tercers.",
+        "trust": {
+            "response": "Resposta directa en menys de 24 h laborables.",
+            "noPressure": "Sessió tècnica de 30 min sense compromís comercial.",
+            "privacy": "Tracte confidencial (RGPD) directe amb el consultor."
+        },
         "submit": "Enviar Missatge",
         "success": "Missatge enviat amb èxit!",
         "error": "No s’ha pogut enviar la sol·licitud. Revisa els camps o escriu-nos per correu.",
@@ -380,8 +415,8 @@
             "foundationName": "Nom de la Fundació",
             "contactName": "Persona de Contacte",
             "email": "Correu Electrònic",
-            "phone": "Telèfon de Contacte",
-            "problem": "Quin repte principal vols resoldre?",
+            "phone": "Telèfon de Contacte (opcional)",
+            "problem": "Quin repte principal vols resoldre? (opcional)",
             "submit": "Sol·licitar Anàlisi Gratuït",
             "success": "Gràcies! Hem rebut la teva sol·licitud. Ens posarem en contacte amb tu aviat.",
             "error": "Hi ha hagut un error en enviar el formulari. Si us plau, torna-ho a provar."

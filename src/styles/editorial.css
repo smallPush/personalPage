@@ -282,6 +282,78 @@
   border-top: 1px solid var(--site-line);
 }
 
+.about-profile {
+  margin-top: 1.5rem;
+}
+
+.about-profile__role {
+  margin: 0 0 0.25rem;
+  color: var(--site-accent);
+  font-size: 0.85rem;
+  font-weight: 650;
+}
+
+.about-profile__name {
+  margin: 0 0 0.5rem;
+  color: var(--site-ink);
+  font-size: 1.12rem;
+}
+
+.about-profile__bio {
+  margin: 0 0 0.85rem;
+  color: var(--site-muted);
+  font-size: 0.95rem;
+}
+
+.about-profile__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.cases-block {
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+  padding-top: clamp(2.25rem, 5vw, 4rem);
+  border-top: 1px solid var(--site-line);
+}
+
+.cases-grid {
+  margin-top: clamp(1.35rem, 3vw, 2.25rem);
+}
+
+.case-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.case-card h3 {
+  margin: 0 0 0.9rem;
+}
+
+.case-card__list {
+  display: grid;
+  gap: 0.2rem;
+  margin: 0;
+  font-size: 0.94rem;
+}
+
+.case-card__list dt {
+  margin-top: 0.5rem;
+  color: var(--site-ink);
+  font-weight: 650;
+}
+
+.case-card__list dt:first-child {
+  margin-top: 0;
+}
+
+.case-card__list dd {
+  margin: 0;
+  color: var(--site-muted);
+}
+
 .project-panel {
   margin-top: clamp(1.5rem, 4vw, 3rem);
   padding: clamp(1.25rem, 4vw, 3rem);
@@ -402,119 +474,134 @@
   line-height: 1.55;
 }
 
-/* Quote and contact forms */
-.quote-layout {
-  display: grid;
-  gap: 0.85rem;
+/* Packages and contact forms */
+.packages-grid {
   margin-top: clamp(1.35rem, 3vw, 2.5rem);
 }
 
-.quote-controls,
-.quote-result {
-  padding: clamp(1.25rem, 4vw, 2.4rem);
-}
-
-.quote-controls legend,
-.quote-hours label {
-  color: var(--site-ink);
-  font-size: 1rem;
-  font-weight: 650;
-}
-
-.quote-options {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.45rem;
-}
-
-.quote-option {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-  min-height: 2.9rem;
-  min-width: 0;
-  padding: 0.55rem 0.7rem;
-  border-radius: var(--radius-control);
-  color: var(--site-ink);
-  text-align: start;
-  font-size: 0.88rem;
-  overflow-wrap: anywhere;
-}
-
-.quote-option i {
-  color: var(--site-accent);
-}
-
-.quote-option[aria-pressed="true"] {
-  font-weight: 650;
-}
-
-.quote-hours,
-.quote-example {
-  margin-top: 1.5rem;
-}
-
-.quote-hours > div {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.5rem;
-}
-
-.quote-hours input {
-  width: 100%;
-  height: 2rem;
-  margin-block: 0.25rem;
-  accent-color: var(--site-accent);
-}
-
-.quote-hours output {
-  color: var(--site-accent);
-  font-weight: 650;
-}
-
-.quote-hours__limits,
-.quote-example {
-  color: var(--site-muted);
-  font-size: 0.9rem;
-}
-
-.quote-example {
-  padding: 0.85rem 1rem;
-  border-radius: var(--radius-control);
-  background: var(--site-tint);
-}
-
-.quote-example h3 {
-  margin: 0 0 0.35rem;
-  font-size: 1rem;
-}
-
-.quote-result {
+.package-card {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
+  padding: clamp(1.25rem, 3vw, 1.85rem);
 }
 
-.quote-result h3,
-.quote-result__note {
-  color: var(--site-inverse-muted);
+.package-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.package-card__badge {
+  display: inline-block;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  background: var(--site-paper);
+  color: var(--site-accent);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.package-card h3 {
+  margin: 0 0 0.4rem;
+}
+
+.package-card__price {
+  margin: 0 0 0.2rem;
+  color: var(--site-ink);
+  font-family: var(--font-editorial);
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.package-card__meta {
+  margin: 0 0 0.85rem;
+  color: var(--site-accent);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.package-card__summary {
+  margin: 0 0 1.1rem;
+  color: var(--site-muted);
   font-size: 0.95rem;
 }
 
-.quote-result__total {
-  margin: 0.25rem 0 0.6rem;
-  font-family: var(--font-editorial);
-  font-size: clamp(2.9rem, 8vw, 5.7rem);
-  line-height: 1;
-  letter-spacing: -0.05em;
-  overflow-wrap: anywhere;
+.package-card__list {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0 0 1.5rem;
+  padding: 1rem 0 0;
+  border-top: 1px solid var(--site-line);
+  list-style: none;
+  color: var(--site-muted);
+  font-size: 0.92rem;
 }
 
-.quote-result__note {
-  max-width: 40ch;
-  margin-bottom: 1.3rem;
+.package-card__list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+}
+
+.package-card__list li > span:first-child {
+  color: var(--site-accent);
+  font-weight: 700;
+}
+
+.package-card__cta {
+  width: 100%;
+  margin-top: auto;
+}
+
+.packages-custom {
+  margin-top: 1rem;
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+}
+
+.packages-custom h3 {
+  margin: 0 0 0.4rem;
+  font-size: clamp(1.25rem, 2.4vw, 1.6rem);
+  font-weight: 650;
+}
+
+.packages-custom p {
+  max-width: 56ch;
+  margin: 0;
+}
+
+.contact-trust {
+  display: grid;
+  gap: 0.55rem;
+  margin: 1.35rem 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--site-muted);
+  font-size: 0.95rem;
+}
+
+.contact-trust li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+}
+
+.contact-trust li > span:first-child {
+  color: var(--site-accent);
+  font-weight: 700;
+}
+
+.contact-booking {
+  margin-top: 1.35rem;
+}
+
+.contact-privacy {
+  margin: 0.75rem 0 0;
+  color: var(--site-muted);
+  font-size: 0.85rem;
+  text-align: center;
 }
 
 .contact-panel {
@@ -699,7 +786,7 @@
   font-weight: 600;
 }
 
-.quote-option, .notice-tag {
+.notice-tag {
   border: 1px solid var(--site-control-border);
   background: var(--site-paper);
 }
@@ -708,7 +795,7 @@ span.notice-tag {
   border-color: var(--site-line);
 }
 
-:is(.quote-option, button.notice-tag):is(:hover, [aria-pressed="true"]) {
+button.notice-tag:is(:hover, [aria-pressed="true"]) {
   border-color: var(--site-accent);
   background: var(--site-tint);
   color: var(--site-accent);
@@ -927,14 +1014,6 @@ span.notice-tag {
   .editorial-split {
     grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.16fr);
     align-items: start;
-  }
-
-  .quote-layout {
-    grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
-  }
-
-  .quote-options {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 

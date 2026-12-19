@@ -19,6 +19,17 @@ export function contactHref({ topic, source }) {
     return params.size ? `/?${params}#contact` : '/#contact';
 }
 
+export function getBookingUrl() {
+    const raw = import.meta.env.VITE_BOOKING_URL?.trim();
+    if (!raw) return undefined;
+    try {
+        const parsed = new URL(raw);
+        return parsed.protocol === 'https:' && parsed.hostname ? parsed.href : undefined;
+    } catch {
+        return undefined;
+    }
+}
+
 export function getContactContext(search) {
     const params = new URLSearchParams(search);
     const topic = params.get('tema');

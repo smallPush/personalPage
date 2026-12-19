@@ -75,12 +75,41 @@ describe('ContactForm', () => {
     expect(window.gtag).not.toHaveBeenCalled();
   });
 
-  it('retains the quote calculator prefill', () => {
+  it('retains the prefill message and updates contact_topic from prefill-contact', () => {
     render(<ContactForm />);
     act(() => {
-      window.dispatchEvent(new CustomEvent('prefill-contact', { detail: { message: 'Estimate: 25 hours' } }));
+      window.dispatchEvent(new CustomEvent('prefill-contact', {
+        detail: { message: 'Interested in Bizum package', topic: 'payments' },
+      }));
     });
-    expect(screen.getByLabelText('contact.message')).toHaveValue('Estimate: 25 hours');
+    expect(screen.getByLabelText('contact.message')).toHaveValue('Interested in Bizum package');
+    expect(screen.getByText('contact.topics.payments')).toBeInTheDocument();
+  });
+
+  it('shows trust cues and privacy note', () => {
+    render(<ContactForm />);
+    expect(screen.getByText('contact.trust.response')).toBeInTheDocument();
+    expect(screen.getByText('contact.trust.noPressure')).toBeInTheDocument();
+    expect(screen.getByText('contact.trust.privacy')).toBeInTheDocument();
+    expect(screen.getByText('contact.privacyNote')).toBeInTheDocument();
+  });
+
+  it('renders booking link only when VITE_BOOKING_URL is a valid https URL', () => {
+    const { rerender } = render(<ContactForm />);
+    expect(screen.queryByRole('link', { name: /contact\.bookingCta/i })).not.toBeInTheDocument();
+
+    vi.stubEnv('VITE_BOOKING_URL', 'javascript:alert(1)');
+    rerender(<ContactForm />);
+    expect(screen.queryByRole('link', { name: /contact\.bookingCta/i })).not.toBeInTheDocument();
+
+    vi.stubEnv('VITE_BOOKING_URL', 'http://cal.com/smallpush/30min');
+    rerender(<ContactForm />);
+    expect(screen.queryByRole('link', { name: /contact\.bookingCta/i })).not.toBeInTheDocument();
+
+    vi.stubEnv('VITE_BOOKING_URL', 'https://cal.com/smallpush/30min');
+    rerender(<ContactForm />);
+    expect(screen.getByRole('link', { name: /contact\.bookingCta/i }))
+      .toHaveAttribute('href', 'https://cal.com/smallpush/30min');
   });
 
   it('keeps the draft and the email link when a server response cannot confirm the submission', async () => {

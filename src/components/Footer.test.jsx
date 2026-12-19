@@ -46,4 +46,15 @@ describe('Footer Component', () => {
     const translationElement = screen.getByText(/footer\.rights/i, { exact: false });
     expect(translationElement).toBeInTheDocument();
   });
+
+  it('renders the GitHub link and location line', () => {
+    render(
+      <MemoryRouter>
+        <Footer />
+      </MemoryRouter>
+    );
+    expect(screen.getByRole('link', { name: 'footer.github' }))
+      .toHaveAttribute('href', 'https://github.com/smallPush');
+    expect(screen.getByText('footer.location')).toBeInTheDocument();
+  });
 });

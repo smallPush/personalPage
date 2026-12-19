@@ -1,6 +1,7 @@
 import { Form, Alert } from 'react-bootstrap';
 import { useTranslation } from 'react-i18next';
 import { useSearchParams } from 'react-router-dom';
+import { getBookingUrl } from '../config/contact';
 import useContactSubmit from '../hooks/useContactSubmit';
 import useSeo from '../utils/useSeo';
 
@@ -9,6 +10,7 @@ const benefits = [
   ['pagos', 'fa-euro-sign'],
   ['fiscal', 'fa-file-invoice'],
 ];
+const trustItems = ['response', 'noPressure', 'privacy'];
 
 const CiviCrmFunnel = () => {
   const { t } = useTranslation();
@@ -17,6 +19,7 @@ const CiviCrmFunnel = () => {
   const source = '/fundaciones-barcelona';
   const topic = 'foundations';
   const { status, feedback, isSubmitting, formAction, submitContactForm } = useContactSubmit({ source, topic });
+  const bookingUrl = getBookingUrl();
 
   useSeo(
     t('civiFunnelBcn.seo.title', 'Integración CiviCRM para Fundaciones en Barcelona - SmallPush'),
@@ -63,6 +66,24 @@ const CiviCrmFunnel = () => {
           <div>
             <h2 className="editorial-heading">{t('civiFunnelBcn.form.title')}</h2>
             <p className="editorial-lead">{t('civiFunnelBcn.form.subtitle')}</p>
+            <ul className="contact-trust" role="list">
+              {trustItems.map((item) => (
+                <li key={item}>
+                  <span aria-hidden="true">✓</span>
+                  <span>{t(`contact.trust.${item}`)}</span>
+                </li>
+              ))}
+            </ul>
+            {bookingUrl && (
+              <a
+                href={bookingUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="editorial-button editorial-button--outline contact-booking"
+              >
+                {t('contact.bookingCta')} <span aria-hidden="true">↗</span>
+              </a>
+            )}
           </div>
           <div className="contact-panel">
             <Form action={formAction} method="post" onSubmit={handleSubmit} className="text-start">
@@ -111,7 +132,6 @@ const CiviCrmFunnel = () => {
                     name="phone"
                     autoComplete="tel"
                     maxLength={40}
-                    required
                   />
                 </Form.Group>
                 <Form.Group controlId="problem" className="contact-fields__wide">
@@ -121,7 +141,6 @@ const CiviCrmFunnel = () => {
                     rows={4}
                     name="message"
                     maxLength={3000}
-                    required
                   />
                 </Form.Group>
               </div>
@@ -135,6 +154,7 @@ const CiviCrmFunnel = () => {
                   {t(isSubmitting ? 'contact.sending' : 'civiFunnelBcn.form.submit')}
                 </button>
               </div>
+              <p className="contact-privacy">{t('contact.privacyNote')}</p>
             </Form>
             {feedback && (
               <Alert variant={status === 'success' ? 'success' : 'danger'} className="mt-3 mb-0">

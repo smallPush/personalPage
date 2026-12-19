@@ -93,6 +93,40 @@ describe('CiviCrmFunnel Page', () => {
     expect(screen.getByLabelText('civiFunnelBcn.form.foundationName')).toHaveValue('');
   });
 
+  it('submits successfully with only required fields leaving phone and message empty', async () => {
+    fetch.mockResolvedValueOnce(Response.json({ next: 'https://formspree.io/thanks' }));
+    renderComponent();
+
+    const phone = screen.getByLabelText('civiFunnelBcn.form.phone');
+    const problem = screen.getByLabelText('civiFunnelBcn.form.problem');
+    expect(phone).not.toBeRequired();
+    expect(problem).not.toBeRequired();
+
+    fireEvent.change(screen.getByLabelText('civiFunnelBcn.form.foundationName'), {
+      target: { value: 'Fundación Ejemplo' }
+    });
+    fireEvent.change(screen.getByLabelText('Persona de Contacto'), {
+      target: { value: 'Marc Soler' }
+    });
+    fireEvent.change(screen.getByLabelText('Correo Electrónico'), {
+      target: { value: 'marc@fundacion.org' }
+    });
+
+    fireEvent.click(screen.getByRole('button', { name: 'civiFunnelBcn.form.submit' }));
+
+    await waitFor(() => {
+      expect(screen.getByText('civiFunnelBcn.form.success')).toBeInTheDocument();
+    });
+  });
+
+  it('renders booking link when VITE_BOOKING_URL is set to a valid https URL', () => {
+    vi.stubEnv('VITE_BOOKING_URL', 'https://cal.com/smallpush/30min');
+    renderComponent();
+
+    expect(screen.getByRole('link', { name: /contact\.bookingCta/i }))
+      .toHaveAttribute('href', 'https://cal.com/smallpush/30min');
+  });
+
   it('calls useSeo with expected parameters', () => {
     renderComponent();
 

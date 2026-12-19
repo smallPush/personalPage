@@ -15,6 +15,17 @@ export default function About() {
       <div>
         <h2 className="editorial-heading">{t('about.title')}</h2>
         <p className="editorial-lead">{t('about.text')}</p>
+        <aside className="editorial-card about-profile">
+          <p className="about-profile__role">{t('about.profile.role')}</p>
+          <p className="about-profile__name"><strong>{t('about.profile.name')}</strong></p>
+          <p className="about-profile__bio">{t('about.profile.bio')}</p>
+          <div className="about-profile__links">
+            <a href="mailto:info@smallpush.org">info@smallpush.org</a>
+            <a href="https://github.com/smallPush" target="_blank" rel="noopener noreferrer">
+              {t('about.profile.github')}
+            </a>
+          </div>
+        </aside>
       </div>
       <div className="editorial-grid">
         {pillars.map(({ id, icon, title, desc }) => (

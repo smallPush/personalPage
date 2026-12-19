@@ -20,11 +20,17 @@ const Footer = () => {
           <Link to="/news" className="text-muted text-decoration-none hover-text-primary">
             {t('navigation.notices', 'Noticias')}
           </Link>
+          <a href="https://github.com/smallPush" target="_blank" rel="noopener noreferrer" className="text-muted text-decoration-none hover-text-primary">
+            {t('footer.github', 'GitHub')}
+          </a>
           <a href="mailto:info@smallpush.org" className="text-muted text-decoration-none hover-text-primary">
             info@smallpush.org
           </a>
         </div>
         <div className="site-footer__rule" aria-hidden="true" />
+        <p className="small mb-2 text-muted">
+          {t('footer.location', 'Barcelona · Consultoría CiviCRM para ONG y fundaciones en toda España')}
+        </p>
         <p className="small mb-0 text-muted">&copy; {new Date().getFullYear()} SMALLPUSH. {t('footer.rights')}</p>
       </Container>
     </footer>

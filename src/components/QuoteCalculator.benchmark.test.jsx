@@ -1,28 +1,31 @@
-import React from 'react';
 import { render, screen, fireEvent, cleanup } from '@testing-library/react';
 import { BrowserRouter } from 'react-router-dom';
-import QuoteCalculator from './QuoteCalculator';
 import { describe, it, expect, vi } from 'vitest';
+import QuoteCalculator from './QuoteCalculator';
 
-// Mock react-i18next
 vi.mock('react-i18next', () => ({
-  useTranslation: () => {
-    return {
-      t: (str, defaultStr) => defaultStr || str,
-    };
-  },
+  useTranslation: () => ({
+    t: (key, options) => {
+      if (options && typeof options === 'object' && options.returnObjects) {
+        return ['Deliverable 1', 'Deliverable 2'];
+      }
+      if (options && typeof options === 'object' && options.defaultValue) {
+        return options.defaultValue;
+      }
+      return key;
+    },
+  }),
 }));
 
-// Mock HashLink
 vi.mock('react-router-hash-link', () => ({
   // eslint-disable-next-line no-unused-vars
-  HashLink: ({ children, smooth, ...props }) => <a {...props}>{children}</a>,
+  HashLink: ({ children, smooth, to, ...props }) => <a href={to} {...props}>{children}</a>,
 }));
 
 describe('QuoteCalculator Benchmark', () => {
-  it('measures performance of many renders and state updates', () => {
-    const ITERATIONS = 1000;
-    const projectTypeIds = ['civi', 'drupal', 'payment', 'fiscal', 'ads', 'ai'];
+  it('measures performance of repeated package selection clicks', () => {
+    const ITERATIONS = 300;
+    const listener = (event) => event.preventDefault();
 
     render(
       <BrowserRouter>
@@ -30,24 +33,19 @@ describe('QuoteCalculator Benchmark', () => {
       </BrowserRouter>
     );
 
-    const rangeInput = screen.getByRole('slider');
+    const packageLinks = screen.getAllByRole('link', { name: /quote\.cta/i });
+    packageLinks.forEach((link) => link.addEventListener('click', listener));
 
     const startTime = performance.now();
 
     for (let i = 0; i < ITERATIONS; i++) {
-      // Toggle hours
-      fireEvent.change(rangeInput, { target: { value: 10 + (i % 90) } });
-
-      // Toggle project type
-      const typeToClick = projectTypeIds[i % projectTypeIds.length];
-      const button = screen.getByText(`quote.projectType.${typeToClick}`);
-      fireEvent.click(button);
+      fireEvent.click(packageLinks[i % packageLinks.length]);
     }
 
-    const endTime = performance.now();
-    const duration = endTime - startTime;
+    const duration = performance.now() - startTime;
 
+    packageLinks.forEach((link) => link.removeEventListener('click', listener));
     expect(duration).toBeGreaterThan(0);
     cleanup();
-  }, 10000); // 10 seconds timeout
+  }, 10000);
 });

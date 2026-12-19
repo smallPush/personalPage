@@ -10,6 +10,8 @@ import { useLocation } from 'react-router-dom';
 import { getContactContext } from '../config/contact';
 import useSeo from '../utils/useSeo';
 
+const caseIds = ['modelo182', 'payments', 'migration'];
+
 function Home() {
     const { t } = useTranslation();
     const { search } = useLocation();
@@ -32,6 +34,25 @@ function Home() {
             </section>
             <section id="services" className="editorial-section">
                 <Services />
+                <div className="cases-block">
+                    <h2 className="editorial-heading">{t('cases.title')}</h2>
+                    <p className="editorial-lead">{t('cases.subtitle')}</p>
+                    <div className="editorial-grid editorial-grid--three cases-grid">
+                        {caseIds.map((id) => (
+                            <article className="editorial-card case-card" key={id}>
+                                <h3>{t(`cases.items.${id}.title`)}</h3>
+                                <dl className="case-card__list">
+                                    {['situation', 'solution', 'outcome'].map((field) => (
+                                        <React.Fragment key={field}>
+                                            <dt>{t(`cases.labels.${field}`)}</dt>
+                                            <dd>{t(`cases.items.${id}.${field}`)}</dd>
+                                        </React.Fragment>
+                                    ))}
+                                </dl>
+                            </article>
+                        ))}
+                    </div>
+                </div>
                 <div className="editorial-card editorial-split project-panel">
                     <div>
                         <h2 className="editorial-heading">{t('project.title')}</h2>

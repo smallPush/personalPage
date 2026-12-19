@@ -1,89 +1,75 @@
-import React from 'react';
 import { render, screen, fireEvent } from '@testing-library/react';
 import { BrowserRouter } from 'react-router-dom';
-import QuoteCalculator from './QuoteCalculator';
 import { describe, it, expect, vi } from 'vitest';
+import QuoteCalculator from './QuoteCalculator';
 
-// Mock react-i18next
 vi.mock('react-i18next', () => ({
-  useTranslation: () => {
-    return {
-      t: (str, defaultStr) => defaultStr || str,
-    };
-  },
+  useTranslation: () => ({
+    t: (key, options) => {
+      if (options && typeof options === 'object' && options.returnObjects) {
+        return ['Deliverable 1', 'Deliverable 2'];
+      }
+      if (options && typeof options === 'object' && options.defaultValue) {
+        return options.defaultValue;
+      }
+      return key;
+    },
+  }),
 }));
 
-// Mock HashLink
 vi.mock('react-router-hash-link', () => ({
-  HashLink: ({ children, ...props }) => {
-    const { smooth: _Smooth, ...rest } = props;
-    return <a {...rest}>{children}</a>;
+  HashLink: ({ children, to, ...props }) => {
+    const { smooth: _smooth, ...rest } = props;
+    return <a href={to} {...rest}>{children}</a>;
   },
 }));
 
-describe('QuoteCalculator', () => {
-  it('renders correctly and shows default cost', () => {
+describe('QuoteCalculator (Fixed-scope packages)', () => {
+  it('renders the three closed packages with titles, prices, and contact links', () => {
     render(
       <BrowserRouter>
         <QuoteCalculator />
       </BrowserRouter>
     );
 
-    // Initial default project type is 'civi' which has rate 50. Default hours is 25. Cost is 1250.
-    expect(screen.getByText('€1,250')).toBeInTheDocument();
+    ['audit', 'payments', 'implementation'].forEach((id) => {
+      expect(screen.getByRole('heading', { level: 3, name: `quote.packages.${id}.title` })).toBeInTheDocument();
+      expect(screen.getByText(`quote.packages.${id}.price`)).toBeInTheDocument();
+    });
+
+    const packageLinks = screen.getAllByRole('link', { name: /quote\.cta/i });
+    expect(packageLinks).toHaveLength(3);
+    packageLinks.forEach((link) => {
+      expect(link).toHaveAttribute('href', '#contact');
+    });
+
+    expect(screen.getByRole('link', { name: /quote\.custom\.cta/i })).toHaveAttribute('href', '#contact');
   });
 
-  it('changes project type and updates cost', () => {
+  it('dispatches prefill-contact with package message and topic on click', () => {
+    const events = [];
+    const listener = (event) => events.push(event.detail);
+    window.addEventListener('prefill-contact', listener);
+
     render(
       <BrowserRouter>
         <QuoteCalculator />
       </BrowserRouter>
     );
 
-    // Initial default project type is 'civi' which has rate 50. Default hours is 25. Cost is 1250.
-    expect(screen.getByText('€1,250')).toBeInTheDocument();
+    const packageLinks = screen.getAllByRole('link', { name: /quote\.cta/i });
+    fireEvent.click(packageLinks[0]);
+    fireEvent.click(packageLinks[1]);
+    fireEvent.click(packageLinks[2]);
 
-    // Change to 'ai' which has rate 80.
-    const aiButton = screen.getByText('quote.projectType.ai');
-    fireEvent.click(aiButton);
+    window.removeEventListener('prefill-contact', listener);
 
-    // 25 hours * 80 rate = 2000
-    expect(screen.getByText('€2,000')).toBeInTheDocument();
-  });
-
-  it('changes hours and updates cost', () => {
-    render(
-      <BrowserRouter>
-        <QuoteCalculator />
-      </BrowserRouter>
-    );
-
-    // Initial default project type is 'civi' which has rate 50. Default hours is 25. Cost is 1250.
-    expect(screen.getByText('€1,250')).toBeInTheDocument();
-
-    const rangeInput = screen.getByRole('slider');
-
-    // Change hours to 10
-    fireEvent.change(rangeInput, { target: { value: 10 } });
-
-    // 10 hours * 50 rate = 500
-    expect(screen.getByText('€500')).toBeInTheDocument();
-  });
-
-  it('changes both project type and hours', () => {
-    render(
-      <BrowserRouter>
-        <QuoteCalculator />
-      </BrowserRouter>
-    );
-
-    const rangeInput = screen.getByRole('slider');
-    const aiButton = screen.getByText('quote.projectType.ai');
-
-    fireEvent.change(rangeInput, { target: { value: 50 } });
-    fireEvent.click(aiButton);
-
-    // 50 hours * 80 rate = 4000
-    expect(screen.getByText('€4,000')).toBeInTheDocument();
+    expect(events).toHaveLength(3);
+    expect(events[0].topic).toBe('modelo182');
+    expect(events[0].message).toContain('quote.packages.audit.title');
+    expect(events[1].topic).toBe('payments');
+    expect(events[1].message).toContain('quote.packages.payments.title');
+    expect(events[2].topic).toBe('memberships');
+    expect(events[2].message).toContain('quote.packages.implementation.title');
   });
 });

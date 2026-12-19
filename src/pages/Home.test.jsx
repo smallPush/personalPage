@@ -53,6 +53,9 @@ describe('Home Component', () => {
         expect(screen.getByTestId('mock-services')).toBeInTheDocument();
         expect(screen.getByTestId('mock-quote')).toBeInTheDocument();
         expect(screen.getByTestId('mock-contact')).toBeInTheDocument();
+        expect(screen.getByRole('heading', { level: 3, name: 'cases.items.modelo182.title' })).toBeInTheDocument();
+        expect(screen.getByRole('heading', { level: 3, name: 'cases.items.payments.title' })).toBeInTheDocument();
+        expect(screen.getByRole('heading', { level: 3, name: 'cases.items.migration.title' })).toBeInTheDocument();
         expect(screen.getByRole('link', { name: 'project.link' })).toHaveAttribute('href', 'https://github.com/smallPush/civicrm_drupal');
     });
 
