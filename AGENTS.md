@@ -27,6 +27,7 @@
   - Markdown bodies: `public/notices/*.md`
 - Notices loader in `src/components/Notices.jsx` loads Markdown on demand and uses locale prefixes (`es_`, `ca_`) with fallback to the base file.
 - Keep `notices.js` IDs/filenames aligned with markdown filenames, or posts/sitemap routes will break.
+  - Enforced by: Vitest · src/data/noticeFiles.test.js (base Markdown file for each notice)
 - Sitemap generator (`scripts/generate-sitemap.js`) builds clean URLs (`https://smallpush.org/...`) from `notices.js` IDs.
 
 ## Environment + Deploy Facts
