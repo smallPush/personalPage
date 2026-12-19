@@ -1,10 +1,9 @@
 import React from 'react';
-import { render, screen } from '@testing-library/react';
+import { render, screen, fireEvent } from '@testing-library/react';
 import { describe, it, expect, vi } from 'vitest';
 import { MemoryRouter } from 'react-router-dom';
 import Hero from './Hero';
 
-// Mock react-i18next
 vi.mock('react-i18next', () => ({
   useTranslation: () => ({
     t: (key) => key,
@@ -39,10 +38,21 @@ describe('Hero Component', () => {
     expect(buttonElement).toHaveAttribute('href', '/#contact');
   });
 
-  it('renders the image with correct alt text and source', () => {
-    renderHero();
-    const imageElement = screen.getByRole('img', { name: 'hero.imageAlt' });
-    expect(imageElement).toBeInTheDocument();
-    expect(imageElement).toHaveAttribute('src', '/images/consulting-team.webp');
+  it('renders the interactive donor flow visual and highlights paths on quick-link hover', () => {
+    const { container } = renderHero();
+    const visual = screen.getByRole('img', { name: 'hero.flow.ariaLabel' });
+    expect(visual).toBeInTheDocument();
+
+    const paymentsLink = screen.getByRole('link', { name: /hero\.needs\.payments/ });
+    fireEvent.mouseEnter(paymentsLink);
+    expect(container.querySelector('[data-flow-group="payments"]')).toHaveClass('is-highlighted');
+    expect(container.querySelector('[data-flow-group="modelo182"]')).not.toHaveClass('is-highlighted');
+
+    fireEvent.mouseLeave(paymentsLink);
+    expect(container.querySelector('[data-flow-group="payments"]')).not.toHaveClass('is-highlighted');
+
+    const modeloLink = screen.getByRole('link', { name: /hero\.needs\.modelo182/ });
+    fireEvent.focus(modeloLink);
+    expect(container.querySelector('[data-flow-group="modelo182"]')).toHaveClass('is-highlighted');
   });
 });

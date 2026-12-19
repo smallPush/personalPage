@@ -106,6 +106,124 @@
   border-radius: var(--radius-panel);
 }
 
+.hero-flow {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border: 1px solid var(--site-line);
+  border-radius: var(--radius-panel);
+  background: radial-gradient(
+    ellipse at 50% 48%,
+    var(--site-paper) 0%,
+    var(--site-background) 100%
+  );
+}
+
+.hero-flow__fallback,
+.hero-flow__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-flow__fallback {
+  display: block;
+  transition: opacity 320ms ease;
+}
+
+.hero-flow__canvas {
+  opacity: 0;
+  transition: opacity 360ms ease;
+}
+
+.hero-flow--webgl .hero-flow__canvas {
+  opacity: 1;
+}
+
+.hero-flow--webgl .hero-flow__fallback {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.hero-flow__grid path {
+  fill: none;
+  stroke: var(--site-line);
+  stroke-width: 1;
+  opacity: 0.55;
+}
+
+.hero-flow__path path {
+  fill: none;
+  stroke: var(--site-accent);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  opacity: 0.72;
+  transition: opacity 220ms ease, stroke-width 220ms ease;
+}
+
+.hero-flow__path circle {
+  fill: var(--site-accent);
+  opacity: 0.85;
+  transition: opacity 220ms ease, r 220ms ease;
+}
+
+.hero-flow__tile rect {
+  fill: var(--site-paper);
+  stroke: var(--site-line);
+  stroke-width: 1.5;
+  transition: fill 220ms ease, stroke 220ms ease, opacity 220ms ease;
+}
+
+.hero-flow__tile text,
+.hero-flow__hub text {
+  fill: var(--site-ink);
+  font-family: var(--font-interface);
+  font-size: 16px;
+  font-weight: 650;
+  transition: opacity 220ms ease;
+}
+
+.hero-flow__hub polygon {
+  fill: var(--site-tint);
+  stroke: var(--site-accent);
+  stroke-width: 2;
+  transition: fill 220ms ease, stroke-width 220ms ease;
+}
+
+.hero-flow__hub text {
+  font-family: var(--font-heading);
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.hero-flow--active .hero-flow__tile:not(.is-highlighted) rect,
+.hero-flow--active .hero-flow__tile:not(.is-highlighted) text,
+.hero-flow--active .hero-flow__path:not(.is-highlighted) path,
+.hero-flow--active .hero-flow__path:not(.is-highlighted) circle {
+  opacity: 0.32;
+}
+
+.hero-flow__tile.is-highlighted rect {
+  fill: var(--site-tint);
+  stroke: var(--site-accent);
+  stroke-width: 2;
+}
+
+.hero-flow__path.is-highlighted path {
+  opacity: 1;
+  stroke-width: 3.25;
+}
+
+.hero-flow__path.is-highlighted circle {
+  opacity: 1;
+}
+
+.hero-flow__hub.is-highlighted polygon {
+  stroke-width: 2.75;
+}
+
 .editorial-section {
   padding-block: clamp(2.25rem, 5vw, 4.75rem);
   border-top: 1px solid var(--site-line);
@@ -223,7 +341,8 @@
   text-decoration: none;
 }
 
-.home-link:hover {
+.home-link:hover,
+.home-link.is-active {
   border-color: var(--site-accent);
   color: var(--site-accent);
 }
@@ -1079,7 +1198,8 @@ button.notice-tag:is(:hover, [aria-pressed="true"]) {
     grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
   }
 
-  .editorial-photo {
+  .editorial-photo,
+  .hero-flow {
     aspect-ratio: 1.23;
   }
 

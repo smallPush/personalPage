@@ -28,7 +28,12 @@
         },
         "foundations": "Consultoría para fundaciones en Barcelona",
         "accent": "para ONG y fundaciones",
-        "imageAlt": "Dos personas revisan un portátil y varios documentos en una mesa de trabajo."
+        "imageAlt": "Dos personas revisan un portátil y varios documentos en una mesa de trabajo.",
+        "flow": {
+            "ariaLabel": "Diagrama interactivo: Bizum, Redsys y SEPA conectados a CiviCRM para gestionar socios y automatizar el Modelo 182.",
+            "members": "Socios",
+            "modelo182": "Modelo 182"
+        }
     },
     "about": {
         "title": "Por qué SmallPush",

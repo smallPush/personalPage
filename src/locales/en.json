@@ -28,7 +28,12 @@
         },
         "foundations": "Consulting for foundations in Barcelona",
         "accent": "for nonprofits and foundations",
-        "imageAlt": "Two people review a laptop and several documents at a work table."
+        "imageAlt": "Two people review a laptop and several documents at a work table.",
+        "flow": {
+            "ariaLabel": "Interactive diagram: Bizum, Redsys and SEPA connected to CiviCRM to manage members and automate Modelo 182 reporting.",
+            "members": "Members",
+            "modelo182": "Modelo 182"
+        }
     },
     "about": {
         "title": "Why SmallPush",
