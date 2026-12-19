@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="ca">
+
+<head>
+  <meta charset="UTF-8" />
+  <script>
+    try {
+      if (localStorage.getItem('app-theme') === 'dark') {
+        document.documentElement.dataset.theme = 'dark';
+      }
+    } catch {
+      // Keep the default theme when browser storage is unavailable.
+    }
+  </script>
+  
+  <link rel="icon" type="image/svg+xml" href="/logo-alt.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- SEO Tags -->
+  <title>Com Crear un Nou Contacte a CiviCRM - SmallPush</title>
+  <meta name="description" content="Guia pràctica per crear i gestionar contactes a CiviCRM: individus, organitzacions, llars, pestanyes, deduplicació i importacions CSV." />
+  <meta name="keywords" content="CiviCRM, crear contacte, gestió de contactes, CRM, deduplicació, importació CSV, ONG" />
+  <meta name="author" content="Ruben" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://smallpush.org/ca/news/civicrm-create-contact" />
+  <link rel="alternate" hreflang="es" href="https://smallpush.org/news/civicrm-create-contact" />
+  <link rel="alternate" hreflang="ca" href="https://smallpush.org/ca/news/civicrm-create-contact" />
+  <link rel="alternate" hreflang="en" href="https://smallpush.org/en/news/civicrm-create-contact" />
+  <link rel="alternate" hreflang="x-default" href="https://smallpush.org/news/civicrm-create-contact" />
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="ca_ES" />
+  <meta property="og:url" content="https://smallpush.org/ca/news/civicrm-create-contact" />
+  <meta property="og:title" content="Com Crear un Nou Contacte a CiviCRM - SmallPush" />
+  <meta property="og:description" content="Guia pràctica per crear i gestionar contactes a CiviCRM: individus, organitzacions, llars, pestanyes, deduplicació i importacions CSV." />
+  <meta property="og:image" content="https://smallpush.org/logo.png" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:url" content="https://smallpush.org/ca/news/civicrm-create-contact" />
+  <meta name="twitter:title" content="Com Crear un Nou Contacte a CiviCRM - SmallPush" />
+  <meta name="twitter:description" content="Guia pràctica per crear i gestionar contactes a CiviCRM: individus, organitzacions, llars, pestanyes, deduplicació i importacions CSV." />
+  <meta name="twitter:image" content="https://smallpush.org/logo.png" />
+
+  <!-- Schema.org Markup -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "SmallPush",
+    "url": "https://smallpush.org",
+    "logo": "https://smallpush.org/logo.png",
+    "image": "https://smallpush.org/logo.png",
+    "description": "Expertos en implementación rápida de CiviCRM, Drupal, pasarelas de pago e Inteligencia Artificial para ONGs y partidos políticos.",
+    "founder": {
+      "@type": "Person",
+      "name": "Rubén"
+    },
+    "areaServed": ["Barcelona", "España"],
+    "sameAs": ["https://github.com/smallPush"],
+    "email": "info@smallpush.org",
+    "knowsAbout": [
+      "CiviCRM",
+      "Drupal",
+      "Payment Gateways Integration",
+      "Redsys",
+      "Bizum",
+      "SEPA Direct Debit",
+      "Modelo 182 AEAT",
+      "Stripe",
+      "Digital Marketing for NGOs",
+      "Artificial Intelligence",
+      "LangChain"
+    ]
+  }
+  </script>
+  <script type="module" crossorigin src="/assets/index-CzM1FvRf.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-CncPAMC4.css">
+
+  <script id="article-jsonld" type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Com Crear un Nou Contacte a CiviCRM - SmallPush",
+  "description": "Guia pràctica per crear i gestionar contactes a CiviCRM: individus, organitzacions, llars, pestanyes, deduplicació i importacions CSV.",
+  "image": "https://smallpush.org/logo.png",
+  "datePublished": "2026-06-04",
+  "inLanguage": "ca",
+  "author": {
+    "@type": "Organization",
+    "name": "SmallPush",
+    "url": "https://smallpush.org"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "SmallPush",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://smallpush.org/logo.png"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://smallpush.org/ca/news/civicrm-create-contact"
+  }
+}
+  </script>
+</head>
+
+<body>
+  <div id="root"><link rel="preload" as="image" href="/logo.svg"/><link rel="preload" as="image" href="/notices/civicrm-contact-management.webp"/><div class="app-shell"><a href="#main-content" class="skip-link">Saltar al contingut principal</a><header class="site-navbar"><nav class="site-navbar__inner" aria-label="Navegació principal"><a class="navbar-brand" href="/ca" data-discover="true"><img src="/logo.svg" width="36" height="36" alt="SmallPush Logo"/><span class="fw-bold tracking-tight">SmallPush</span></a><button type="button" class="navbar-toggler" aria-controls="primary-nav" aria-expanded="false" aria-label="Obrir o tancar el menú"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button><div id="primary-nav" class="site-nav"><div class="site-nav__links"><a class="nav-menu-link" href="/ca" data-discover="true">Inici</a><a class="nav-menu-link" href="/ca#services" data-discover="true">Serveis</a><a class="nav-menu-link" href="/ca#quote" data-discover="true">Paquets</a><a class="nav-menu-link" href="/ca/fundaciones-barcelona" data-discover="true">Fundacions</a><a class="nav-menu-link nav-menu-link-active" href="/ca/news" data-discover="true">Guies</a><a class="nav-menu-link" href="/ca#contact" data-discover="true">Contacte</a></div><div class="nav-utilities-wrapper"><button type="button" class="theme-toggle" aria-label="Canviar a mode fosc" aria-pressed="false" title="Canviar a mode fosc"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a6.8 6.8 0 0 0 11 11z"></path></svg></button><div class="language-selector" role="group" aria-label="Selector d&#x27;idioma"><button type="button" lang="en" aria-label="English" aria-pressed="false">EN</button><button type="button" lang="es" aria-label="Español" aria-pressed="false">ES</button><button type="button" lang="ca" aria-label="Català" aria-pressed="true">CA</button></div></div></div></nav></header><main id="main-content" tabindex="-1" class="app-main"><div class="page-wrap editorial-page news-page--article"><div id="notices"><div class="notice-back"><a class="editorial-button editorial-button--text" href="/ca/news" data-discover="true"><span aria-hidden="true">←</span>Tornar a guies</a><p>Guia tècnica</p></div><div><article class="notice-article"><div class="notice-meta"><time dateTime="2026-06-04">2026-06-04</time><span class="notice-reading-time">4 min de lectura</span><div class="notice-tags"><span class="notice-tag">CiviCRM</span><span class="notice-tag">CRM</span><span class="notice-tag">Contactes</span><span class="notice-tag">Qualitat de dades</span></div></div><nav class="editorial-card notice-toc" aria-label="En aquesta guia"><p class="notice-toc__title">En aquesta guia</p><ol><li><a href="#1-tria-el-tipus-de-contacte-correcte">1. Tria el tipus de contacte correcte</a></li><li><a href="#2-crear-un-contacte-individual">2. Crear un contacte individual</a></li><li><a href="#3-crear-organitzacions-i-llars">3. Crear organitzacions i llars</a></li><li><a href="#4-utilitza-les-pestanyes-de-la-fitxa-de-contacte">4. Utilitza les pestanyes de la fitxa de contacte</a></li><li><a href="#5-evita-duplicats-des-del-principi">5. Evita duplicats des del principi</a></li><li><a href="#6-importacio-massiva-amb-csv">6. Importació massiva amb CSV</a></li><li><a href="#bones-practiques-finals">Bones pràctiques finals</a></li></ol></nav><div class="markdown-content"><h1>Com crear un nou contacte a CiviCRM</h1>
+<p><img src="/notices/civicrm-contact-management.webp" alt="Guia essencial de gestió de contactes a CiviCRM"/></p>
+<p>La gestió de contactes és el centre de CiviCRM. Abans de registrar donacions, membresies, esdeveniments o comunicacions, necessites una base de dades ordenada on cada persona, organització o llar estigui creada correctament.</p>
+<p>Aquesta guia resumeix els passos essencials per crear un nou contacte i mantenir la informació preparada per créixer sense duplicats ni dades inconsistents.</p>
+<h2 id="1-tria-el-tipus-de-contacte-correcte">1. Tria el tipus de contacte correcte</h2>
+<p>CiviCRM treballa amb tres tipus base de contacte:</p>
+<ol>
+<li><strong>Individu:</strong> persones físiques, com sòcies, donants, voluntàries, alumnes o participants. Normalment requereix nom, cognoms o correu electrònic.</li>
+<li><strong>Organització:</strong> empreses, entitats, ONGs, administracions o institucions. El camp clau sol ser el nom de l&#x27;organització.</li>
+<li><strong>Llar:</strong> famílies o grups de persones que comparteixen ubicació o gestió conjunta. El camp principal és el nom de la llar o família.</li>
+</ol>
+<p>Triar bé el tipus des del principi facilita les cerques, els informes, les relacions i les regles de deduplicació.</p>
+<h2 id="2-crear-un-contacte-individual">2. Crear un contacte individual</h2>
+<p>Per crear una persona nova:</p>
+<ol>
+<li>Ves a <strong>Contactes &gt; Nou individu</strong>.</li>
+<li>Completa els camps bàsics: nom, cognoms i correu electrònic si el tens disponible.</li>
+<li>Afegeix telèfons, adreça postal, idioma preferit i qualsevol dada rellevant per a l&#x27;organització.</li>
+<li>Revisa que el contacte no existeixi ja al sistema.</li>
+<li>Desa el registre.</li>
+</ol>
+<p>Després de desar, CiviCRM obre la fitxa del contacte. Des d&#x27;allà pots afegir activitats, relacions, contribucions, grups, etiquetes, membresies o informació personalitzada.</p>
+<h2 id="3-crear-organitzacions-i-llars">3. Crear organitzacions i llars</h2>
+<p>El procés és similar, però canvia el tipus d&#x27;informació que convé registrar.</p>
+<p>Per a una <strong>organització</strong>, prioritza el nom legal o comercial, correu general, telèfon, web, adreça i persones relacionades. Les relacions permeten connectar empleats, representants, responsables de facturació o contactes principals.</p>
+<p>Per a una <strong>llar</strong>, utilitza un nom clar i consistent, com <code node="[object Object]">Família Garcia López</code>, i relaciona els membres individuals. Això és útil quan es gestionen comunicacions familiars, donacions conjuntes o adreces compartides.</p>
+<h2 id="4-utilitza-les-pestanyes-de-la-fitxa-de-contacte">4. Utilitza les pestanyes de la fitxa de contacte</h2>
+<p>Un cop creat el contacte, la fitxa s&#x27;organitza en pestanyes. Les més habituals són:</p>
+<ol>
+<li><strong>Resum:</strong> dades principals, informació de contacte i camps destacats.</li>
+<li><strong>Relacions:</strong> vincles amb persones, organitzacions o llars.</li>
+<li><strong>Activitats:</strong> trucades, reunions, correus, tasques i seguiments.</li>
+<li><strong>Contribucions:</strong> donacions, pagaments i quotes econòmiques.</li>
+<li><strong>Membresies:</strong> estat, vigència i tipus d&#x27;afiliació si la teva entitat les utilitza.</li>
+</ol>
+<p>Aquestes pestanyes ajuden a evitar que la informació quedi dispersa en notes externes o fulls de càlcul.</p>
+<h2 id="5-evita-duplicats-des-del-principi">5. Evita duplicats des del principi</h2>
+<p>Abans de crear un contacte, cerca per nom, correu electrònic o telèfon. CiviCRM també disposa de regles de deduplicació:</p>
+<ol>
+<li><strong>Regles supervisades:</strong> s&#x27;utilitzen quan una persona revisa possibles coincidències abans de fusionar registres.</li>
+<li><strong>Regles no supervisades:</strong> s&#x27;apliquen automàticament en processos com importacions o formularis públics.</li>
+</ol>
+<p>Quan trobis dos contactes duplicats, utilitza l&#x27;opció de <strong>fusionar registres</strong> per conservar un registre mestre amb la informació correcta.</p>
+<h2 id="6-importacio-massiva-amb-csv">6. Importació massiva amb CSV</h2>
+<p>Si necessites crear molts contactes alhora, utilitza la importació CSV. Abans d&#x27;importar:</p>
+<ol>
+<li>Neteja noms, correus i telèfons.</li>
+<li>Separa clarament individus, organitzacions i llars.</li>
+<li>Mapeja cada columna al camp correcte de CiviCRM.</li>
+<li>Executa una prova amb pocs registres.</li>
+<li>Activa regles de deduplicació per reduir duplicats.</li>
+</ol>
+<p>Una importació ben preparada estalvia molta feina posterior de neteja.</p>
+<h2 id="bones-practiques-finals">Bones pràctiques finals</h2>
+<ol>
+<li>Defineix una convenció interna per als noms d&#x27;organitzacions i llars.</li>
+<li>Registra només dades útils i mantenibles.</li>
+<li>Utilitza relacions en lloc de duplicar informació.</li>
+<li>Revisa periòdicament duplicats i dades incompletes.</li>
+<li>Documenta els camps personalitzats perquè tot l&#x27;equip els utilitzi igual.</li>
+</ol>
+<p>A <strong>SmallPush</strong>, ajudem organitzacions a configurar CiviCRM perquè la gestió de contactes sigui clara, escalable i útil des del primer dia. Si necessites suport amb el teu CRM, <a href="/#contact" node="[object Object]" data-discover="true">contacta&#x27;ns</a>.</p></div><div class="inverse-panel editorial-callout notice-cta"><div><h2>Necessites implantar això a la teva entitat?</h2><p class="editorial-lead">A SmallPush t&#x27;ajudem a configurar el teu CiviCRM, passarel·les de pagament i models fiscals. Demana una sessió de diagnòstic gratuïta de 30 minuts.</p></div><a class="editorial-button editorial-button--light" href="/ca?origen=%2Fnews%2Fcivicrm-create-contact#contact" data-discover="true">Demanar diagnòstic gratuït<span aria-hidden="true">→</span></a></div><section class="notice-related" aria-labelledby="related-guides-title"><h2 id="related-guides-title" class="editorial-heading">Guies relacionades</h2><div class="editorial-grid editorial-grid--three"><a class="editorial-card notice-related__card" href="/ca/news/civicrm-data-quality-deduplication" data-discover="true"><time dateTime="2026-07-18">2026-07-18</time><h3>Qualitat de Dades a CiviCRM: Guia de Deduplicació</h3></a><a class="editorial-card notice-related__card" href="/ca/news/civicrm-vs-salesforce-ong" data-discover="true"><time dateTime="2026-08-30">2026-08-30</time><h3>CiviCRM vs Salesforce Nonprofit Cloud: Comparativa de Costos i Sobirania per a ONGs</h3></a><a class="editorial-card notice-related__card" href="/ca/news/civicrm-php-compatibilidad" data-discover="true"><time dateTime="2026-10-27">2026-10-27</time><h3>PHP2Shell i CiviCRM: quin PHP actualitzar i com</h3></a></div></section></article></div></div></div></main><footer class="site-footer"><div class="page-wrap site-footer__inner"><div class="site-footer__links"><a href="/ca/donor-funnel" data-discover="true">Embut de donants</a><a href="/ca/event-funnel" data-discover="true">Esdeveniments i Pagaments</a><a href="/ca/fundaciones-barcelona" data-discover="true">Fundacions Barcelona</a><a href="/ca/news" data-discover="true">Guies</a><a href="https://github.com/smallPush" target="_blank" rel="noopener noreferrer">GitHub</a><a href="mailto:info@smallpush.org">info@smallpush.org</a></div><div class="site-footer__links site-footer__links--legal"><a href="/ca/privacidad" data-discover="true">Privacitat</a><a href="/ca/cookies" data-discover="true">Cookies</a><button type="button" class="footer-link-btn">Configurar cookies</button></div><div class="site-footer__rule" aria-hidden="true"></div><p class="site-footer__meta mb-2">Barcelona · Consultoria CiviCRM per a ONG i fundacions a tot Espanya</p><p class="site-footer__meta mb-0">© <!-- -->2026<!-- --> SMALLPUSH. <!-- -->Tots els drets reservats.</p></div></footer></div></div>
+</body>
+
+</html>

@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="ca">
+
+<head>
+  <meta charset="UTF-8" />
+  <script>
+    try {
+      if (localStorage.getItem('app-theme') === 'dark') {
+        document.documentElement.dataset.theme = 'dark';
+      }
+    } catch {
+      // Keep the default theme when browser storage is unavailable.
+    }
+  </script>
+  
+  <link rel="icon" type="image/svg+xml" href="/logo-alt.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- SEO Tags -->
+  <title>Qualitat de Dades a CiviCRM: Guia de Deduplicació - SmallPush</title>
+  <meta name="description" content="Guia pràctica perquè les ONG detectin contactes duplicats, configurin regles de deduplicació a CiviCRM i evitin errors en importar CSV." />
+  <meta name="keywords" content="CiviCRM, deduplicació, qualitat de dades, contactes duplicats, importació CSV, CRM per a ONG" />
+  <meta name="author" content="Ruben" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://smallpush.org/ca/news/civicrm-data-quality-deduplication" />
+  <link rel="alternate" hreflang="es" href="https://smallpush.org/news/civicrm-data-quality-deduplication" />
+  <link rel="alternate" hreflang="ca" href="https://smallpush.org/ca/news/civicrm-data-quality-deduplication" />
+  <link rel="alternate" hreflang="en" href="https://smallpush.org/en/news/civicrm-data-quality-deduplication" />
+  <link rel="alternate" hreflang="x-default" href="https://smallpush.org/news/civicrm-data-quality-deduplication" />
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="ca_ES" />
+  <meta property="og:url" content="https://smallpush.org/ca/news/civicrm-data-quality-deduplication" />
+  <meta property="og:title" content="Qualitat de Dades a CiviCRM: Guia de Deduplicació - SmallPush" />
+  <meta property="og:description" content="Guia pràctica perquè les ONG detectin contactes duplicats, configurin regles de deduplicació a CiviCRM i evitin errors en importar CSV." />
+  <meta property="og:image" content="https://smallpush.org/logo.png" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:url" content="https://smallpush.org/ca/news/civicrm-data-quality-deduplication" />
+  <meta name="twitter:title" content="Qualitat de Dades a CiviCRM: Guia de Deduplicació - SmallPush" />
+  <meta name="twitter:description" content="Guia pràctica perquè les ONG detectin contactes duplicats, configurin regles de deduplicació a CiviCRM i evitin errors en importar CSV." />
+  <meta name="twitter:image" content="https://smallpush.org/logo.png" />
+
+  <!-- Schema.org Markup -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "SmallPush",
+    "url": "https://smallpush.org",
+    "logo": "https://smallpush.org/logo.png",
+    "image": "https://smallpush.org/logo.png",
+    "description": "Expertos en implementación rápida de CiviCRM, Drupal, pasarelas de pago e Inteligencia Artificial para ONGs y partidos políticos.",
+    "founder": {
+      "@type": "Person",
+      "name": "Rubén"
+    },
+    "areaServed": ["Barcelona", "España"],
+    "sameAs": ["https://github.com/smallPush"],
+    "email": "info@smallpush.org",
+    "knowsAbout": [
+      "CiviCRM",
+      "Drupal",
+      "Payment Gateways Integration",
+      "Redsys",
+      "Bizum",
+      "SEPA Direct Debit",
+      "Modelo 182 AEAT",
+      "Stripe",
+      "Digital Marketing for NGOs",
+      "Artificial Intelligence",
+      "LangChain"
+    ]
+  }
+  </script>
+  <script type="module" crossorigin src="/assets/index-CzM1FvRf.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-CncPAMC4.css">
+
+  <script id="article-jsonld" type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Qualitat de Dades a CiviCRM: Guia de Deduplicació - SmallPush",
+  "description": "Guia pràctica perquè les ONG detectin contactes duplicats, configurin regles de deduplicació a CiviCRM i evitin errors en importar CSV.",
+  "image": "https://smallpush.org/logo.png",
+  "datePublished": "2026-07-18",
+  "inLanguage": "ca",
+  "author": {
+    "@type": "Organization",
+    "name": "SmallPush",
+    "url": "https://smallpush.org"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "SmallPush",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://smallpush.org/logo.png"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://smallpush.org/ca/news/civicrm-data-quality-deduplication"
+  }
+}
+  </script>
+</head>
+
+<body>
+  <div id="root"><link rel="preload" as="image" href="/logo.svg"/><link rel="preload" as="image" href="/notices/civicrm-data-quality.svg"/><div class="app-shell"><a href="#main-content" class="skip-link">Saltar al contingut principal</a><header class="site-navbar"><nav class="site-navbar__inner" aria-label="Navegació principal"><a class="navbar-brand" href="/ca" data-discover="true"><img src="/logo.svg" width="36" height="36" alt="SmallPush Logo"/><span class="fw-bold tracking-tight">SmallPush</span></a><button type="button" class="navbar-toggler" aria-controls="primary-nav" aria-expanded="false" aria-label="Obrir o tancar el menú"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button><div id="primary-nav" class="site-nav"><div class="site-nav__links"><a class="nav-menu-link" href="/ca" data-discover="true">Inici</a><a class="nav-menu-link" href="/ca#services" data-discover="true">Serveis</a><a class="nav-menu-link" href="/ca#quote" data-discover="true">Paquets</a><a class="nav-menu-link" href="/ca/fundaciones-barcelona" data-discover="true">Fundacions</a><a class="nav-menu-link nav-menu-link-active" href="/ca/news" data-discover="true">Guies</a><a class="nav-menu-link" href="/ca#contact" data-discover="true">Contacte</a></div><div class="nav-utilities-wrapper"><button type="button" class="theme-toggle" aria-label="Canviar a mode fosc" aria-pressed="false" title="Canviar a mode fosc"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a6.8 6.8 0 0 0 11 11z"></path></svg></button><div class="language-selector" role="group" aria-label="Selector d&#x27;idioma"><button type="button" lang="en" aria-label="English" aria-pressed="false">EN</button><button type="button" lang="es" aria-label="Español" aria-pressed="false">ES</button><button type="button" lang="ca" aria-label="Català" aria-pressed="true">CA</button></div></div></div></nav></header><main id="main-content" tabindex="-1" class="app-main"><div class="page-wrap editorial-page news-page--article"><div id="notices"><div class="notice-back"><a class="editorial-button editorial-button--text" href="/ca/news" data-discover="true"><span aria-hidden="true">←</span>Tornar a guies</a><p>Guia tècnica</p></div><div><article class="notice-article"><div class="notice-meta"><time dateTime="2026-07-18">2026-07-18</time><span class="notice-reading-time">6 min de lectura</span><div class="notice-tags"><span class="notice-tag">CiviCRM</span><span class="notice-tag">Qualitat de dades</span><span class="notice-tag">Deduplicació</span><span class="notice-tag">CRM</span></div></div><nav class="editorial-card notice-toc" aria-label="En aquesta guia"><p class="notice-toc__title">En aquesta guia</p><ol><li><a href="#1-comenca-amb-una-auditoria-de-qualitat">1. Comença amb una auditoria de qualitat</a></li><li><a href="#2-enten-les-regles-de-deduplicacio">2. Entén les regles de deduplicació</a></li><li><a href="#3-dissenya-les-regles-segons-les-dades-reals">3. Dissenya les regles segons les dades reals</a></li><li><a href="#4-revisa-i-fusiona-amb-seguretat">4. Revisa i fusiona amb seguretat</a></li><li><a href="#5-evita-duplicats-en-les-importacions-csv">5. Evita duplicats en les importacions CSV</a></li><li><a href="#6-millora-lentrada-de-dades-des-de-lorigen">6. Millora l&#x27;entrada de dades des de l&#x27;origen</a></li><li><a href="#7-estableix-una-rutina-de-manteniment">7. Estableix una rutina de manteniment</a></li><li><a href="#llista-de-comprovacio-final">Llista de comprovació final</a></li></ol></nav><div class="markdown-content"><h1>Qualitat de dades a CiviCRM: guia pràctica de deduplicació</h1>
+<p><img src="/notices/civicrm-data-quality.svg" alt="Dos contactes duplicats que es converteixen en un únic registre verificat a CiviCRM"/></p>
+<p>Un CRM només és útil quan l&#x27;equip pot confiar en les dades. Els contactes duplicats divideixen l&#x27;historial de donacions, generen comunicacions repetides i redueixen la fiabilitat dels informes. Per a una ONG no és únicament un problema tècnic: afecta la relació amb persones sòcies, donants i voluntàries.</p>
+<p>Aquesta guia explica com detectar duplicats a CiviCRM, configurar regles de coincidència raonables i prevenir nous problemes durant les importacions i la feina diària.</p>
+<h2 id="1-comenca-amb-una-auditoria-de-qualitat">1. Comença amb una auditoria de qualitat</h2>
+<p>Abans de canviar regles o fusionar registres, mesura la situació actual. Revisa una mostra representativa i busca:</p>
+<ol>
+<li>Adreces de correu repetides en contactes diferents.</li>
+<li>Noms similars amb el mateix telèfon o adreça postal.</li>
+<li>Organitzacions registrades unes vegades amb sigles i altres amb el nom legal.</li>
+<li>Contactes sense un identificador estable, com ara correu, telèfon o número de persona sòcia.</li>
+<li>Registres incomplets creats per formularis, integracions o importacions antigues.</li>
+</ol>
+<p>Fes una còpia de seguretat abans d&#x27;iniciar una neteja àmplia. Una fusió modifica l&#x27;historial dels contactes, per això s&#x27;ha de tractar com una operació de dades controlada i no com una tasca estètica.</p>
+<h2 id="2-enten-les-regles-de-deduplicacio">2. Entén les regles de deduplicació</h2>
+<p>CiviCRM compara camps i els assigna pesos per determinar si dos contactes poden representar la mateixa persona o organització. Les regles es configuren per separat per a individus, organitzacions i llars.</p>
+<p>Els tres usos habituals compleixen funcions diferents:</p>
+<ol>
+<li><strong>No supervisat:</strong> regles estrictes per a processos automàtics en què ningú revisa el resultat, com ara formularis públics o determinades importacions.</li>
+<li><strong>Supervisat:</strong> regles més àmplies que mostren possibles coincidències perquè una persona les revisi.</li>
+<li><strong>General:</strong> regles disponibles per a cerques i fluxos administratius concrets.</li>
+</ol>
+<p>Una regla automàtica ha de donar prioritat a identificadors sòlids. La coincidència exacta del correu o del número de persona sòcia acostuma a ser més segura que utilitzar només el nom. Una regla supervisada pot combinar nom, telèfon, codi postal o data de naixement.</p>
+<h2 id="3-dissenya-les-regles-segons-les-dades-reals">3. Dissenya les regles segons les dades reals</h2>
+<p>No existeix una regla universal vàlida per a totes les organitzacions. Una bona configuració reflecteix com recull les dades la teva entitat.</p>
+<p>Per a individus, pots valorar combinacions com:</p>
+<ol>
+<li>Correu electrònic exacte.</li>
+<li>Nom, cognoms i telèfon.</li>
+<li>Nom, cognoms i codi postal.</li>
+<li>Un identificador extern o número de persona sòcia únic.</li>
+</ol>
+<p>Per a organitzacions, combina el nom amb el domini web, telèfon, identificador fiscal o codi postal. Evita les fusions automàtiques basades únicament en noms comuns: dues persones poden dir-se igual i diferents seus poden pertànyer a una mateixa organització.</p>
+<p>Prova cada regla nova amb duplicats i no duplicats coneguts. Si no detecta coincidències evidents, pot ser massa estricta. Si produeix molts falsos positius, probablement és massa àmplia.</p>
+<h2 id="4-revisa-i-fusiona-amb-seguretat">4. Revisa i fusiona amb seguretat</h2>
+<p>Utilitza <strong>Contactes &gt; Cerca i fusiona contactes duplicats</strong> per executar una regla i revisar les parelles candidates. Abans de fusionar:</p>
+<ol>
+<li>Compara noms, correus, adreces i identificadors externs.</li>
+<li>Revisa contribucions, membresies, activitats, grups i relacions.</li>
+<li>Tria com a registre principal el que contingui la informació més fiable.</li>
+<li>Decideix camp per camp quins valors s&#x27;han de conservar.</li>
+<li>Confirma que tots dos registres pertanyen realment a la mateixa persona o organització.</li>
+</ol>
+<p>No fusionis coincidències dubtoses només per reduir la llista de resultats. Una fusió incorrecta sol ser més difícil de reparar que un duplicat pendent de revisió.</p>
+<h2 id="5-evita-duplicats-en-les-importacions-csv">5. Evita duplicats en les importacions CSV</h2>
+<p>Les importacions són una de les fonts més freqüents de duplicats. Abans de pujar un fitxer CSV:</p>
+<ol>
+<li>Elimina files buides i normalitza espais, majúscules i codis de país.</li>
+<li>Separa els individus de les organitzacions.</li>
+<li>Valida els correus i estandarditza el format dels telèfons.</li>
+<li>Inclou un identificador estable sempre que sigui possible.</li>
+<li>Selecciona la regla de deduplicació i el comportament d&#x27;importació adequats.</li>
+<li>Fes una prova amb un lot petit abans de processar el fitxer complet.</li>
+<li>Desa el mapatge de camps si la importació es repetirà.</li>
+</ol>
+<p>Documenta si la importació ha d&#x27;ometre contactes existents, actualitzar-los o emplenar únicament camps buits. Aquesta decisió ha de ser explícita; en cas contrari, es pot sobreescriure informació vàlida o crear registres innecessaris.</p>
+<h2 id="6-millora-lentrada-de-dades-des-de-lorigen">6. Millora l&#x27;entrada de dades des de l&#x27;origen</h2>
+<p>La neteja resol el problema actual, però la prevenció redueix la feina futura. Mantén els formularis públics breus, demana només informació útil i valida els camps abans que arribin a CiviCRM. Quan integris plataformes externes, defineix quin sistema és responsable de cada camp i utilitza identificadors estables entre sistemes.</p>
+<p>Dins de l&#x27;equip, acordeu convencions senzilles per a noms d&#x27;organitzacions, telèfons, adreces i etiquetes. Limita els camps de text lliure innecessaris i explica com cercar abans de crear un contacte nou.</p>
+<p>La minimització de dades també afavoreix la privacitat: emmagatzemar menys informació irrellevant o obsoleta facilita el manteniment de la base de dades i redueix riscos.</p>
+<h2 id="7-estableix-una-rutina-de-manteniment">7. Estableix una rutina de manteniment</h2>
+<p>Una revisió mensual lleugera és més eficaç que una gran neteja anual. Controla alguns indicadors:</p>
+<ol>
+<li>Nombre de possibles parelles duplicades.</li>
+<li>Percentatge de contactes sense correu o un altre identificador útil.</li>
+<li>Adreces de correu no vàlides o amb rebots.</li>
+<li>Importacions i integracions que generen més duplicats.</li>
+<li>Registres que no s&#x27;han actualitzat durant un període definit.</li>
+</ol>
+<p>Assigna la responsabilitat de revisar els resultats i documentar les decisions. La qualitat millora quan forma part del govern habitual del CRM i no d&#x27;un projecte tècnic ocasional.</p>
+<h2 id="llista-de-comprovacio-final">Llista de comprovació final</h2>
+<ol>
+<li>Fes una còpia de seguretat abans de fer fusions massives.</li>
+<li>Utilitza regles més estrictes per a coincidències automàtiques que per a revisions humanes.</li>
+<li>Prova les regles amb exemples reals abans d&#x27;aplicar-les àmpliament.</li>
+<li>Revisa l&#x27;historial econòmic i de membresies abans de cada fusió.</li>
+<li>Executa importacions de prova petites i conserva els mapatges reutilitzables.</li>
+<li>Mesura periòdicament la qualitat i corregeix els problemes en l&#x27;origen.</li>
+</ol>
+<p>A <strong>SmallPush</strong>, ajudem les ONG a auditar, netejar i configurar CiviCRM perquè els seus equips treballin amb dades fiables. Si els contactes duplicats afecten les teves comunicacions o informes, <a href="/#contact" node="[object Object]" data-discover="true">contacta amb nosaltres</a>.</p></div><div class="inverse-panel editorial-callout notice-cta"><div><h2>Necessites implantar això a la teva entitat?</h2><p class="editorial-lead">A SmallPush t&#x27;ajudem a configurar el teu CiviCRM, passarel·les de pagament i models fiscals. Demana una sessió de diagnòstic gratuïta de 30 minuts.</p></div><a class="editorial-button editorial-button--light" href="/ca?origen=%2Fnews%2Fcivicrm-data-quality-deduplication#contact" data-discover="true">Demanar diagnòstic gratuït<span aria-hidden="true">→</span></a></div><section class="notice-related" aria-labelledby="related-guides-title"><h2 id="related-guides-title" class="editorial-heading">Guies relacionades</h2><div class="editorial-grid editorial-grid--three"><a class="editorial-card notice-related__card" href="/ca/news/civicrm-create-contact" data-discover="true"><time dateTime="2026-06-04">2026-06-04</time><h3>Com Crear un Nou Contacte a CiviCRM</h3></a><a class="editorial-card notice-related__card" href="/ca/news/civicrm-vs-salesforce-ong" data-discover="true"><time dateTime="2026-08-30">2026-08-30</time><h3>CiviCRM vs Salesforce Nonprofit Cloud: Comparativa de Costos i Sobirania per a ONGs</h3></a><a class="editorial-card notice-related__card" href="/ca/news/civicrm-php-compatibilidad" data-discover="true"><time dateTime="2026-10-27">2026-10-27</time><h3>PHP2Shell i CiviCRM: quin PHP actualitzar i com</h3></a></div></section></article></div></div></div></main><footer class="site-footer"><div class="page-wrap site-footer__inner"><div class="site-footer__links"><a href="/ca/donor-funnel" data-discover="true">Embut de donants</a><a href="/ca/event-funnel" data-discover="true">Esdeveniments i Pagaments</a><a href="/ca/fundaciones-barcelona" data-discover="true">Fundacions Barcelona</a><a href="/ca/news" data-discover="true">Guies</a><a href="https://github.com/smallPush" target="_blank" rel="noopener noreferrer">GitHub</a><a href="mailto:info@smallpush.org">info@smallpush.org</a></div><div class="site-footer__links site-footer__links--legal"><a href="/ca/privacidad" data-discover="true">Privacitat</a><a href="/ca/cookies" data-discover="true">Cookies</a><button type="button" class="footer-link-btn">Configurar cookies</button></div><div class="site-footer__rule" aria-hidden="true"></div><p class="site-footer__meta mb-2">Barcelona · Consultoria CiviCRM per a ONG i fundacions a tot Espanya</p><p class="site-footer__meta mb-0">© <!-- -->2026<!-- --> SMALLPUSH. <!-- -->Tots els drets reservats.</p></div></footer></div></div>
+</body>
+
+</html>

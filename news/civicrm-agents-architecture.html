@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <script>
+    try {
+      if (localStorage.getItem('app-theme') === 'dark') {
+        document.documentElement.dataset.theme = 'dark';
+      }
+    } catch {
+      // Keep the default theme when browser storage is unavailable.
+    }
+  </script>
+  
+  <link rel="icon" type="image/svg+xml" href="/logo-alt.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- SEO Tags -->
+  <title>CiviCRM 6.11: Arquitecturas de Agentes de IA e Inteligencia Predictiva</title>
+  <meta name="description" content="Explora cómo CiviCRM 6.11 se transforma de una base de datos relacional a un motor predictivo mediante Bases de Datos Vectoriales y orquestación de LLMs." />
+  <meta name="keywords" content="CiviCRM, IA, Agentes, LLM, Base de Datos Vectorial, Inteligencia Predictiva, ONG, CRM" />
+  <meta name="author" content="Ruben" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://smallpush.org/news/civicrm-agents-architecture" />
+  <link rel="alternate" hreflang="es" href="https://smallpush.org/news/civicrm-agents-architecture" />
+  <link rel="alternate" hreflang="ca" href="https://smallpush.org/ca/news/civicrm-agents-architecture" />
+  <link rel="alternate" hreflang="en" href="https://smallpush.org/en/news/civicrm-agents-architecture" />
+  <link rel="alternate" hreflang="x-default" href="https://smallpush.org/news/civicrm-agents-architecture" />
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:url" content="https://smallpush.org/news/civicrm-agents-architecture" />
+  <meta property="og:title" content="CiviCRM 6.11: Arquitecturas de Agentes de IA e Inteligencia Predictiva" />
+  <meta property="og:description" content="Explora cómo CiviCRM 6.11 se transforma de una base de datos relacional a un motor predictivo mediante Bases de Datos Vectoriales y orquestación de LLMs." />
+  <meta property="og:image" content="https://smallpush.org/logo.png" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:url" content="https://smallpush.org/news/civicrm-agents-architecture" />
+  <meta name="twitter:title" content="CiviCRM 6.11: Arquitecturas de Agentes de IA e Inteligencia Predictiva" />
+  <meta name="twitter:description" content="Explora cómo CiviCRM 6.11 se transforma de una base de datos relacional a un motor predictivo mediante Bases de Datos Vectoriales y orquestación de LLMs." />
+  <meta name="twitter:image" content="https://smallpush.org/logo.png" />
+
+  <!-- Schema.org Markup -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "SmallPush",
+    "url": "https://smallpush.org",
+    "logo": "https://smallpush.org/logo.png",
+    "image": "https://smallpush.org/logo.png",
+    "description": "Expertos en implementación rápida de CiviCRM, Drupal, pasarelas de pago e Inteligencia Artificial para ONGs y partidos políticos.",
+    "founder": {
+      "@type": "Person",
+      "name": "Rubén"
+    },
+    "areaServed": ["Barcelona", "España"],
+    "sameAs": ["https://github.com/smallPush"],
+    "email": "info@smallpush.org",
+    "knowsAbout": [
+      "CiviCRM",
+      "Drupal",
+      "Payment Gateways Integration",
+      "Redsys",
+      "Bizum",
+      "SEPA Direct Debit",
+      "Modelo 182 AEAT",
+      "Stripe",
+      "Digital Marketing for NGOs",
+      "Artificial Intelligence",
+      "LangChain"
+    ]
+  }
+  </script>
+  <script type="module" crossorigin src="/assets/index-CzM1FvRf.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-CncPAMC4.css">
+
+  <script id="article-jsonld" type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "CiviCRM 6.11: Arquitecturas de Agentes de IA e Inteligencia Predictiva",
+  "description": "Explora cómo CiviCRM 6.11 se transforma de una base de datos relacional a un motor predictivo mediante Bases de Datos Vectoriales y orquestación de LLMs.",
+  "image": "https://smallpush.org/logo.png",
+  "datePublished": "2026-02-28",
+  "inLanguage": "es",
+  "author": {
+    "@type": "Organization",
+    "name": "SmallPush",
+    "url": "https://smallpush.org"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "SmallPush",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://smallpush.org/logo.png"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://smallpush.org/news/civicrm-agents-architecture"
+  }
+}
+  </script>
+</head>
+
+<body>
+  <div id="root"><link rel="preload" as="image" href="/logo.svg"/><div class="app-shell"><a href="#main-content" class="skip-link">Saltar al contenido principal</a><header class="site-navbar"><nav class="site-navbar__inner" aria-label="Navegación principal"><a class="navbar-brand" href="/" data-discover="true"><img src="/logo.svg" width="36" height="36" alt="SmallPush Logo"/><span class="fw-bold tracking-tight">SmallPush</span></a><button type="button" class="navbar-toggler" aria-controls="primary-nav" aria-expanded="false" aria-label="Abrir o cerrar menú"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button><div id="primary-nav" class="site-nav"><div class="site-nav__links"><a class="nav-menu-link" href="/" data-discover="true">Inicio</a><a class="nav-menu-link" href="/#services" data-discover="true">Servicios</a><a class="nav-menu-link" href="/#quote" data-discover="true">Paquetes</a><a class="nav-menu-link" href="/fundaciones-barcelona" data-discover="true">Fundaciones</a><a class="nav-menu-link nav-menu-link-active" href="/news" data-discover="true">Guías</a><a class="nav-menu-link" href="/#contact" data-discover="true">Contacto</a></div><div class="nav-utilities-wrapper"><button type="button" class="theme-toggle" aria-label="Cambiar a modo oscuro" aria-pressed="false" title="Cambiar a modo oscuro"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a6.8 6.8 0 0 0 11 11z"></path></svg></button><div class="language-selector" role="group" aria-label="Selector de idioma"><button type="button" lang="en" aria-label="English" aria-pressed="false">EN</button><button type="button" lang="es" aria-label="Español" aria-pressed="true">ES</button><button type="button" lang="ca" aria-label="Català" aria-pressed="false">CA</button></div></div></div></nav></header><main id="main-content" tabindex="-1" class="app-main"><div class="page-wrap editorial-page news-page--article"><div id="notices"><div class="notice-back"><a class="editorial-button editorial-button--text" href="/news" data-discover="true"><span aria-hidden="true">←</span>Volver a guías</a><p>Guía técnica</p></div><div><article class="notice-article"><div class="notice-meta"><time dateTime="2026-02-28">2026-02-28</time><span class="notice-reading-time">4 min de lectura</span><div class="notice-tags"><span class="notice-tag">CiviCRM</span><span class="notice-tag">IA</span><span class="notice-tag">Agentes</span><span class="notice-tag">LLM</span><span class="notice-tag">Predictivo</span></div></div><nav class="editorial-card notice-toc" aria-label="En esta guía"><p class="notice-toc__title">En esta guía</p><ol><li><a href="#1-el-salto-al-espacio-latente-de-filas-sql-a-vectores-de-comportamiento">1. El Salto al Espacio Latente: De Filas SQL a Vectores de Comportamiento</a></li><li><a href="#2-orquestacion-basada-en-eventos-el-crm-como-director-de-llms">2. Orquestación Basada en Eventos: El CRM como Director de LLMs</a></li><li><a href="#3-desafios-de-implementacion-privacidad-y-latencia">3. Desafíos de Implementación: Privacidad y Latencia</a></li><li><a href="#conclusion">Conclusión</a></li></ol></nav><div class="markdown-content"><h1>CiviCRM 6.11: Del Registro Relacional a la Inteligencia Predictiva mediante Arquitecturas de Agentes</h1>
+<p>El ecosistema de los CRM para el sector social está a punto de abandonar su era &quot;pasiva&quot;. Durante décadas, CiviCRM ha sido el estándar de oro para el almacenamiento de datos relacionales robustos. Sin embargo, la arquitectura tradicional de tablas SQL está alcanzando un techo de cristal: el análisis retrospectivo. Hoy, la frontera tecnológica se desplaza hacia la acción proactiva, transformando el CRM en un nodo de inferencia en tiempo real.</p>
+<h2 id="1-el-salto-al-espacio-latente-de-filas-sql-a-vectores-de-comportamiento">1. El Salto al Espacio Latente: De Filas SQL a Vectores de Comportamiento</h2>
+<p>La limitación histórica de CiviCRM ha sido su dependencia de consultas de coincidencia exacta o rangos numéricos. Pero, ¿cómo medimos el &quot;entusiasmo&quot; de un donante o el &quot;riesgo de desafección&quot; antes de que dejen de contribuir?</p>
+<p>La respuesta reside en la implementación de una <strong>Shadow Database Vectorial</strong> (integrando motores como Pinecone o Milvus) sincronizada mediante procesos ETL ligeros con la tabla <code node="[object Object]">civicrm_contact</code>.</p>
+<h3>El fin del Churn mediante Distancia Coseno</h3>
+<p>Al transformar los Custom Fields (intereses, clics en boletines, asistencia a eventos y frecuencia de donación) en embeddings vectoriales, dejamos de ver datos aislados para ver puntos en un espacio multidimensional.</p>
+<ul>
+<li><strong>Detección de patrones invisibles</strong>: El sistema ya no busca &quot;quién no ha donado en 6 meses&quot;. En su lugar, calcula la distancia coseno entre el vector actual de un socio y el &quot;clúster de abandono&quot; histórico.</li>
+<li><strong>Predicción</strong>: Si el vector de un donante comienza a desplazarse semánticamente hacia la zona de Churn —quizás por un cambio sutil en su interacción con los correos o una dispersión en su asistencia a eventos— el sistema genera una alerta roja antes de que la donación se detenga.</li>
+</ul>
+<h2 id="2-orquestacion-basada-en-eventos-el-crm-como-director-de-llms">2. Orquestación Basada en Eventos: El CRM como Director de LLMs</h2>
+<p>La segunda gran disrupción es la metamorfosis de los CiviCRM Hooks (<code node="[object Object]">hook_civicrm_post</code>, <code node="[object Object]">hook_civicrm_custom</code>). Ya no son simples disparadores de correos electrónicos, ahora actúan como prompts dinámicos para modelos de lenguaje de gran escala (LLMs).</p>
+<h3>Generación de Propuestas de Subvención con Memoria de 10 Años</h3>
+<p>Imagina un flujo donde un donante de nivel &quot;Major Donor&quot; alcanza un hito de contribución. El Hook de CiviCRM no envía un &quot;Gracias&quot; genérico, sino que orquesta una arquitectura serverless:</p>
+<ol>
+<li><strong>Extracción de Contexto</strong>: El sistema recupera el JSON completo de la actividad del contacto de la última década (notas de reuniones, campañas apoyadas, evolución de su patrimonio filantrópico).</li>
+<li><strong>Inferencia</strong>: Estos datos se inyectan en un modelo (como Llama 3 o GPT-4o) con un System Prompt que conoce los objetivos estratégicos de la ONG para el próximo año.</li>
+<li><strong>Resultado</strong>: El sistema redacta una propuesta de subvención hiper-personalizada que alinea los intereses históricos del donante con los proyectos actuales, lista para ser revisada por el departamento de captación.</li>
+</ol>
+<h2 id="3-desafios-de-implementacion-privacidad-y-latencia">3. Desafíos de Implementación: Privacidad y Latencia</h2>
+<p>Esta evolución plantea un debate técnico crítico: la soberanía de los datos. Para una organización que gestiona datos sensibles de activistas o donantes, enviar el historial de 10 años a una API de terceros es un riesgo de cumplimiento (GDPR).</p>
+<p>La tendencia disruptiva se inclina hacia el <strong>Edge Computing</strong> y el despliegue de modelos locales. Ejecutar instancias de inferencia en el mismo entorno de red donde reside la base de datos de CiviCRM no solo reduce la latencia a milisegundos, sino que garantiza que el &quot;cerebro&quot; de la IA nunca vea datos fuera de su perímetro de seguridad.</p>
+<h2 id="conclusion">Conclusión</h2>
+<p>CiviCRM está dejando de ser una bitácora del pasado para convertirse en un motor de simulación del futuro. La integración de bases de datos vectoriales y orquestación de LLMs mediante Hooks no es una mejora incremental, es un cambio de paradigma que permite a las organizaciones escalar su impacto con una precisión quirúrgica.</p></div><div class="inverse-panel editorial-callout notice-cta"><div><h2>¿Necesitas implantar esto en tu entidad?</h2><p class="editorial-lead">En SmallPush te ayudamos a configurar tu CiviCRM, pasarelas de pago y modelos fiscales. Solicita una sesión de diagnóstico gratuita de 30 minutos.</p></div><a class="editorial-button editorial-button--light" href="/?origen=%2Fnews%2Fcivicrm-agents-architecture#contact" data-discover="true">Solicitar diagnóstico gratuito<span aria-hidden="true">→</span></a></div><section class="notice-related" aria-labelledby="related-guides-title"><h2 id="related-guides-title" class="editorial-heading">Guías relacionadas</h2><div class="editorial-grid editorial-grid--three"><a class="editorial-card notice-related__card" href="/news/civicrm-php-compatibilidad" data-discover="true"><time dateTime="2026-10-27">2026-10-27</time><h3>PHP2Shell y CiviCRM: qué PHP actualizar y cómo</h3></a><a class="editorial-card notice-related__card" href="/news/civicrm-ley-mecenazgo-ticket-medio" data-discover="true"><time dateTime="2026-09-30">2026-09-30</time><h3>Deducción del 80% en Mecenazgo: Cómo Multiplicar el Ticket Medio con CiviCRM</h3></a><a class="editorial-card notice-related__card" href="/news/civicrm-vs-salesforce-ong" data-discover="true"><time dateTime="2026-08-30">2026-08-30</time><h3>CiviCRM vs Salesforce Nonprofit Cloud: Comparativa de Costes y Soberanía para ONGs</h3></a></div></section></article></div></div></div></main><footer class="site-footer"><div class="page-wrap site-footer__inner"><div class="site-footer__links"><a href="/donor-funnel" data-discover="true">Embudo de Donantes</a><a href="/event-funnel" data-discover="true">Eventos y Pagos</a><a href="/fundaciones-barcelona" data-discover="true">Fundaciones Barcelona</a><a href="/news" data-discover="true">Guías</a><a href="https://github.com/smallPush" target="_blank" rel="noopener noreferrer">GitHub</a><a href="mailto:info@smallpush.org">info@smallpush.org</a></div><div class="site-footer__links site-footer__links--legal"><a href="/privacidad" data-discover="true">Privacidad</a><a href="/cookies" data-discover="true">Cookies</a><button type="button" class="footer-link-btn">Configurar cookies</button></div><div class="site-footer__rule" aria-hidden="true"></div><p class="site-footer__meta mb-2">Barcelona · Consultoría CiviCRM para ONG y fundaciones en toda España</p><p class="site-footer__meta mb-0">© <!-- -->2026<!-- --> SMALLPUSH. <!-- -->Todos los derechos reservados.</p></div></footer></div></div>
+</body>
+
+</html>

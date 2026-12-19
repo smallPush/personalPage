@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ca">
+
+<head>
+  <meta charset="UTF-8" />
+  <script>
+    try {
+      if (localStorage.getItem('app-theme') === 'dark') {
+        document.documentElement.dataset.theme = 'dark';
+      }
+    } catch {
+      // Keep the default theme when browser storage is unavailable.
+    }
+  </script>
+  
+  <link rel="icon" type="image/svg+xml" href="/logo-alt.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- SEO Tags -->
+  <title>Optimitzant el Rendiment de CiviCRM: Guia d'Ajust de Base de Dades - SmallPush</title>
+  <meta name="description" content="Aprèn com ajustar la teva base de dades CiviCRM per a un millor rendiment. Consells essencials sobre innodb_buffer_pool_size i optimització de MySQL." />
+  <meta name="keywords" content="CiviCRM, rendiment, ajust, base de dades, MySQL, MariaDB, optimització, innodb" />
+  <meta name="author" content="Ruben" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://smallpush.org/ca/news/civicrm-tuning" />
+  <link rel="alternate" hreflang="es" href="https://smallpush.org/news/civicrm-tuning" />
+  <link rel="alternate" hreflang="ca" href="https://smallpush.org/ca/news/civicrm-tuning" />
+  <link rel="alternate" hreflang="en" href="https://smallpush.org/en/news/civicrm-tuning" />
+  <link rel="alternate" hreflang="x-default" href="https://smallpush.org/news/civicrm-tuning" />
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="ca_ES" />
+  <meta property="og:url" content="https://smallpush.org/ca/news/civicrm-tuning" />
+  <meta property="og:title" content="Optimitzant el Rendiment de CiviCRM: Guia d'Ajust de Base de Dades - SmallPush" />
+  <meta property="og:description" content="Aprèn com ajustar la teva base de dades CiviCRM per a un millor rendiment. Consells essencials sobre innodb_buffer_pool_size i optimització de MySQL." />
+  <meta property="og:image" content="https://smallpush.org/logo.png" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:url" content="https://smallpush.org/ca/news/civicrm-tuning" />
+  <meta name="twitter:title" content="Optimitzant el Rendiment de CiviCRM: Guia d'Ajust de Base de Dades - SmallPush" />
+  <meta name="twitter:description" content="Aprèn com ajustar la teva base de dades CiviCRM per a un millor rendiment. Consells essencials sobre innodb_buffer_pool_size i optimització de MySQL." />
+  <meta name="twitter:image" content="https://smallpush.org/logo.png" />
+
+  <!-- Schema.org Markup -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "SmallPush",
+    "url": "https://smallpush.org",
+    "logo": "https://smallpush.org/logo.png",
+    "image": "https://smallpush.org/logo.png",
+    "description": "Expertos en implementación rápida de CiviCRM, Drupal, pasarelas de pago e Inteligencia Artificial para ONGs y partidos políticos.",
+    "founder": {
+      "@type": "Person",
+      "name": "Rubén"
+    },
+    "areaServed": ["Barcelona", "España"],
+    "sameAs": ["https://github.com/smallPush"],
+    "email": "info@smallpush.org",
+    "knowsAbout": [
+      "CiviCRM",
+      "Drupal",
+      "Payment Gateways Integration",
+      "Redsys",
+      "Bizum",
+      "SEPA Direct Debit",
+      "Modelo 182 AEAT",
+      "Stripe",
+      "Digital Marketing for NGOs",
+      "Artificial Intelligence",
+      "LangChain"
+    ]
+  }
+  </script>
+  <script type="module" crossorigin src="/assets/index-CzM1FvRf.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-CncPAMC4.css">
+
+  <script id="article-jsonld" type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Optimitzant el Rendiment de CiviCRM: Guia d'Ajust de Base de Dades - SmallPush",
+  "description": "Aprèn com ajustar la teva base de dades CiviCRM per a un millor rendiment. Consells essencials sobre innodb_buffer_pool_size i optimització de MySQL.",
+  "image": "https://smallpush.org/logo.png",
+  "datePublished": "2026-02-18",
+  "inLanguage": "ca",
+  "author": {
+    "@type": "Organization",
+    "name": "SmallPush",
+    "url": "https://smallpush.org"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "SmallPush",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://smallpush.org/logo.png"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://smallpush.org/ca/news/civicrm-tuning"
+  }
+}
+  </script>
+</head>
+
+<body>
+  <div id="root"><link rel="preload" as="image" href="/logo.svg"/><div class="app-shell"><a href="#main-content" class="skip-link">Saltar al contingut principal</a><header class="site-navbar"><nav class="site-navbar__inner" aria-label="Navegació principal"><a class="navbar-brand" href="/ca" data-discover="true"><img src="/logo.svg" width="36" height="36" alt="SmallPush Logo"/><span class="fw-bold tracking-tight">SmallPush</span></a><button type="button" class="navbar-toggler" aria-controls="primary-nav" aria-expanded="false" aria-label="Obrir o tancar el menú"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button><div id="primary-nav" class="site-nav"><div class="site-nav__links"><a class="nav-menu-link" href="/ca" data-discover="true">Inici</a><a class="nav-menu-link" href="/ca#services" data-discover="true">Serveis</a><a class="nav-menu-link" href="/ca#quote" data-discover="true">Paquets</a><a class="nav-menu-link" href="/ca/fundaciones-barcelona" data-discover="true">Fundacions</a><a class="nav-menu-link nav-menu-link-active" href="/ca/news" data-discover="true">Guies</a><a class="nav-menu-link" href="/ca#contact" data-discover="true">Contacte</a></div><div class="nav-utilities-wrapper"><button type="button" class="theme-toggle" aria-label="Canviar a mode fosc" aria-pressed="false" title="Canviar a mode fosc"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a6.8 6.8 0 0 0 11 11z"></path></svg></button><div class="language-selector" role="group" aria-label="Selector d&#x27;idioma"><button type="button" lang="en" aria-label="English" aria-pressed="false">EN</button><button type="button" lang="es" aria-label="Español" aria-pressed="false">ES</button><button type="button" lang="ca" aria-label="Català" aria-pressed="true">CA</button></div></div></div></nav></header><main id="main-content" tabindex="-1" class="app-main"><div class="page-wrap editorial-page news-page--article"><div id="notices"><div class="notice-back"><a class="editorial-button editorial-button--text" href="/ca/news" data-discover="true"><span aria-hidden="true">←</span>Tornar a guies</a><p>Guia tècnica</p></div><div><article class="notice-article"><div class="notice-meta"><time dateTime="2026-02-18">2026-02-18</time><span class="notice-reading-time">3 min de lectura</span><div class="notice-tags"><span class="notice-tag">CiviCRM</span><span class="notice-tag">Rendiment</span><span class="notice-tag">Base de dades</span><span class="notice-tag">MySQL</span></div></div><nav class="editorial-card notice-toc" aria-label="En aquesta guia"><p class="notice-toc__title">En aquesta guia</p><ol><li><a href="#els-3-pilars-de-loptimitzacio">🧠 Els 3 Pilars de l&#x27;Optimització</a></li><li><a href="#taula-de-referencia-de-parametres">📊 Taula de Referència de Paràmetres</a></li><li><a href="#eines-de-diagnostic-recomanades">🛠️ Eines de diagnòstic recomanades</a></li></ol></nav><div class="markdown-content"><h1>🚀 Guia de Tuning: Com optimitzar la Base de Dades de CiviCRM</h1>
+<p>Si notes que les teves cerques de contactes triguen una eternitat o que els informes bloquegen el lloc, el problema probablement no és CiviCRM, sinó que el teu motor de base de dades està treballant amb la &quot;configuració de fàbrica&quot;.</p>
+<p>CiviCRM és una eina potent, però la seva arquitectura relacional profunda requereix que <strong>MySQL/MariaDB</strong> estigui ben calibrat. Aquí t&#x27;expliquem com ajustar els paràmetres clau en funció dels teus recursos.</p>
+<hr/>
+<h2 id="els-3-pilars-de-loptimitzacio">🧠 Els 3 Pilars de l&#x27;Optimització</h2>
+<h3>1. El cor del rendiment: <code node="[object Object]">innodb_buffer_pool_size</code></h3>
+<p>Aquest és el paràmetre més crític. Defineix quanta memòria RAM dedica el motor a cachejar dades i índexs de taules.</p>
+<ul>
+<li><strong>La Regla:</strong> Ha de ser prou gran per albergar la major part de la teva base de dades activa.</li>
+<li><strong>Ajust:</strong> En un servidor dedicat, assigna entre el <strong>70% i 80%</strong> de la RAM total.</li>
+<li><strong>Fórmula ràpida:</strong> $$\text{Buffer Pool} = \text{RAM Total} \times 0.75$$</li>
+</ul>
+<h3>2. Gestió d&#x27;escriptures: <code node="[object Object]">innodb_log_file_size</code></h3>
+<p>CiviCRM realitza escriptures constants (logs d&#x27;activitat, canvis de grups, triggers). Si aquest valor és molt petit, el sistema patirà &quot;checkpoints&quot; freqüents que congelen la base de dades mentre s&#x27;escriu al disc.</p>
+<ul>
+<li><strong>Recomanació:</strong> Per a llocs mitjans/grans, ajusta entre <strong>256MB i 512MB</strong>.</li>
+</ul>
+<h3>3. Taules temporals i consultes complexes</h3>
+<p>Les cerques avançades de CiviCRM solen generar taules temporals. Si <code node="[object Object]">tmp_table_size</code> és insuficient, aquestes s&#x27;escriuen al disc dur, alentint tot el procés.</p>
+<ul>
+<li><strong>Ajust:</strong> Puja <code node="[object Object]">tmp_table_size</code> i <code node="[object Object]">max_heap_table_size</code> a <strong>64MB o 128MB</strong>.</li>
+</ul>
+<hr/>
+<h2 id="taula-de-referencia-de-parametres">📊 Taula de Referència de Paràmetres</h2>
+<table><thead><tr><th style="text-align:left">Paràmetre</th><th style="text-align:left">Valor Suggerit</th><th style="text-align:left">Propòsit</th></tr></thead><tbody><tr><td style="text-align:left"><strong><code node="[object Object]">innodb_buffer_pool_size</code></strong></td><td style="text-align:left">70-80% RAM</td><td style="text-align:left">Memòria cau de dades (vital).</td></tr><tr><td style="text-align:left"><strong><code node="[object Object]">innodb_flush_log_at_trx_commit</code></strong></td><td style="text-align:left"><code node="[object Object]">2</code></td><td style="text-align:left">Accelera escriptures (asincronia d&#x27;1s).</td></tr><tr><td style="text-align:left"><strong><code node="[object Object]">query_cache_type</code></strong></td><td style="text-align:left"><code node="[object Object]">0</code> (Desactivat)</td><td style="text-align:left">Evita bloquejos en versions modernes.</td></tr><tr><td style="text-align:left"><strong><code node="[object Object]">thread_cache_size</code></strong></td><td style="text-align:left"><code node="[object Object]">16</code> o superior</td><td style="text-align:left">Estalvia CPU en reutilitzar connexions.</td></tr><tr><td style="text-align:left"><strong><code node="[object Object]">max_connections</code></strong></td><td style="text-align:left"><code node="[object Object]">150 - 300</code></td><td style="text-align:left">Evita l&#x27;error &quot;Too many connections&quot;.</td></tr></tbody></table>
+<hr/>
+<h2 id="eines-de-diagnostic-recomanades">🛠️ Eines de diagnòstic recomanades</h2>
+<p>No facis canvis a cegues. Utilitza aquestes eines per auditar el teu estat actual:</p>
+<ol>
+<li><strong>MySQLTuner:</strong> Un script en Perl que analitza la teva base de dades i et dóna recomanacions exactes basades en l&#x27;ús real de les últimes 24 hores.</li>
+<li><strong>CiviCRM System Status:</strong> Revisa sempre la pàgina d&#x27;estat del sistema dins de Civi per a alertes sobre índexs faltants.</li>
+</ol>
+<blockquote>
+<p>[!IMPORTANT]
+<strong>Nota de Seguretat:</strong> Abans de modificar el teu fitxer <code node="[object Object]">my.cnf</code> o <code node="[object Object]">my.ini</code>, assegura&#x27;t de realitzar una còpia de seguretat completa de la base de dades i provar els canvis en un entorn de staging.</p>
+</blockquote>
+<hr/>
+<h3>Necessites anar més enllà?</h3>
+<p>Si després d&#x27;aquests ajustos el rendiment no millora, és possible que tinguis <strong>índexs fragmentats</strong> o tasques de neteja de taules <code node="[object Object]">civicrm_cache</code> pendents.</p>
+<p><strong>T&#x27;agradaria que prepari un script SQL per identificar i netejar automàticament les taules de memòria cau que més espai ocupen al teu CiviCRM?</strong></p></div><div class="inverse-panel editorial-callout notice-cta"><div><h2>Necessites implantar això a la teva entitat?</h2><p class="editorial-lead">A SmallPush t&#x27;ajudem a configurar el teu CiviCRM, passarel·les de pagament i models fiscals. Demana una sessió de diagnòstic gratuïta de 30 minuts.</p></div><a class="editorial-button editorial-button--light" href="/ca?origen=%2Fnews%2Fcivicrm-tuning#contact" data-discover="true">Demanar diagnòstic gratuït<span aria-hidden="true">→</span></a></div><section class="notice-related" aria-labelledby="related-guides-title"><h2 id="related-guides-title" class="editorial-heading">Guies relacionades</h2><div class="editorial-grid editorial-grid--three"><a class="editorial-card notice-related__card" href="/ca/news/civicrm-php-compatibilidad" data-discover="true"><time dateTime="2026-10-27">2026-10-27</time><h3>PHP2Shell i CiviCRM: quin PHP actualitzar i com</h3></a><a class="editorial-card notice-related__card" href="/ca/news/civicrm-ley-mecenazgo-ticket-medio" data-discover="true"><time dateTime="2026-09-30">2026-09-30</time><h3>Deducció del 80% en Mecenatge: Com Multiplicar el Tiquet Mitjà amb CiviCRM</h3></a><a class="editorial-card notice-related__card" href="/ca/news/civicrm-vs-salesforce-ong" data-discover="true"><time dateTime="2026-08-30">2026-08-30</time><h3>CiviCRM vs Salesforce Nonprofit Cloud: Comparativa de Costos i Sobirania per a ONGs</h3></a></div></section></article></div></div></div></main><footer class="site-footer"><div class="page-wrap site-footer__inner"><div class="site-footer__links"><a href="/ca/donor-funnel" data-discover="true">Embut de donants</a><a href="/ca/event-funnel" data-discover="true">Esdeveniments i Pagaments</a><a href="/ca/fundaciones-barcelona" data-discover="true">Fundacions Barcelona</a><a href="/ca/news" data-discover="true">Guies</a><a href="https://github.com/smallPush" target="_blank" rel="noopener noreferrer">GitHub</a><a href="mailto:info@smallpush.org">info@smallpush.org</a></div><div class="site-footer__links site-footer__links--legal"><a href="/ca/privacidad" data-discover="true">Privacitat</a><a href="/ca/cookies" data-discover="true">Cookies</a><button type="button" class="footer-link-btn">Configurar cookies</button></div><div class="site-footer__rule" aria-hidden="true"></div><p class="site-footer__meta mb-2">Barcelona · Consultoria CiviCRM per a ONG i fundacions a tot Espanya</p><p class="site-footer__meta mb-0">© <!-- -->2026<!-- --> SMALLPUSH. <!-- -->Tots els drets reservats.</p></div></footer></div></div>
+</body>
+
+</html>

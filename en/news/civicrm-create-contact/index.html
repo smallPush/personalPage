@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <script>
+    try {
+      if (localStorage.getItem('app-theme') === 'dark') {
+        document.documentElement.dataset.theme = 'dark';
+      }
+    } catch {
+      // Keep the default theme when browser storage is unavailable.
+    }
+  </script>
+  
+  <link rel="icon" type="image/svg+xml" href="/logo-alt.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- SEO Tags -->
+  <title>How to Create a New Contact in CiviCRM - SmallPush</title>
+  <meta name="description" content="Practical guide to creating and managing contacts in CiviCRM: individuals, organizations, households, tabs, deduplication and CSV imports." />
+  <meta name="keywords" content="CiviCRM, create contact, contact management, CRM, deduplication, CSV import, nonprofit" />
+  <meta name="author" content="Ruben" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://smallpush.org/en/news/civicrm-create-contact" />
+  <link rel="alternate" hreflang="es" href="https://smallpush.org/news/civicrm-create-contact" />
+  <link rel="alternate" hreflang="ca" href="https://smallpush.org/ca/news/civicrm-create-contact" />
+  <link rel="alternate" hreflang="en" href="https://smallpush.org/en/news/civicrm-create-contact" />
+  <link rel="alternate" hreflang="x-default" href="https://smallpush.org/news/civicrm-create-contact" />
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:url" content="https://smallpush.org/en/news/civicrm-create-contact" />
+  <meta property="og:title" content="How to Create a New Contact in CiviCRM - SmallPush" />
+  <meta property="og:description" content="Practical guide to creating and managing contacts in CiviCRM: individuals, organizations, households, tabs, deduplication and CSV imports." />
+  <meta property="og:image" content="https://smallpush.org/logo.png" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:url" content="https://smallpush.org/en/news/civicrm-create-contact" />
+  <meta name="twitter:title" content="How to Create a New Contact in CiviCRM - SmallPush" />
+  <meta name="twitter:description" content="Practical guide to creating and managing contacts in CiviCRM: individuals, organizations, households, tabs, deduplication and CSV imports." />
+  <meta name="twitter:image" content="https://smallpush.org/logo.png" />
+
+  <!-- Schema.org Markup -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "SmallPush",
+    "url": "https://smallpush.org",
+    "logo": "https://smallpush.org/logo.png",
+    "image": "https://smallpush.org/logo.png",
+    "description": "Expertos en implementación rápida de CiviCRM, Drupal, pasarelas de pago e Inteligencia Artificial para ONGs y partidos políticos.",
+    "founder": {
+      "@type": "Person",
+      "name": "Rubén"
+    },
+    "areaServed": ["Barcelona", "España"],
+    "sameAs": ["https://github.com/smallPush"],
+    "email": "info@smallpush.org",
+    "knowsAbout": [
+      "CiviCRM",
+      "Drupal",
+      "Payment Gateways Integration",
+      "Redsys",
+      "Bizum",
+      "SEPA Direct Debit",
+      "Modelo 182 AEAT",
+      "Stripe",
+      "Digital Marketing for NGOs",
+      "Artificial Intelligence",
+      "LangChain"
+    ]
+  }
+  </script>
+  <script type="module" crossorigin src="/assets/index-CzM1FvRf.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-CncPAMC4.css">
+
+  <script id="article-jsonld" type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "How to Create a New Contact in CiviCRM - SmallPush",
+  "description": "Practical guide to creating and managing contacts in CiviCRM: individuals, organizations, households, tabs, deduplication and CSV imports.",
+  "image": "https://smallpush.org/logo.png",
+  "datePublished": "2026-06-04",
+  "inLanguage": "en",
+  "author": {
+    "@type": "Organization",
+    "name": "SmallPush",
+    "url": "https://smallpush.org"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "SmallPush",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://smallpush.org/logo.png"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://smallpush.org/en/news/civicrm-create-contact"
+  }
+}
+  </script>
+</head>
+
+<body>
+  <div id="root"><link rel="preload" as="image" href="/logo.svg"/><link rel="preload" as="image" href="/notices/civicrm-contact-management.webp"/><div class="app-shell"><a href="#main-content" class="skip-link">Skip to main content</a><header class="site-navbar"><nav class="site-navbar__inner" aria-label="Primary navigation"><a class="navbar-brand" href="/en" data-discover="true"><img src="/logo.svg" width="36" height="36" alt="SmallPush Logo"/><span class="fw-bold tracking-tight">SmallPush</span></a><button type="button" class="navbar-toggler" aria-controls="primary-nav" aria-expanded="false" aria-label="Toggle navigation menu"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button><div id="primary-nav" class="site-nav"><div class="site-nav__links"><a class="nav-menu-link" href="/en" data-discover="true">Home</a><a class="nav-menu-link" href="/en#services" data-discover="true">Services</a><a class="nav-menu-link" href="/en#quote" data-discover="true">Packages</a><a class="nav-menu-link" href="/en/fundaciones-barcelona" data-discover="true">Foundations</a><a class="nav-menu-link nav-menu-link-active" href="/en/news" data-discover="true">Guides</a><a class="nav-menu-link" href="/en#contact" data-discover="true">Contact</a></div><div class="nav-utilities-wrapper"><button type="button" class="theme-toggle" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a6.8 6.8 0 0 0 11 11z"></path></svg></button><div class="language-selector" role="group" aria-label="Language selector"><button type="button" lang="en" aria-label="English" aria-pressed="true">EN</button><button type="button" lang="es" aria-label="Español" aria-pressed="false">ES</button><button type="button" lang="ca" aria-label="Català" aria-pressed="false">CA</button></div></div></div></nav></header><main id="main-content" tabindex="-1" class="app-main"><div class="page-wrap editorial-page news-page--article"><div id="notices"><div class="notice-back"><a class="editorial-button editorial-button--text" href="/en/news" data-discover="true"><span aria-hidden="true">←</span>Back to guides</a><p>Technical guide</p></div><div><article class="notice-article"><div class="notice-meta"><time dateTime="2026-06-04">2026-06-04</time><span class="notice-reading-time">4 min read</span><div class="notice-tags"><span class="notice-tag">CiviCRM</span><span class="notice-tag">CRM</span><span class="notice-tag">Contacts</span><span class="notice-tag">Data Quality</span></div></div><nav class="editorial-card notice-toc" aria-label="In this guide"><p class="notice-toc__title">In this guide</p><ol><li><a href="#1-choose-the-right-contact-type">1. Choose the Right Contact Type</a></li><li><a href="#2-create-an-individual-contact">2. Create an Individual Contact</a></li><li><a href="#3-create-organizations-and-households">3. Create Organizations and Households</a></li><li><a href="#4-use-the-contact-record-tabs">4. Use the Contact Record Tabs</a></li><li><a href="#5-avoid-duplicates-from-the-start">5. Avoid Duplicates from the Start</a></li><li><a href="#6-bulk-import-with-csv">6. Bulk Import with CSV</a></li><li><a href="#final-best-practices">Final Best Practices</a></li></ol></nav><div class="markdown-content"><h1>How to Create a New Contact in CiviCRM</h1>
+<p><img src="/notices/civicrm-contact-management.webp" alt="Essential guide to contact management in CiviCRM"/></p>
+<p>Contact management is the core of CiviCRM. Before recording donations, memberships, events or communications, you need a clean database where each person, organization or household is created correctly.</p>
+<p>This guide covers the essential steps to create a new contact and keep your data ready to grow without duplicates or inconsistent records.</p>
+<h2 id="1-choose-the-right-contact-type">1. Choose the Right Contact Type</h2>
+<p>CiviCRM uses three base contact types:</p>
+<ol>
+<li><strong>Individual:</strong> real people, such as members, donors, volunteers, students or participants. The key fields are usually first name, last name or email address.</li>
+<li><strong>Organization:</strong> companies, associations, nonprofits, public bodies or institutions. The key field is usually the organization name.</li>
+<li><strong>Household:</strong> families or groups of people that share a location or are managed together. The main field is the household or family name.</li>
+</ol>
+<p>Choosing the right type from the start makes searches, reports, relationships and deduplication rules much easier to manage.</p>
+<h2 id="2-create-an-individual-contact">2. Create an Individual Contact</h2>
+<p>To create a new person:</p>
+<ol>
+<li>Go to <strong>Contacts &gt; New Individual</strong>.</li>
+<li>Fill in the basic fields: first name, last name and email address if available.</li>
+<li>Add phone numbers, postal address, preferred language and any data your organization needs.</li>
+<li>Check whether the contact already exists in the system.</li>
+<li>Save the record.</li>
+</ol>
+<p>After saving, CiviCRM opens the contact record. From there you can add activities, relationships, contributions, groups, tags, memberships or custom information.</p>
+<h2 id="3-create-organizations-and-households">3. Create Organizations and Households</h2>
+<p>The process is similar, but the information you should prioritize changes.</p>
+<p>For an <strong>organization</strong>, focus on the legal or commercial name, general email, phone, website, address and related people. Relationships let you connect employees, representatives, billing contacts or primary contacts.</p>
+<p>For a <strong>household</strong>, use a clear and consistent name, such as <code node="[object Object]">Garcia Lopez Family</code>, and relate the individual members. This is useful for family communications, joint donations or shared addresses.</p>
+<h2 id="4-use-the-contact-record-tabs">4. Use the Contact Record Tabs</h2>
+<p>Once the contact is created, the record is organized into tabs. The most common ones are:</p>
+<ol>
+<li><strong>Summary:</strong> main details, contact information and key fields.</li>
+<li><strong>Relationships:</strong> links to people, organizations or households.</li>
+<li><strong>Activities:</strong> calls, meetings, emails, tasks and follow-ups.</li>
+<li><strong>Contributions:</strong> donations, payments and financial transactions.</li>
+<li><strong>Memberships:</strong> status, dates and membership type if your organization uses them.</li>
+</ol>
+<p>These tabs prevent important information from being scattered across external notes or spreadsheets.</p>
+<h2 id="5-avoid-duplicates-from-the-start">5. Avoid Duplicates from the Start</h2>
+<p>Before creating a contact, search by name, email address or phone number. CiviCRM also includes deduplication rules:</p>
+<ol>
+<li><strong>Supervised rules:</strong> used when a person reviews possible matches before merging records.</li>
+<li><strong>Unsupervised rules:</strong> applied automatically in processes such as imports or public forms.</li>
+</ol>
+<p>When you find two duplicate contacts, use <strong>merge records</strong> to keep a master record with the correct information.</p>
+<h2 id="6-bulk-import-with-csv">6. Bulk Import with CSV</h2>
+<p>If you need to create many contacts at once, use CSV import. Before importing:</p>
+<ol>
+<li>Clean names, emails and phone numbers.</li>
+<li>Separate individuals, organizations and households clearly.</li>
+<li>Map each column to the correct CiviCRM field.</li>
+<li>Run a small test import first.</li>
+<li>Enable deduplication rules to reduce duplicate records.</li>
+</ol>
+<p>A well-prepared import saves many hours of cleanup later.</p>
+<h2 id="final-best-practices">Final Best Practices</h2>
+<ol>
+<li>Define an internal naming convention for organizations and households.</li>
+<li>Store only data that is useful and maintainable.</li>
+<li>Use relationships instead of duplicating information.</li>
+<li>Review duplicates and incomplete data regularly.</li>
+<li>Document custom fields so the whole team uses them consistently.</li>
+</ol>
+<p>At <strong>SmallPush</strong>, we help organizations configure CiviCRM so contact management is clear, scalable and useful from day one. If you need support with your CRM, <a href="/#contact" node="[object Object]" data-discover="true">contact us</a>.</p></div><div class="inverse-panel editorial-callout notice-cta"><div><h2>Need help implementing this in your organization?</h2><p class="editorial-lead">At SmallPush, we help configure CiviCRM, payment gateways, and tax workflows. Request a free 30-minute consultation.</p></div><a class="editorial-button editorial-button--light" href="/en?origen=%2Fnews%2Fcivicrm-create-contact#contact" data-discover="true">Request Free Consultation<span aria-hidden="true">→</span></a></div><section class="notice-related" aria-labelledby="related-guides-title"><h2 id="related-guides-title" class="editorial-heading">Related guides</h2><div class="editorial-grid editorial-grid--three"><a class="editorial-card notice-related__card" href="/en/news/civicrm-data-quality-deduplication" data-discover="true"><time dateTime="2026-07-18">2026-07-18</time><h3>CiviCRM Data Quality: Deduplication Guide</h3></a><a class="editorial-card notice-related__card" href="/en/news/civicrm-vs-salesforce-ong" data-discover="true"><time dateTime="2026-08-30">2026-08-30</time><h3>CiviCRM vs Salesforce Nonprofit Cloud: Cost &amp; Data Sovereignty Breakdown</h3></a><a class="editorial-card notice-related__card" href="/en/news/civicrm-php-compatibilidad" data-discover="true"><time dateTime="2026-10-27">2026-10-27</time><h3>PHP2Shell and CiviCRM: PHP Security Updates</h3></a></div></section></article></div></div></div></main><footer class="site-footer"><div class="page-wrap site-footer__inner"><div class="site-footer__links"><a href="/en/donor-funnel" data-discover="true">Donor Funnel</a><a href="/en/event-funnel" data-discover="true">Events &amp; Payments</a><a href="/en/fundaciones-barcelona" data-discover="true">Foundations Barcelona</a><a href="/en/news" data-discover="true">Guides</a><a href="https://github.com/smallPush" target="_blank" rel="noopener noreferrer">GitHub</a><a href="mailto:info@smallpush.org">info@smallpush.org</a></div><div class="site-footer__links site-footer__links--legal"><a href="/en/privacidad" data-discover="true">Privacy</a><a href="/en/cookies" data-discover="true">Cookies</a><button type="button" class="footer-link-btn">Cookie settings</button></div><div class="site-footer__rule" aria-hidden="true"></div><p class="site-footer__meta mb-2">Barcelona · CiviCRM consulting for nonprofits and foundations across Spain</p><p class="site-footer__meta mb-0">© <!-- -->2026<!-- --> SMALLPUSH. <!-- -->All rights reserved.</p></div></footer></div></div>
+</body>
+
+</html>

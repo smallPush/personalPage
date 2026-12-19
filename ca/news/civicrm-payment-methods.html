@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ca">
+
+<head>
+  <meta charset="UTF-8" />
+  <script>
+    try {
+      if (localStorage.getItem('app-theme') === 'dark') {
+        document.documentElement.dataset.theme = 'dark';
+      }
+    } catch {
+      // Keep the default theme when browser storage is unavailable.
+    }
+  </script>
+  
+  <link rel="icon" type="image/svg+xml" href="/logo-alt.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- SEO Tags -->
+  <title>Mètodes de Pagament a CiviCRM: Guia d'Integració - SmallPush</title>
+  <meta name="description" content="Guia completa sobre mètodes de pagament a CiviCRM. Aprèn sobre la integració de Stripe, Redsys, PayPal i Domiciliació Bancària SEPA per a la teva organització." />
+  <meta name="keywords" content="CiviCRM, mètodes de pagament, Stripe, Redsys, PayPal, SEPA, donació, integració, sense ànim de lucre" />
+  <meta name="author" content="Ruben" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://smallpush.org/ca/news/civicrm-payment-methods" />
+  <link rel="alternate" hreflang="es" href="https://smallpush.org/news/civicrm-payment-methods" />
+  <link rel="alternate" hreflang="ca" href="https://smallpush.org/ca/news/civicrm-payment-methods" />
+  <link rel="alternate" hreflang="en" href="https://smallpush.org/en/news/civicrm-payment-methods" />
+  <link rel="alternate" hreflang="x-default" href="https://smallpush.org/news/civicrm-payment-methods" />
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="ca_ES" />
+  <meta property="og:url" content="https://smallpush.org/ca/news/civicrm-payment-methods" />
+  <meta property="og:title" content="Mètodes de Pagament a CiviCRM: Guia d'Integració - SmallPush" />
+  <meta property="og:description" content="Guia completa sobre mètodes de pagament a CiviCRM. Aprèn sobre la integració de Stripe, Redsys, PayPal i Domiciliació Bancària SEPA per a la teva organització." />
+  <meta property="og:image" content="https://smallpush.org/logo.png" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:url" content="https://smallpush.org/ca/news/civicrm-payment-methods" />
+  <meta name="twitter:title" content="Mètodes de Pagament a CiviCRM: Guia d'Integració - SmallPush" />
+  <meta name="twitter:description" content="Guia completa sobre mètodes de pagament a CiviCRM. Aprèn sobre la integració de Stripe, Redsys, PayPal i Domiciliació Bancària SEPA per a la teva organització." />
+  <meta name="twitter:image" content="https://smallpush.org/logo.png" />
+
+  <!-- Schema.org Markup -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "SmallPush",
+    "url": "https://smallpush.org",
+    "logo": "https://smallpush.org/logo.png",
+    "image": "https://smallpush.org/logo.png",
+    "description": "Expertos en implementación rápida de CiviCRM, Drupal, pasarelas de pago e Inteligencia Artificial para ONGs y partidos políticos.",
+    "founder": {
+      "@type": "Person",
+      "name": "Rubén"
+    },
+    "areaServed": ["Barcelona", "España"],
+    "sameAs": ["https://github.com/smallPush"],
+    "email": "info@smallpush.org",
+    "knowsAbout": [
+      "CiviCRM",
+      "Drupal",
+      "Payment Gateways Integration",
+      "Redsys",
+      "Bizum",
+      "SEPA Direct Debit",
+      "Modelo 182 AEAT",
+      "Stripe",
+      "Digital Marketing for NGOs",
+      "Artificial Intelligence",
+      "LangChain"
+    ]
+  }
+  </script>
+  <script type="module" crossorigin src="/assets/index-CzM1FvRf.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-CncPAMC4.css">
+
+  <script id="article-jsonld" type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Mètodes de Pagament a CiviCRM: Guia d'Integració - SmallPush",
+  "description": "Guia completa sobre mètodes de pagament a CiviCRM. Aprèn sobre la integració de Stripe, Redsys, PayPal i Domiciliació Bancària SEPA per a la teva organització.",
+  "image": "https://smallpush.org/logo.png",
+  "datePublished": "2026-03-05",
+  "inLanguage": "ca",
+  "author": {
+    "@type": "Organization",
+    "name": "SmallPush",
+    "url": "https://smallpush.org"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "SmallPush",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://smallpush.org/logo.png"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://smallpush.org/ca/news/civicrm-payment-methods"
+  }
+}
+  </script>
+</head>
+
+<body>
+  <div id="root"><link rel="preload" as="image" href="/logo.svg"/><div class="app-shell"><a href="#main-content" class="skip-link">Saltar al contingut principal</a><header class="site-navbar"><nav class="site-navbar__inner" aria-label="Navegació principal"><a class="navbar-brand" href="/ca" data-discover="true"><img src="/logo.svg" width="36" height="36" alt="SmallPush Logo"/><span class="fw-bold tracking-tight">SmallPush</span></a><button type="button" class="navbar-toggler" aria-controls="primary-nav" aria-expanded="false" aria-label="Obrir o tancar el menú"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button><div id="primary-nav" class="site-nav"><div class="site-nav__links"><a class="nav-menu-link" href="/ca" data-discover="true">Inici</a><a class="nav-menu-link" href="/ca#services" data-discover="true">Serveis</a><a class="nav-menu-link" href="/ca#quote" data-discover="true">Paquets</a><a class="nav-menu-link" href="/ca/fundaciones-barcelona" data-discover="true">Fundacions</a><a class="nav-menu-link nav-menu-link-active" href="/ca/news" data-discover="true">Guies</a><a class="nav-menu-link" href="/ca#contact" data-discover="true">Contacte</a></div><div class="nav-utilities-wrapper"><button type="button" class="theme-toggle" aria-label="Canviar a mode fosc" aria-pressed="false" title="Canviar a mode fosc"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a6.8 6.8 0 0 0 11 11z"></path></svg></button><div class="language-selector" role="group" aria-label="Selector d&#x27;idioma"><button type="button" lang="en" aria-label="English" aria-pressed="false">EN</button><button type="button" lang="es" aria-label="Español" aria-pressed="false">ES</button><button type="button" lang="ca" aria-label="Català" aria-pressed="true">CA</button></div></div></div></nav></header><main id="main-content" tabindex="-1" class="app-main"><div class="page-wrap editorial-page news-page--article"><div id="notices"><div class="notice-back"><a class="editorial-button editorial-button--text" href="/ca/news" data-discover="true"><span aria-hidden="true">←</span>Tornar a guies</a><p>Guia tècnica</p></div><div><article class="notice-article"><div class="notice-meta"><time dateTime="2026-03-05">2026-03-05</time><span class="notice-reading-time">3 min de lectura</span><div class="notice-tags"><span class="notice-tag">CiviCRM</span><span class="notice-tag">Mètodes de pagament</span><span class="notice-tag">Stripe</span><span class="notice-tag">Redsys</span><span class="notice-tag">PayPal</span></div></div><nav class="editorial-card notice-toc" aria-label="En aquesta guia"><p class="notice-toc__title">En aquesta guia</p><ol><li><a href="#1-stripe-lestandard-modern">1. Stripe: L&#x27;Estàndard Modern</a></li><li><a href="#2-redsys-lestandard-espanyol">2. Redsys: L&#x27;Estàndard Espanyol</a></li><li><a href="#3-adeuts-directes-sepa">3. Adeuts Directes SEPA</a></li><li><a href="#4-paypal">4. PayPal</a></li><li><a href="#conclusio">Conclusió</a></li></ol></nav><div class="markdown-content"><h1>💳 Mètodes de Pagament a CiviCRM: La Guia Completa</h1>
+<p>Acceptar pagaments i donacions és una de les funcions més crítiques per a qualsevol organització sense ànim de lucre. CiviCRM ofereix una arquitectura flexible per integrar-se amb múltiples processadors de pagament.</p>
+<p>En aquesta guia, explorem les opcions més populars i com triar l&#x27;adequada per a la vostra organització.</p>
+<h2 id="1-stripe-lestandard-modern">1. Stripe: L&#x27;Estàndard Modern</h2>
+<p><strong>Stripe</strong> s&#x27;ha convertit en l&#x27;opció preferida per a moltes organitzacions a causa de la seva facilitat d&#x27;ús, seguretat i potents característiques.</p>
+<ul>
+<li><strong>Pros:</strong> Configuració fàcil, suporta pagaments recurrents, integració amb Google Pay / Apple Pay.</li>
+<li><strong>Contres:</strong> Les comissions per transacció poden ser més altes que les alternatives locals.</li>
+<li><strong>Ideal per a:</strong> Donacions internacionals i organitzacions que busquen una experiència d&#x27;usuari fluida.</li>
+</ul>
+<h2 id="2-redsys-lestandard-espanyol">2. Redsys: L&#x27;Estàndard Espanyol</h2>
+<p>Per a les organitzacions que operen a Espanya, <strong>Redsys</strong> és essencial. Es connecta directament amb la majoria dels bancs espanyols (CaixaBank, BBVA, Santander, etc.).</p>
+<ul>
+<li><strong>Pros:</strong> Comissions per transacció més baixes (negociades amb el vostre banc), alta confiança entre els donants espanyols.</li>
+<li><strong>Contres:</strong> La configuració tècnica pot ser més complexa que Stripe. Requereix una extensió específica de CiviCRM.</li>
+<li><strong>Ideal per a:</strong> Organitzacions espanyoles que volen minimitzar les comissions.</li>
+</ul>
+<h2 id="3-adeuts-directes-sepa">3. Adeuts Directes SEPA</h2>
+<p>Per a quotes de socis recurrents o donacions regulars a la zona euro, l&#x27;<strong>Adeut Directe SEPA</strong> és el rei.</p>
+<ul>
+<li><strong>Pros:</strong> Baix cost, alta retenció per a donants recurrents.</li>
+<li><strong>Contres:</strong> El procés és més lent (requereix generació de mandats i processament de fitxers bancaris).</li>
+<li><strong>Integració amb CiviCRM:</strong> CiviCRM té un excel·lent suport per generar fitxers XML SEPA (ISO 20022) per pujar al vostre banc.</li>
+</ul>
+<h2 id="4-paypal">4. PayPal</h2>
+<p><strong>PayPal</strong> segueix sent un nom de confiança per als pagaments en línia.</p>
+<ul>
+<li><strong>Pros:</strong> Àmpliament reconegut, fàcil per als donants que ja tenen un compte.</li>
+<li><strong>Contres:</strong> L&#x27;experiència de l&#x27;usuari sovint implica redirigir fora del vostre lloc.</li>
+<li><strong>Ideal per a:</strong> Oferir una alternativa familiar a les targetes de crèdit.</li>
+</ul>
+<h2 id="conclusio">Conclusió</h2>
+<p>La millor estratègia sovint implica una barreja:</p>
+<ol>
+<li><strong>Stripe</strong> per a donacions puntuals i internacionals.</li>
+<li><strong>SEPA</strong> per a quotes de soci recurrents.</li>
+<li><strong>Redsys</strong> si teniu una base de donants local forta i voleu estalviar en comissions.</li>
+</ol>
+<p>A <strong>SmallPush</strong>, ens especialitzem en configurar aquests processadors de pagament dins de CiviCRM per assegurar que la vostra recaptació de fons funcioni sense problemes.</p>
+<p><strong>Necessiteu ajuda per configurar la vostra passarel·la de pagament?</strong> <a href="/contact" node="[object Object]" data-discover="true">Contacteu-nos</a> per a una consulta.</p></div><div class="inverse-panel editorial-callout notice-cta"><div><h2>Necessites implantar això a la teva entitat?</h2><p class="editorial-lead">A SmallPush t&#x27;ajudem a configurar el teu CiviCRM, passarel·les de pagament i models fiscals. Demana una sessió de diagnòstic gratuïta de 30 minuts.</p></div><a class="editorial-button editorial-button--light" href="/ca?origen=%2Fnews%2Fcivicrm-payment-methods#contact" data-discover="true">Demanar diagnòstic gratuït<span aria-hidden="true">→</span></a></div><section class="notice-related" aria-labelledby="related-guides-title"><h2 id="related-guides-title" class="editorial-heading">Guies relacionades</h2><div class="editorial-grid editorial-grid--three"><a class="editorial-card notice-related__card" href="/ca/news/civicrm-bizum-redsys-donaciones" data-discover="true"><time dateTime="2026-08-22">2026-08-22</time><h3>Com Integrar Bizum i Redsys a CiviCRM per Multiplicar Donacions</h3></a><a class="editorial-card notice-related__card" href="/ca/news/civicrm-php-compatibilidad" data-discover="true"><time dateTime="2026-10-27">2026-10-27</time><h3>PHP2Shell i CiviCRM: quin PHP actualitzar i com</h3></a><a class="editorial-card notice-related__card" href="/ca/news/civicrm-ley-mecenazgo-ticket-medio" data-discover="true"><time dateTime="2026-09-30">2026-09-30</time><h3>Deducció del 80% en Mecenatge: Com Multiplicar el Tiquet Mitjà amb CiviCRM</h3></a></div></section></article></div></div></div></main><footer class="site-footer"><div class="page-wrap site-footer__inner"><div class="site-footer__links"><a href="/ca/donor-funnel" data-discover="true">Embut de donants</a><a href="/ca/event-funnel" data-discover="true">Esdeveniments i Pagaments</a><a href="/ca/fundaciones-barcelona" data-discover="true">Fundacions Barcelona</a><a href="/ca/news" data-discover="true">Guies</a><a href="https://github.com/smallPush" target="_blank" rel="noopener noreferrer">GitHub</a><a href="mailto:info@smallpush.org">info@smallpush.org</a></div><div class="site-footer__links site-footer__links--legal"><a href="/ca/privacidad" data-discover="true">Privacitat</a><a href="/ca/cookies" data-discover="true">Cookies</a><button type="button" class="footer-link-btn">Configurar cookies</button></div><div class="site-footer__rule" aria-hidden="true"></div><p class="site-footer__meta mb-2">Barcelona · Consultoria CiviCRM per a ONG i fundacions a tot Espanya</p><p class="site-footer__meta mb-0">© <!-- -->2026<!-- --> SMALLPUSH. <!-- -->Tots els drets reservats.</p></div></footer></div></div>
+</body>
+
+</html>

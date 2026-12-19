@@ -1,11 +1,38 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
 
   <url>
     <loc>https://smallpush.org</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://smallpush.org" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://smallpush.org/ca" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://smallpush.org/en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://smallpush.org" />
+  </url>
+
+  <url>
+    <loc>https://smallpush.org/ca</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://smallpush.org" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://smallpush.org/ca" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://smallpush.org/en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://smallpush.org" />
+  </url>
+
+  <url>
+    <loc>https://smallpush.org/en</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://smallpush.org" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://smallpush.org/ca" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://smallpush.org/en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://smallpush.org" />
   </url>
 
   <url>
@@ -13,6 +40,32 @@
     <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://smallpush.org/donor-funnel" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://smallpush.org/ca/donor-funnel" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://smallpush.org/en/donor-funnel" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://smallpush.org/donor-funnel" />
+  </url>
+
+  <url>
+    <loc>https://smallpush.org/ca/donor-funnel</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://smallpush.org/donor-funnel" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://smallpush.org/ca/donor-funnel" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://smallpush.org/en/donor-funnel" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://smallpush.org/donor-funnel" />
+  </url>
+
+  <url>
+    <loc>https://smallpush.org/en/donor-funnel</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://smallpush.org/donor-funnel" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://smallpush.org/ca/donor-funnel" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://smallpush.org/en/donor-funnel" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://smallpush.org/donor-funnel" />
   </url>
 
   <url>
@@ -20,6 +73,32 @@
     <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://smallpush.org/event-funnel" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://smallpush.org/ca/event-funnel" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://smallpush.org/en/event-funnel" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://smallpush.org/event-funnel" />
+  </url>
+
+  <url>
+    <loc>https://smallpush.org/ca/event-funnel</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://smallpush.org/event-funnel" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://smallpush.org/ca/event-funnel" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://smallpush.org/en/event-funnel" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://smallpush.org/event-funnel" />
+  </url>
+
+  <url>
+    <loc>https://smallpush.org/en/event-funnel</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://smallpush.org/event-funnel" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://smallpush.org/ca/event-funnel" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://smallpush.org/en/event-funnel" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://smallpush.org/event-funnel" />
   </url>
 
   <url>
@@ -27,118 +106,592 @@
     <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://smallpush.org/fundaciones-barcelona" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://smallpush.org/ca/fundaciones-barcelona" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://smallpush.org/en/fundaciones-barcelona" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://smallpush.org/fundaciones-barcelona" />
+  </url>
+
+  <url>
+    <loc>https://smallpush.org/ca/fundaciones-barcelona</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://smallpush.org/fundaciones-barcelona" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://smallpush.org/ca/fundaciones-barcelona" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://smallpush.org/en/fundaciones-barcelona" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://smallpush.org/fundaciones-barcelona" />
+  </url>
+
+  <url>
+    <loc>https://smallpush.org/en/fundaciones-barcelona</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://smallpush.org/fundaciones-barcelona" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://smallpush.org/ca/fundaciones-barcelona" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://smallpush.org/en/fundaciones-barcelona" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://smallpush.org/fundaciones-barcelona" />
   </url>
 
   <url>
     <loc>https://smallpush.org/news</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-10-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://smallpush.org/news" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://smallpush.org/ca/news" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://smallpush.org/en/news" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://smallpush.org/news" />
+  </url>
+
+  <url>
+    <loc>https://smallpush.org/ca/news</loc>
+    <lastmod>2026-10-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://smallpush.org/news" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://smallpush.org/ca/news" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://smallpush.org/en/news" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://smallpush.org/news" />
+  </url>
+
+  <url>
+    <loc>https://smallpush.org/en/news</loc>
+    <lastmod>2026-10-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://smallpush.org/news" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://smallpush.org/ca/news" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://smallpush.org/en/news" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://smallpush.org/news" />
+  </url>
+
+  <url>
+    <loc>https://smallpush.org/privacidad</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://smallpush.org/privacidad" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://smallpush.org/ca/privacidad" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://smallpush.org/en/privacidad" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://smallpush.org/privacidad" />
+  </url>
+
+  <url>
+    <loc>https://smallpush.org/ca/privacidad</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://smallpush.org/privacidad" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://smallpush.org/ca/privacidad" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://smallpush.org/en/privacidad" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://smallpush.org/privacidad" />
+  </url>
+
+  <url>
+    <loc>https://smallpush.org/en/privacidad</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://smallpush.org/privacidad" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://smallpush.org/ca/privacidad" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://smallpush.org/en/privacidad" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://smallpush.org/privacidad" />
+  </url>
+
+  <url>
+    <loc>https://smallpush.org/cookies</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://smallpush.org/cookies" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://smallpush.org/ca/cookies" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://smallpush.org/en/cookies" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://smallpush.org/cookies" />
+  </url>
+
+  <url>
+    <loc>https://smallpush.org/ca/cookies</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://smallpush.org/cookies" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://smallpush.org/ca/cookies" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://smallpush.org/en/cookies" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://smallpush.org/cookies" />
+  </url>
+
+  <url>
+    <loc>https://smallpush.org/en/cookies</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://smallpush.org/cookies" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://smallpush.org/ca/cookies" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://smallpush.org/en/cookies" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://smallpush.org/cookies" />
   </url>
 
   <url>
     <loc>https://smallpush.org/news/civicrm-php-compatibilidad</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-10-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://smallpush.org/news/civicrm-php-compatibilidad" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://smallpush.org/ca/news/civicrm-php-compatibilidad" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://smallpush.org/en/news/civicrm-php-compatibilidad" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://smallpush.org/news/civicrm-php-compatibilidad" />
+  </url>
+
+  <url>
+    <loc>https://smallpush.org/ca/news/civicrm-php-compatibilidad</loc>
+    <lastmod>2026-10-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://smallpush.org/news/civicrm-php-compatibilidad" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://smallpush.org/ca/news/civicrm-php-compatibilidad" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://smallpush.org/en/news/civicrm-php-compatibilidad" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://smallpush.org/news/civicrm-php-compatibilidad" />
+  </url>
+
+  <url>
+    <loc>https://smallpush.org/en/news/civicrm-php-compatibilidad</loc>
+    <lastmod>2026-10-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://smallpush.org/news/civicrm-php-compatibilidad" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://smallpush.org/ca/news/civicrm-php-compatibilidad" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://smallpush.org/en/news/civicrm-php-compatibilidad" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://smallpush.org/news/civicrm-php-compatibilidad" />
   </url>
 
   <url>
     <loc>https://smallpush.org/news/civicrm-ley-mecenazgo-ticket-medio</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-09-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://smallpush.org/news/civicrm-ley-mecenazgo-ticket-medio" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://smallpush.org/ca/news/civicrm-ley-mecenazgo-ticket-medio" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://smallpush.org/en/news/civicrm-ley-mecenazgo-ticket-medio" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://smallpush.org/news/civicrm-ley-mecenazgo-ticket-medio" />
+  </url>
+
+  <url>
+    <loc>https://smallpush.org/ca/news/civicrm-ley-mecenazgo-ticket-medio</loc>
+    <lastmod>2026-09-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://smallpush.org/news/civicrm-ley-mecenazgo-ticket-medio" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://smallpush.org/ca/news/civicrm-ley-mecenazgo-ticket-medio" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://smallpush.org/en/news/civicrm-ley-mecenazgo-ticket-medio" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://smallpush.org/news/civicrm-ley-mecenazgo-ticket-medio" />
+  </url>
+
+  <url>
+    <loc>https://smallpush.org/en/news/civicrm-ley-mecenazgo-ticket-medio</loc>
+    <lastmod>2026-09-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://smallpush.org/news/civicrm-ley-mecenazgo-ticket-medio" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://smallpush.org/ca/news/civicrm-ley-mecenazgo-ticket-medio" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://smallpush.org/en/news/civicrm-ley-mecenazgo-ticket-medio" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://smallpush.org/news/civicrm-ley-mecenazgo-ticket-medio" />
   </url>
 
   <url>
     <loc>https://smallpush.org/news/civicrm-vs-salesforce-ong</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-08-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://smallpush.org/news/civicrm-vs-salesforce-ong" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://smallpush.org/ca/news/civicrm-vs-salesforce-ong" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://smallpush.org/en/news/civicrm-vs-salesforce-ong" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://smallpush.org/news/civicrm-vs-salesforce-ong" />
+  </url>
+
+  <url>
+    <loc>https://smallpush.org/ca/news/civicrm-vs-salesforce-ong</loc>
+    <lastmod>2026-08-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://smallpush.org/news/civicrm-vs-salesforce-ong" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://smallpush.org/ca/news/civicrm-vs-salesforce-ong" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://smallpush.org/en/news/civicrm-vs-salesforce-ong" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://smallpush.org/news/civicrm-vs-salesforce-ong" />
+  </url>
+
+  <url>
+    <loc>https://smallpush.org/en/news/civicrm-vs-salesforce-ong</loc>
+    <lastmod>2026-08-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://smallpush.org/news/civicrm-vs-salesforce-ong" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://smallpush.org/ca/news/civicrm-vs-salesforce-ong" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://smallpush.org/en/news/civicrm-vs-salesforce-ong" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://smallpush.org/news/civicrm-vs-salesforce-ong" />
   </url>
 
   <url>
     <loc>https://smallpush.org/news/civicrm-bizum-redsys-donaciones</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-08-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://smallpush.org/news/civicrm-bizum-redsys-donaciones" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://smallpush.org/ca/news/civicrm-bizum-redsys-donaciones" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://smallpush.org/en/news/civicrm-bizum-redsys-donaciones" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://smallpush.org/news/civicrm-bizum-redsys-donaciones" />
+  </url>
+
+  <url>
+    <loc>https://smallpush.org/ca/news/civicrm-bizum-redsys-donaciones</loc>
+    <lastmod>2026-08-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://smallpush.org/news/civicrm-bizum-redsys-donaciones" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://smallpush.org/ca/news/civicrm-bizum-redsys-donaciones" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://smallpush.org/en/news/civicrm-bizum-redsys-donaciones" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://smallpush.org/news/civicrm-bizum-redsys-donaciones" />
+  </url>
+
+  <url>
+    <loc>https://smallpush.org/en/news/civicrm-bizum-redsys-donaciones</loc>
+    <lastmod>2026-08-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://smallpush.org/news/civicrm-bizum-redsys-donaciones" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://smallpush.org/ca/news/civicrm-bizum-redsys-donaciones" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://smallpush.org/en/news/civicrm-bizum-redsys-donaciones" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://smallpush.org/news/civicrm-bizum-redsys-donaciones" />
   </url>
 
   <url>
     <loc>https://smallpush.org/news/civicrm-modelo-182-guia-fiscal</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-08-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://smallpush.org/news/civicrm-modelo-182-guia-fiscal" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://smallpush.org/ca/news/civicrm-modelo-182-guia-fiscal" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://smallpush.org/en/news/civicrm-modelo-182-guia-fiscal" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://smallpush.org/news/civicrm-modelo-182-guia-fiscal" />
+  </url>
+
+  <url>
+    <loc>https://smallpush.org/ca/news/civicrm-modelo-182-guia-fiscal</loc>
+    <lastmod>2026-08-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://smallpush.org/news/civicrm-modelo-182-guia-fiscal" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://smallpush.org/ca/news/civicrm-modelo-182-guia-fiscal" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://smallpush.org/en/news/civicrm-modelo-182-guia-fiscal" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://smallpush.org/news/civicrm-modelo-182-guia-fiscal" />
+  </url>
+
+  <url>
+    <loc>https://smallpush.org/en/news/civicrm-modelo-182-guia-fiscal</loc>
+    <lastmod>2026-08-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://smallpush.org/news/civicrm-modelo-182-guia-fiscal" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://smallpush.org/ca/news/civicrm-modelo-182-guia-fiscal" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://smallpush.org/en/news/civicrm-modelo-182-guia-fiscal" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://smallpush.org/news/civicrm-modelo-182-guia-fiscal" />
   </url>
 
   <url>
     <loc>https://smallpush.org/news/civicrm-essential-automations</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-07-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://smallpush.org/news/civicrm-essential-automations" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://smallpush.org/ca/news/civicrm-essential-automations" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://smallpush.org/en/news/civicrm-essential-automations" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://smallpush.org/news/civicrm-essential-automations" />
+  </url>
+
+  <url>
+    <loc>https://smallpush.org/ca/news/civicrm-essential-automations</loc>
+    <lastmod>2026-07-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://smallpush.org/news/civicrm-essential-automations" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://smallpush.org/ca/news/civicrm-essential-automations" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://smallpush.org/en/news/civicrm-essential-automations" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://smallpush.org/news/civicrm-essential-automations" />
+  </url>
+
+  <url>
+    <loc>https://smallpush.org/en/news/civicrm-essential-automations</loc>
+    <lastmod>2026-07-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://smallpush.org/news/civicrm-essential-automations" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://smallpush.org/ca/news/civicrm-essential-automations" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://smallpush.org/en/news/civicrm-essential-automations" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://smallpush.org/news/civicrm-essential-automations" />
   </url>
 
   <url>
     <loc>https://smallpush.org/news/civicrm-data-quality-deduplication</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-07-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://smallpush.org/news/civicrm-data-quality-deduplication" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://smallpush.org/ca/news/civicrm-data-quality-deduplication" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://smallpush.org/en/news/civicrm-data-quality-deduplication" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://smallpush.org/news/civicrm-data-quality-deduplication" />
+  </url>
+
+  <url>
+    <loc>https://smallpush.org/ca/news/civicrm-data-quality-deduplication</loc>
+    <lastmod>2026-07-18</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://smallpush.org/news/civicrm-data-quality-deduplication" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://smallpush.org/ca/news/civicrm-data-quality-deduplication" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://smallpush.org/en/news/civicrm-data-quality-deduplication" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://smallpush.org/news/civicrm-data-quality-deduplication" />
+  </url>
+
+  <url>
+    <loc>https://smallpush.org/en/news/civicrm-data-quality-deduplication</loc>
+    <lastmod>2026-07-18</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://smallpush.org/news/civicrm-data-quality-deduplication" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://smallpush.org/ca/news/civicrm-data-quality-deduplication" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://smallpush.org/en/news/civicrm-data-quality-deduplication" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://smallpush.org/news/civicrm-data-quality-deduplication" />
   </url>
 
   <url>
     <loc>https://smallpush.org/news/civicrm-create-contact</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-06-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://smallpush.org/news/civicrm-create-contact" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://smallpush.org/ca/news/civicrm-create-contact" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://smallpush.org/en/news/civicrm-create-contact" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://smallpush.org/news/civicrm-create-contact" />
+  </url>
+
+  <url>
+    <loc>https://smallpush.org/ca/news/civicrm-create-contact</loc>
+    <lastmod>2026-06-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://smallpush.org/news/civicrm-create-contact" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://smallpush.org/ca/news/civicrm-create-contact" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://smallpush.org/en/news/civicrm-create-contact" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://smallpush.org/news/civicrm-create-contact" />
+  </url>
+
+  <url>
+    <loc>https://smallpush.org/en/news/civicrm-create-contact</loc>
+    <lastmod>2026-06-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://smallpush.org/news/civicrm-create-contact" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://smallpush.org/ca/news/civicrm-create-contact" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://smallpush.org/en/news/civicrm-create-contact" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://smallpush.org/news/civicrm-create-contact" />
   </url>
 
   <url>
     <loc>https://smallpush.org/news/civicrm-hosting-comparison</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-02-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://smallpush.org/news/civicrm-hosting-comparison" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://smallpush.org/ca/news/civicrm-hosting-comparison" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://smallpush.org/en/news/civicrm-hosting-comparison" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://smallpush.org/news/civicrm-hosting-comparison" />
+  </url>
+
+  <url>
+    <loc>https://smallpush.org/ca/news/civicrm-hosting-comparison</loc>
+    <lastmod>2026-02-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://smallpush.org/news/civicrm-hosting-comparison" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://smallpush.org/ca/news/civicrm-hosting-comparison" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://smallpush.org/en/news/civicrm-hosting-comparison" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://smallpush.org/news/civicrm-hosting-comparison" />
+  </url>
+
+  <url>
+    <loc>https://smallpush.org/en/news/civicrm-hosting-comparison</loc>
+    <lastmod>2026-02-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://smallpush.org/news/civicrm-hosting-comparison" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://smallpush.org/ca/news/civicrm-hosting-comparison" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://smallpush.org/en/news/civicrm-hosting-comparison" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://smallpush.org/news/civicrm-hosting-comparison" />
   </url>
 
   <url>
     <loc>https://smallpush.org/news/civicrm-payment-methods</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-03-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://smallpush.org/news/civicrm-payment-methods" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://smallpush.org/ca/news/civicrm-payment-methods" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://smallpush.org/en/news/civicrm-payment-methods" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://smallpush.org/news/civicrm-payment-methods" />
+  </url>
+
+  <url>
+    <loc>https://smallpush.org/ca/news/civicrm-payment-methods</loc>
+    <lastmod>2026-03-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://smallpush.org/news/civicrm-payment-methods" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://smallpush.org/ca/news/civicrm-payment-methods" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://smallpush.org/en/news/civicrm-payment-methods" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://smallpush.org/news/civicrm-payment-methods" />
+  </url>
+
+  <url>
+    <loc>https://smallpush.org/en/news/civicrm-payment-methods</loc>
+    <lastmod>2026-03-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://smallpush.org/news/civicrm-payment-methods" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://smallpush.org/ca/news/civicrm-payment-methods" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://smallpush.org/en/news/civicrm-payment-methods" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://smallpush.org/news/civicrm-payment-methods" />
   </url>
 
   <url>
     <loc>https://smallpush.org/news/civicrm-tuning</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-02-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://smallpush.org/news/civicrm-tuning" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://smallpush.org/ca/news/civicrm-tuning" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://smallpush.org/en/news/civicrm-tuning" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://smallpush.org/news/civicrm-tuning" />
   </url>
 
   <url>
-    <loc>https://smallpush.org/news/welcome</loc>
-    <lastmod>2026-12-19</lastmod>
+    <loc>https://smallpush.org/ca/news/civicrm-tuning</loc>
+    <lastmod>2026-02-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://smallpush.org/news/civicrm-tuning" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://smallpush.org/ca/news/civicrm-tuning" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://smallpush.org/en/news/civicrm-tuning" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://smallpush.org/news/civicrm-tuning" />
+  </url>
+
+  <url>
+    <loc>https://smallpush.org/en/news/civicrm-tuning</loc>
+    <lastmod>2026-02-18</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://smallpush.org/news/civicrm-tuning" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://smallpush.org/ca/news/civicrm-tuning" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://smallpush.org/en/news/civicrm-tuning" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://smallpush.org/news/civicrm-tuning" />
   </url>
 
   <url>
     <loc>https://smallpush.org/news/civicrm-agents-architecture</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-02-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://smallpush.org/news/civicrm-agents-architecture" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://smallpush.org/ca/news/civicrm-agents-architecture" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://smallpush.org/en/news/civicrm-agents-architecture" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://smallpush.org/news/civicrm-agents-architecture" />
+  </url>
+
+  <url>
+    <loc>https://smallpush.org/ca/news/civicrm-agents-architecture</loc>
+    <lastmod>2026-02-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://smallpush.org/news/civicrm-agents-architecture" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://smallpush.org/ca/news/civicrm-agents-architecture" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://smallpush.org/en/news/civicrm-agents-architecture" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://smallpush.org/news/civicrm-agents-architecture" />
+  </url>
+
+  <url>
+    <loc>https://smallpush.org/en/news/civicrm-agents-architecture</loc>
+    <lastmod>2026-02-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://smallpush.org/news/civicrm-agents-architecture" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://smallpush.org/ca/news/civicrm-agents-architecture" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://smallpush.org/en/news/civicrm-agents-architecture" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://smallpush.org/news/civicrm-agents-architecture" />
   </url>
 
   <url>
     <loc>https://smallpush.org/news/social-ads-crm-integration</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-03-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://smallpush.org/news/social-ads-crm-integration" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://smallpush.org/ca/news/social-ads-crm-integration" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://smallpush.org/en/news/social-ads-crm-integration" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://smallpush.org/news/social-ads-crm-integration" />
+  </url>
+
+  <url>
+    <loc>https://smallpush.org/ca/news/social-ads-crm-integration</loc>
+    <lastmod>2026-03-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://smallpush.org/news/social-ads-crm-integration" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://smallpush.org/ca/news/social-ads-crm-integration" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://smallpush.org/en/news/social-ads-crm-integration" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://smallpush.org/news/social-ads-crm-integration" />
+  </url>
+
+  <url>
+    <loc>https://smallpush.org/en/news/social-ads-crm-integration</loc>
+    <lastmod>2026-03-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://smallpush.org/news/social-ads-crm-integration" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://smallpush.org/ca/news/social-ads-crm-integration" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://smallpush.org/en/news/social-ads-crm-integration" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://smallpush.org/news/social-ads-crm-integration" />
   </url>
 
   <url>
     <loc>https://smallpush.org/news/sdd-ai-programming</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-03-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://smallpush.org/news/sdd-ai-programming" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://smallpush.org/ca/news/sdd-ai-programming" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://smallpush.org/en/news/sdd-ai-programming" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://smallpush.org/news/sdd-ai-programming" />
   </url>
 
+  <url>
+    <loc>https://smallpush.org/ca/news/sdd-ai-programming</loc>
+    <lastmod>2026-03-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://smallpush.org/news/sdd-ai-programming" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://smallpush.org/ca/news/sdd-ai-programming" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://smallpush.org/en/news/sdd-ai-programming" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://smallpush.org/news/sdd-ai-programming" />
+  </url>
+
+  <url>
+    <loc>https://smallpush.org/en/news/sdd-ai-programming</loc>
+    <lastmod>2026-03-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://smallpush.org/news/sdd-ai-programming" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://smallpush.org/ca/news/sdd-ai-programming" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://smallpush.org/en/news/sdd-ai-programming" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://smallpush.org/news/sdd-ai-programming" />
+  </url>
 </urlset>

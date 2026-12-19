@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="ca">
+
+<head>
+  <meta charset="UTF-8" />
+  <script>
+    try {
+      if (localStorage.getItem('app-theme') === 'dark') {
+        document.documentElement.dataset.theme = 'dark';
+      }
+    } catch {
+      // Keep the default theme when browser storage is unavailable.
+    }
+  </script>
+  
+  <link rel="icon" type="image/svg+xml" href="/logo-alt.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- SEO Tags -->
+  <title>5 automatitzacions essencials de CiviCRM per a ONG - SmallPush</title>
+  <meta name="description" content="Cinc automatitzacions pràctiques de CiviCRM per donar la benvinguda, renovar membresies, recuperar pagaments fallits i reduir tasques repetitives." />
+  <meta name="keywords" content="CiviCRM, automatització, ONG, recordatoris programats, CiviRules, membresies, donacions recurrents" />
+  <meta name="author" content="Ruben" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://smallpush.org/ca/news/civicrm-essential-automations" />
+  <link rel="alternate" hreflang="es" href="https://smallpush.org/news/civicrm-essential-automations" />
+  <link rel="alternate" hreflang="ca" href="https://smallpush.org/ca/news/civicrm-essential-automations" />
+  <link rel="alternate" hreflang="en" href="https://smallpush.org/en/news/civicrm-essential-automations" />
+  <link rel="alternate" hreflang="x-default" href="https://smallpush.org/news/civicrm-essential-automations" />
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="ca_ES" />
+  <meta property="og:url" content="https://smallpush.org/ca/news/civicrm-essential-automations" />
+  <meta property="og:title" content="5 automatitzacions essencials de CiviCRM per a ONG - SmallPush" />
+  <meta property="og:description" content="Cinc automatitzacions pràctiques de CiviCRM per donar la benvinguda, renovar membresies, recuperar pagaments fallits i reduir tasques repetitives." />
+  <meta property="og:image" content="https://smallpush.org/logo.png" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:url" content="https://smallpush.org/ca/news/civicrm-essential-automations" />
+  <meta name="twitter:title" content="5 automatitzacions essencials de CiviCRM per a ONG - SmallPush" />
+  <meta name="twitter:description" content="Cinc automatitzacions pràctiques de CiviCRM per donar la benvinguda, renovar membresies, recuperar pagaments fallits i reduir tasques repetitives." />
+  <meta name="twitter:image" content="https://smallpush.org/logo.png" />
+
+  <!-- Schema.org Markup -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "SmallPush",
+    "url": "https://smallpush.org",
+    "logo": "https://smallpush.org/logo.png",
+    "image": "https://smallpush.org/logo.png",
+    "description": "Expertos en implementación rápida de CiviCRM, Drupal, pasarelas de pago e Inteligencia Artificial para ONGs y partidos políticos.",
+    "founder": {
+      "@type": "Person",
+      "name": "Rubén"
+    },
+    "areaServed": ["Barcelona", "España"],
+    "sameAs": ["https://github.com/smallPush"],
+    "email": "info@smallpush.org",
+    "knowsAbout": [
+      "CiviCRM",
+      "Drupal",
+      "Payment Gateways Integration",
+      "Redsys",
+      "Bizum",
+      "SEPA Direct Debit",
+      "Modelo 182 AEAT",
+      "Stripe",
+      "Digital Marketing for NGOs",
+      "Artificial Intelligence",
+      "LangChain"
+    ]
+  }
+  </script>
+  <script type="module" crossorigin src="/assets/index-CzM1FvRf.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-CncPAMC4.css">
+
+  <script id="article-jsonld" type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "5 automatitzacions essencials de CiviCRM per a ONG - SmallPush",
+  "description": "Cinc automatitzacions pràctiques de CiviCRM per donar la benvinguda, renovar membresies, recuperar pagaments fallits i reduir tasques repetitives.",
+  "image": "https://smallpush.org/logo.png",
+  "datePublished": "2026-07-30",
+  "inLanguage": "ca",
+  "author": {
+    "@type": "Organization",
+    "name": "SmallPush",
+    "url": "https://smallpush.org"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "SmallPush",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://smallpush.org/logo.png"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://smallpush.org/ca/news/civicrm-essential-automations"
+  }
+}
+  </script>
+</head>
+
+<body>
+  <div id="root"><link rel="preload" as="image" href="/logo.svg"/><link rel="preload" as="image" href="/notices/civicrm-automations.svg"/><div class="app-shell"><a href="#main-content" class="skip-link">Saltar al contingut principal</a><header class="site-navbar"><nav class="site-navbar__inner" aria-label="Navegació principal"><a class="navbar-brand" href="/ca" data-discover="true"><img src="/logo.svg" width="36" height="36" alt="SmallPush Logo"/><span class="fw-bold tracking-tight">SmallPush</span></a><button type="button" class="navbar-toggler" aria-controls="primary-nav" aria-expanded="false" aria-label="Obrir o tancar el menú"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button><div id="primary-nav" class="site-nav"><div class="site-nav__links"><a class="nav-menu-link" href="/ca" data-discover="true">Inici</a><a class="nav-menu-link" href="/ca#services" data-discover="true">Serveis</a><a class="nav-menu-link" href="/ca#quote" data-discover="true">Paquets</a><a class="nav-menu-link" href="/ca/fundaciones-barcelona" data-discover="true">Fundacions</a><a class="nav-menu-link nav-menu-link-active" href="/ca/news" data-discover="true">Guies</a><a class="nav-menu-link" href="/ca#contact" data-discover="true">Contacte</a></div><div class="nav-utilities-wrapper"><button type="button" class="theme-toggle" aria-label="Canviar a mode fosc" aria-pressed="false" title="Canviar a mode fosc"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a6.8 6.8 0 0 0 11 11z"></path></svg></button><div class="language-selector" role="group" aria-label="Selector d&#x27;idioma"><button type="button" lang="en" aria-label="English" aria-pressed="false">EN</button><button type="button" lang="es" aria-label="Español" aria-pressed="false">ES</button><button type="button" lang="ca" aria-label="Català" aria-pressed="true">CA</button></div></div></div></nav></header><main id="main-content" tabindex="-1" class="app-main"><div class="page-wrap editorial-page news-page--article"><div id="notices"><div class="notice-back"><a class="editorial-button editorial-button--text" href="/ca/news" data-discover="true"><span aria-hidden="true">←</span>Tornar a guies</a><p>Guia tècnica</p></div><div><article class="notice-article"><div class="notice-meta"><time dateTime="2026-07-30">2026-07-30</time><span class="notice-reading-time">6 min de lectura</span><div class="notice-tags"><span class="notice-tag">CiviCRM</span><span class="notice-tag">Automatització</span><span class="notice-tag">ONG</span><span class="notice-tag">CiviRules</span></div></div><nav class="editorial-card notice-toc" aria-label="En aquesta guia"><p class="notice-toc__title">En aquesta guia</p><ol><li><a href="#abans-dautomatitzar-defineix-el-proces">Abans d&#x27;automatitzar: defineix el procés</a></li><li><a href="#1-benvinguda-a-noves-persones-socies-donants-o-voluntaries">1. Benvinguda a noves persones sòcies, donants o voluntàries</a></li><li><a href="#2-renovacio-de-membresies-abans-que-caduquin">2. Renovació de membresies abans que caduquin</a></li><li><a href="#3-recuperacio-de-pagaments-recurrents-fallits">3. Recuperació de pagaments recurrents fallits</a></li><li><a href="#4-agraiment-i-seguiment-despres-duna-donacio">4. Agraïment i seguiment després d&#x27;una donació</a></li><li><a href="#5-tasques-internes-i-reactivacio-de-contactes">5. Tasques internes i reactivació de contactes</a></li><li><a href="#controls-que-necessita-tota-automatitzacio">Controls que necessita tota automatització</a></li><li><a href="#que-cal-mesurar">Què cal mesurar</a></li><li><a href="#comenca-amb-un-flux-petit">Comença amb un flux petit</a></li></ol></nav><div class="markdown-content"><h1>5 automatitzacions essencials de CiviCRM per estalviar feina a una ONG</h1>
+<p><img src="/notices/civicrm-automations.svg" alt="Un contacte avança per un flux de cinc automatitzacions a CiviCRM"/></p>
+<p>Cada alta, donació o renovació genera petites tasques: enviar una benvinguda, comprovar un pagament, avisar l&#x27;equip o actualitzar un grup. Quan aquestes accions depenen d&#x27;un full de càlcul o de la memòria d&#x27;una persona, arriben tard, es dupliquen o directament no es fan.</p>
+<p>CiviCRM permet automatitzar bona part d&#x27;aquesta feina mitjançant recordatoris programats, grups intel·ligents, plantilles, tasques periòdiques i integracions. L&#x27;objectiu no és enviar més missatges, sinó executar cada acció en el moment adequat, mantenir la traçabilitat i reservar el temps de l&#x27;equip per a les relacions que necessiten atenció humana.</p>
+<h2 id="abans-dautomatitzar-defineix-el-proces">Abans d&#x27;automatitzar: defineix el procés</h2>
+<p>Una automatització fiable comença fora de l&#x27;eina. Per a cada flux, respon cinc preguntes:</p>
+<ol>
+<li><strong>Disparador:</strong> quina dada o esdeveniment posa en marxa el procés?</li>
+<li><strong>Condicions:</strong> qui hi ha d&#x27;entrar i qui n&#x27;ha de quedar exclòs?</li>
+<li><strong>Acció:</strong> s&#x27;envia un missatge, es crea una activitat o s&#x27;actualitza un grup?</li>
+<li><strong>Sortida:</strong> quin canvi atura o completa el flux?</li>
+<li><strong>Responsable:</strong> qui revisa els errors i les excepcions?</li>
+</ol>
+<p>Comença per un procés freqüent, estable i fàcil de mesurar. Automatitzar un procediment confús només aconsegueix que els errors passin més de pressa.</p>
+<h2 id="1-benvinguda-a-noves-persones-socies-donants-o-voluntaries">1. Benvinguda a noves persones sòcies, donants o voluntàries</h2>
+<p>La primera comunicació confirma que el registre s&#x27;ha fet correctament i explica el pas següent. No convé enviar el mateix missatge a tothom: una persona sòcia, una donant puntual i una voluntària tenen expectatives diferents.</p>
+<p>Un flux senzill pot:</p>
+<ol>
+<li>Detectar una nova membresia, contribució o incorporació a un grup.</li>
+<li>Seleccionar la plantilla corresponent al tipus de relació.</li>
+<li>Enviar una confirmació immediata.</li>
+<li>Programar un segon missatge amb recursos útils uns dies després.</li>
+<li>Crear una activitat per a l&#x27;equip quan el contacte requereix seguiment personal.</li>
+</ol>
+<p>Inclou només una crida a l&#x27;acció principal: completar dades, conèixer els avantatges de la membresia o triar com participar. Registra l&#x27;enviament com a activitat perquè qualsevol membre de l&#x27;equip pugui entendre què ha rebut el contacte.</p>
+<h2 id="2-renovacio-de-membresies-abans-que-caduquin">2. Renovació de membresies abans que caduquin</h2>
+<p>Esperar que una membresia hagi vençut redueix les possibilitats de renovació. Els <a target="_blank" rel="noopener noreferrer" href="https://docs.civicrm.org/user/en/latest/email/scheduled-reminders/" node="[object Object]">recordatoris programats de CiviCRM</a> poden utilitzar la data de finalització i l&#x27;estat de la membresia per iniciar una seqüència.</p>
+<p>Per exemple:</p>
+<ol>
+<li>Primer avís 30 dies abans de la data de venciment.</li>
+<li>Recordatori breu 7 dies abans.</li>
+<li>Confirmació i agraïment quan es registra la renovació.</li>
+<li>Últim missatge després del venciment, amb un canal d&#x27;ajuda.</li>
+</ol>
+<p>El flux ha d&#x27;excloure les persones que ja hagin renovat i diferenciar les membresies amb renovació automàtica. Utilitza enllaços personalitzats quan correspongui i comprova que una modificació de la data de finalització retiri el contacte dels avisos següents.</p>
+<h2 id="3-recuperacio-de-pagaments-recurrents-fallits">3. Recuperació de pagaments recurrents fallits</h2>
+<p>Un cobrament fallit no sempre significa que la persona vulgui deixar de col·laborar. Pot ser degut a una targeta caducada, un saldo insuficient o una incidència temporal. Una resposta ràpida i respectuosa pot evitar una baixa involuntària.</p>
+<p>El circuit recomanat és:</p>
+<ol>
+<li>El processador de pagaments comunica la fallada a CiviCRM.</li>
+<li>L&#x27;aportació queda registrada amb el seu estat real, sense marcar-la manualment com a completada.</li>
+<li>S&#x27;envia un missatge clar amb una via segura per actualitzar el mètode de pagament.</li>
+<li>Si la incidència continua, es crea una tasca per a revisió humana.</li>
+<li>Quan el pagament es recupera, es tanca el seguiment i s&#x27;aturen els avisos.</li>
+</ol>
+<p>No incloguis dades bancàries sensibles als correus ni generis reintents sense conèixer el comportament del processador. La capacitat de gestionar recurrències depèn de la passarel·la i de la seva integració amb CiviCRM, de manera que aquest flux s&#x27;ha de provar de principi a fi.</p>
+<h2 id="4-agraiment-i-seguiment-despres-duna-donacio">4. Agraïment i seguiment després d&#x27;una donació</h2>
+<p>El rebut confirma una transacció; l&#x27;agraïment construeix una relació. A més de la confirmació immediata, pots crear un seguiment adaptat al context:</p>
+<ol>
+<li>Agraïment amb l&#x27;import, la campanya i la destinació de l&#x27;aportació.</li>
+<li>Missatge posterior que expliqui l&#x27;impacte aconseguit.</li>
+<li>Avís intern per a aportacions que requereixen atenció personal.</li>
+<li>Segmentació de donants recurrents, recuperats o de primera vegada.</li>
+</ol>
+<p>Evita convertir cada donació en una cadena comercial. Defineix límits de freqüència i coordina el flux amb el calendari general de comunicacions. Per a enviaments massius, CiviMail permet gestionar baixes i rebots; consulta aquests indicadors per no insistir en adreces no vàlides.</p>
+<h2 id="5-tasques-internes-i-reactivacio-de-contactes">5. Tasques internes i reactivació de contactes</h2>
+<p>No tota automatització ha d&#x27;enviar un correu. Algunes de les més útils creen feina ordenada per a l&#x27;equip:</p>
+<ol>
+<li>Assignar una trucada quan una aportació supera un llindar acordat.</li>
+<li>Avisar d&#x27;una activitat pendent o d&#x27;un document que caduca.</li>
+<li>Incorporar a un grup intel·ligent les persones que no han participat durant un període.</li>
+<li>Crear una tasca de revisió quan falten dades imprescindibles.</li>
+<li>Retirar d&#x27;una campanya qui ja hi ha respost.</li>
+</ol>
+<p>Els recordatoris programats cobreixen molts escenaris basats en dates, activitats, contribucions i membresies. Per a regles del tipus <strong>disparador + condicions + accions</strong>, l&#x27;extensió <a target="_blank" rel="noopener noreferrer" href="https://docs.civicrm.org/civirules/en/latest/" node="[object Object]">CiviRules</a> ofereix fluxos més avançats. Les necessitats que depenguin de sistemes externs poden requerir l&#x27;API o una integració específica.</p>
+<h2 id="controls-que-necessita-tota-automatitzacio">Controls que necessita tota automatització</h2>
+<p>Abans d&#x27;activar un flux per a tota la base de dades:</p>
+<ol>
+<li><strong>Prova&#x27;l amb contactes interns.</strong> Comprova el contingut, els enllaços, les dates i els remitents.</li>
+<li><strong>Respecta els consentiments i les preferències.</strong> Diferencia les comunicacions operatives de les promocionals.</li>
+<li><strong>Evita duplicats.</strong> Una mateixa persona no ha d&#x27;entrar-hi dues vegades per registres o condicions superposades.</li>
+<li><strong>Defineix una condició de sortida.</strong> Una renovació o un pagament recuperat ha d&#x27;aturar els avisos pendents.</li>
+<li><strong>Conserva la traçabilitat.</strong> Registra missatges, activitats i canvis rellevants.</li>
+<li><strong>Configura les tasques programades.</strong> Els recordatoris i les cues depenen que els <a target="_blank" rel="noopener noreferrer" href="https://docs.civicrm.org/user/en/latest/initial-set-up/scheduled-jobs/" node="[object Object]">treballs programats i cron</a> funcionin amb la freqüència adequada.</li>
+<li><strong>Assigna un responsable.</strong> Tota automatització necessita supervisió, encara que funcioni correctament.</li>
+</ol>
+<h2 id="que-cal-mesurar">Què cal mesurar</h2>
+<p>No mesuris únicament quants missatges s&#x27;envien. Relaciona cada flux amb un resultat:</p>
+<table><thead><tr><th>Automatització</th><th>Indicador principal</th></tr></thead><tbody><tr><td>Benvinguda</td><td>Dades completades o primera participació</td></tr><tr><td>Renovació</td><td>Percentatge de membresies renovades</td></tr><tr><td>Pagament fallit</td><td>Aportacions recurrents recuperades</td></tr><tr><td>Agraïment</td><td>Retenció i resposta de donants</td></tr><tr><td>Seguiment intern</td><td>Tasques resoltes dins del termini</td></tr></tbody></table>
+<p>Revisa també els rebots, les baixes, les excepcions i el temps manual estalviat. Si l&#x27;equip necessita corregir constantment el resultat, el flux encara no està ben dissenyat.</p>
+<h2 id="comenca-amb-un-flux-petit">Comença amb un flux petit</h2>
+<p>No cal automatitzar tot CiviCRM alhora. Tria una tasca repetitiva, documenta&#x27;n l&#x27;estat actual, crea una versió senzilla i executa-la primer amb un grup controlat. Quan les dades i les condicions siguin fiables, amplia&#x27;n l&#x27;abast.</p>
+<p>A <strong>SmallPush</strong> dissenyem i implementem automatitzacions de CiviCRM adaptades als processos reals d&#x27;ONG i organitzacions. Si el teu equip dedica massa temps a avisos, renovacions o seguiments manuals, <a href="/#contact" node="[object Object]" data-discover="true">parlem-ne</a>.</p></div><div class="inverse-panel editorial-callout notice-cta"><div><h2>Necessites implantar això a la teva entitat?</h2><p class="editorial-lead">A SmallPush t&#x27;ajudem a configurar el teu CiviCRM, passarel·les de pagament i models fiscals. Demana una sessió de diagnòstic gratuïta de 30 minuts.</p></div><a class="editorial-button editorial-button--light" href="/ca?origen=%2Fnews%2Fcivicrm-essential-automations#contact" data-discover="true">Demanar diagnòstic gratuït<span aria-hidden="true">→</span></a></div><section class="notice-related" aria-labelledby="related-guides-title"><h2 id="related-guides-title" class="editorial-heading">Guies relacionades</h2><div class="editorial-grid editorial-grid--three"><a class="editorial-card notice-related__card" href="/ca/news/civicrm-ley-mecenazgo-ticket-medio" data-discover="true"><time dateTime="2026-09-30">2026-09-30</time><h3>Deducció del 80% en Mecenatge: Com Multiplicar el Tiquet Mitjà amb CiviCRM</h3></a><a class="editorial-card notice-related__card" href="/ca/news/civicrm-vs-salesforce-ong" data-discover="true"><time dateTime="2026-08-30">2026-08-30</time><h3>CiviCRM vs Salesforce Nonprofit Cloud: Comparativa de Costos i Sobirania per a ONGs</h3></a><a class="editorial-card notice-related__card" href="/ca/news/civicrm-modelo-182-guia-fiscal" data-discover="true"><time dateTime="2026-08-15">2026-08-15</time><h3>Guia del Model 182 a CiviCRM: Donacions i Hisenda sense Errors</h3></a></div></section></article></div></div></div></main><footer class="site-footer"><div class="page-wrap site-footer__inner"><div class="site-footer__links"><a href="/ca/donor-funnel" data-discover="true">Embut de donants</a><a href="/ca/event-funnel" data-discover="true">Esdeveniments i Pagaments</a><a href="/ca/fundaciones-barcelona" data-discover="true">Fundacions Barcelona</a><a href="/ca/news" data-discover="true">Guies</a><a href="https://github.com/smallPush" target="_blank" rel="noopener noreferrer">GitHub</a><a href="mailto:info@smallpush.org">info@smallpush.org</a></div><div class="site-footer__links site-footer__links--legal"><a href="/ca/privacidad" data-discover="true">Privacitat</a><a href="/ca/cookies" data-discover="true">Cookies</a><button type="button" class="footer-link-btn">Configurar cookies</button></div><div class="site-footer__rule" aria-hidden="true"></div><p class="site-footer__meta mb-2">Barcelona · Consultoria CiviCRM per a ONG i fundacions a tot Espanya</p><p class="site-footer__meta mb-0">© <!-- -->2026<!-- --> SMALLPUSH. <!-- -->Tots els drets reservats.</p></div></footer></div></div>
+</body>
+
+</html>

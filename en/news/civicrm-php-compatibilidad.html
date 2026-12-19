@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <script>
+    try {
+      if (localStorage.getItem('app-theme') === 'dark') {
+        document.documentElement.dataset.theme = 'dark';
+      }
+    } catch {
+      // Keep the default theme when browser storage is unavailable.
+    }
+  </script>
+  
+  <link rel="icon" type="image/svg+xml" href="/logo-alt.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- SEO Tags -->
+  <title>PHP2Shell and CiviCRM: PHP Security Updates | SmallPush</title>
+  <meta name="description" content="What PHP2Shell means for CiviCRM: the two PHP CVEs, first fixed versions, hosting checks and steps to protect nonprofit data and donation workflows." />
+  <meta name="keywords" content="PHP2Shell, CiviCRM security, PHP RCE, CVE-2026-109618, CVE-2026-109619, PHP security update, nonprofit hosting" />
+  <meta name="author" content="Ruben" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://smallpush.org/en/news/civicrm-php-compatibilidad" />
+  <link rel="alternate" hreflang="es" href="https://smallpush.org/news/civicrm-php-compatibilidad" />
+  <link rel="alternate" hreflang="ca" href="https://smallpush.org/ca/news/civicrm-php-compatibilidad" />
+  <link rel="alternate" hreflang="en" href="https://smallpush.org/en/news/civicrm-php-compatibilidad" />
+  <link rel="alternate" hreflang="x-default" href="https://smallpush.org/news/civicrm-php-compatibilidad" />
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:url" content="https://smallpush.org/en/news/civicrm-php-compatibilidad" />
+  <meta property="og:title" content="PHP2Shell and CiviCRM: PHP Security Updates | SmallPush" />
+  <meta property="og:description" content="What PHP2Shell means for CiviCRM: the two PHP CVEs, first fixed versions, hosting checks and steps to protect nonprofit data and donation workflows." />
+  <meta property="og:image" content="https://smallpush.org/logo.png" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:url" content="https://smallpush.org/en/news/civicrm-php-compatibilidad" />
+  <meta name="twitter:title" content="PHP2Shell and CiviCRM: PHP Security Updates | SmallPush" />
+  <meta name="twitter:description" content="What PHP2Shell means for CiviCRM: the two PHP CVEs, first fixed versions, hosting checks and steps to protect nonprofit data and donation workflows." />
+  <meta name="twitter:image" content="https://smallpush.org/logo.png" />
+
+  <!-- Schema.org Markup -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "SmallPush",
+    "url": "https://smallpush.org",
+    "logo": "https://smallpush.org/logo.png",
+    "image": "https://smallpush.org/logo.png",
+    "description": "Expertos en implementación rápida de CiviCRM, Drupal, pasarelas de pago e Inteligencia Artificial para ONGs y partidos políticos.",
+    "founder": {
+      "@type": "Person",
+      "name": "Rubén"
+    },
+    "areaServed": ["Barcelona", "España"],
+    "sameAs": ["https://github.com/smallPush"],
+    "email": "info@smallpush.org",
+    "knowsAbout": [
+      "CiviCRM",
+      "Drupal",
+      "Payment Gateways Integration",
+      "Redsys",
+      "Bizum",
+      "SEPA Direct Debit",
+      "Modelo 182 AEAT",
+      "Stripe",
+      "Digital Marketing for NGOs",
+      "Artificial Intelligence",
+      "LangChain"
+    ]
+  }
+  </script>
+  <script type="module" crossorigin src="/assets/index-CzM1FvRf.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-CncPAMC4.css">
+
+  <script id="article-jsonld" type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "PHP2Shell and CiviCRM: PHP Security Updates | SmallPush",
+  "description": "What PHP2Shell means for CiviCRM: the two PHP CVEs, first fixed versions, hosting checks and steps to protect nonprofit data and donation workflows.",
+  "image": "https://smallpush.org/logo.png",
+  "datePublished": "2026-10-27",
+  "inLanguage": "en",
+  "author": {
+    "@type": "Organization",
+    "name": "SmallPush",
+    "url": "https://smallpush.org"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "SmallPush",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://smallpush.org/logo.png"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://smallpush.org/en/news/civicrm-php-compatibilidad"
+  }
+}
+  </script>
+</head>
+
+<body>
+  <div id="root"><link rel="preload" as="image" href="/logo.svg"/><div class="app-shell"><a href="#main-content" class="skip-link">Skip to main content</a><header class="site-navbar"><nav class="site-navbar__inner" aria-label="Primary navigation"><a class="navbar-brand" href="/en" data-discover="true"><img src="/logo.svg" width="36" height="36" alt="SmallPush Logo"/><span class="fw-bold tracking-tight">SmallPush</span></a><button type="button" class="navbar-toggler" aria-controls="primary-nav" aria-expanded="false" aria-label="Toggle navigation menu"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button><div id="primary-nav" class="site-nav"><div class="site-nav__links"><a class="nav-menu-link" href="/en" data-discover="true">Home</a><a class="nav-menu-link" href="/en#services" data-discover="true">Services</a><a class="nav-menu-link" href="/en#quote" data-discover="true">Packages</a><a class="nav-menu-link" href="/en/fundaciones-barcelona" data-discover="true">Foundations</a><a class="nav-menu-link nav-menu-link-active" href="/en/news" data-discover="true">Guides</a><a class="nav-menu-link" href="/en#contact" data-discover="true">Contact</a></div><div class="nav-utilities-wrapper"><button type="button" class="theme-toggle" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a6.8 6.8 0 0 0 11 11z"></path></svg></button><div class="language-selector" role="group" aria-label="Language selector"><button type="button" lang="en" aria-label="English" aria-pressed="true">EN</button><button type="button" lang="es" aria-label="Español" aria-pressed="false">ES</button><button type="button" lang="ca" aria-label="Català" aria-pressed="false">CA</button></div></div></div></nav></header><main id="main-content" tabindex="-1" class="app-main"><div class="page-wrap editorial-page news-page--article"><div id="notices"><div class="notice-back"><a class="editorial-button editorial-button--text" href="/en/news" data-discover="true"><span aria-hidden="true">←</span>Back to guides</a><p>Technical guide</p></div><div><article class="notice-article"><div class="notice-meta"><time dateTime="2026-10-27">2026-10-27</time><span class="notice-reading-time">6 min read</span><div class="notice-tags"><span class="notice-tag">CiviCRM</span><span class="notice-tag">PHP</span><span class="notice-tag">PHP2Shell</span><span class="notice-tag">Security</span><span class="notice-tag">Hosting</span></div></div><nav class="editorial-card notice-toc" aria-label="In this guide"><p class="notice-toc__title">In this guide</p><ol><li><a href="#what-is-php2shell">What is PHP2Shell?</a></li><li><a href="#how-could-php2shell-affect-civicrm">How could PHP2Shell affect CiviCRM?</a></li><li><a href="#php-versions-fixed-for-php2shell">PHP versions fixed for PHP2Shell</a></li><li><a href="#what-to-do-for-a-civicrm-installation">What to do for a CiviCRM installation</a></li><li><a href="#which-measures-do-not-replace-updating-php">Which measures do not replace updating PHP?</a></li><li><a href="#php2shell-and-civicrm-frequently-asked-questions">PHP2Shell and CiviCRM: frequently asked questions</a></li><li><a href="#turn-the-advisory-into-verifiable-action">Turn the advisory into verifiable action</a></li></ol></nav><div class="markdown-content"><h1>PHP2Shell and CiviCRM: what to update after the PHP security advisory</h1>
+<p><strong>If your organisation uses CiviCRM, ask your host to confirm that PHP2Shell fixes are installed in the PHP runtime serving your website. Updating CiviCRM or the CMS alone does not replace that work.</strong> Verify the actual environment, apply the fix and check that membership and donation workflows still work.</p>
+<p>On 21 October 2026, PHP released updates addressing two critical vulnerabilities. The <a target="_blank" rel="noopener noreferrer" href="https://www.wiz.io/blog/php2shell-php-rce" node="[object Object]">Wiz PHP2Shell report</a> describes unauthenticated remote code execution and memory disclosure in demonstrated scenarios. Nonprofits managing personal information and contributions in CiviCRM should urgently review their servers.</p>
+<p><em>By SmallPush · Reviewed on 27 October 2026. Updated to address PHP2Shell specifically.</em></p>
+<h2 id="what-is-php2shell">What is PHP2Shell?</h2>
+<p>PHP2Shell groups memory-safety flaws in the PHP engine. The official advisories identify two issues:</p>
+<ul>
+<li><strong><a target="_blank" rel="noopener noreferrer" href="https://github.com/php/php-src/security/advisories/GHSA-w8hw-w9fx-j79w" node="[object Object]">CVE-2026-109618</a>:</strong> out-of-memory error handling can leave internal structures in an invalid state.</li>
+<li><strong><a target="_blank" rel="noopener noreferrer" href="https://github.com/php/php-src/security/advisories/GHSA-6wmf-4rv5-p3rp" node="[object Object]">CVE-2026-109619</a>:</strong> a process can retain references to memory already freed after an earlier request.</li>
+</ul>
+<p>Under particular conditions, these flaws allow code execution with the PHP worker&#x27;s permissions. That does not automatically mean system administrator access, but it can expose resources that the worker is authorised to use.</p>
+<h2 id="how-could-php2shell-affect-civicrm">How could PHP2Shell affect CiviCRM?</h2>
+<p>CiviCRM depends on PHP, whether integrated with a CMS or running Standalone. <strong>The operational conclusion is to review the PHP runtimes hosting CiviCRM too.</strong> This is an inference from that dependency, not a claim that a CiviCRM-specific exploit has been demonstrated.</p>
+<p>Wiz presents demonstrations against WordPress, Drupal and Joomla. Those examples do not establish that every CiviCRM deployment is exploitable: PHP version, configuration, execution mode and reachable code matter. Nor do they establish safety for installations using another CMS or no CMS.</p>
+<p>The <a target="_blank" rel="noopener noreferrer" href="https://thephp.foundation/blog/2026/10/21/todays-php-security-release-and-how-were-strengthening-php-security/" node="[object Object]">PHP Foundation explains the technical scope</a>, including Apache <code node="[object Object]">mod_php</code> and PHP-FPM scenarios. Using PHP-FPM alone does not rule out exposure.</p>
+<h3>Which nonprofit resources should you review?</h3>
+<p>For a CiviCRM deployment, check what the web server account can read or modify:</p>
+<ul>
+<li>Database configuration and credentials.</li>
+<li>Personal information about members, donors, volunteers and participants.</li>
+<li>Email service credentials, API keys and integration secrets.</li>
+<li>Attachments and documents accessible to the application.</li>
+</ul>
+<p>These are possible consequences depending on permissions and architecture, not evidence of a breach. Where intrusion indicators exist, accompany patching with investigation and action on credentials that may have been exposed.</p>
+<h2 id="php-versions-fixed-for-php2shell">PHP versions fixed for PHP2Shell</h2>
+<p>PHP&#x27;s advisories identify these <strong>first fixed versions in maintained branches</strong>:</p>
+<table><thead><tr><th>Branch</th><th>First fixed version</th></tr></thead><tbody><tr><td>PHP 8.2</td><td>8.2.35</td></tr><tr><td>PHP 8.3</td><td>8.3.36</td></tr><tr><td>PHP 8.4</td><td>8.4.27</td></tr><tr><td>PHP 8.5</td><td>8.5.12</td></tr></tbody></table>
+<p>Source: <a target="_blank" rel="noopener noreferrer" href="https://www.php.net/archive/2026.php#2026-10-21-5" node="[object Object]">official PHP security announcements of 21 October</a>. Install your branch&#x27;s current security update or a later compatible release. These numbers are initial reference points, not a recommendation to stay on those patch levels indefinitely.</p>
+<p>A distribution or hosting provider may backport the fix without adopting exactly these version numbers. Ask for its advisory and the complete package revision confirming fixes for both CVEs. The output of <code node="[object Object]">php -v</code> alone cannot establish the security status of a package with distribution backports.</p>
+<h3>Additional 23 October advisory: session upload progress</h3>
+<p>PHP subsequently published <a target="_blank" rel="noopener noreferrer" href="https://www.php.net/archive/2026.php#2026-10-23-1" node="[object Object]">guidance about <code node="[object Object]">session.upload_progress.enabled</code></a> concerning an additional vector under an unusual combination of configuration and application code. It recommends disabling the feature until the next regular bugfix release; applications that never change their session serializer at runtime may keep it enabled.</p>
+<p>Ask your administrator to review and apply that guidance as appropriate. Installing one of the four releases above does not replace checking subsequent recommendations.</p>
+<h2 id="what-to-do-for-a-civicrm-installation">What to do for a CiviCRM installation</h2>
+<h3>1. Identify the PHP runtime serving web requests</h3>
+<p>Request an inventory covering each site, server, container and PHP-FPM pool. Record the version, package source and execution mode. Check cron and persistent PHP processes separately.</p>
+<p>In a terminal, <code node="[object Object]">php -v</code> identifies <strong>PHP CLI</strong>. It does not establish which runtime serves web forms or whether running workers have loaded an update. Avoid publishing a diagnostic page exposing server details.</p>
+<h3>2. Patch and replace running workers</h3>
+<p>Coordinate updates across affected environments with your host, then restart or replace the relevant services and processes. For containers, verify deployed images and active replicas: changing an image reference does not update containers that are already running.</p>
+<p>Where possible, apply the fix within your compatible branch first. If a branch migration is necessary, check the <a target="_blank" rel="noopener noreferrer" href="https://docs.civicrm.org/installation/en/latest/requirements/" node="[object Object]">official CiviCRM requirements</a> alongside CMS and extension requirements. Prepare a restorable backup and rehearse the operation without unnecessarily delaying remediation of an exposed service.</p>
+<h3>3. Validate your organisation&#x27;s workflows</h3>
+<p>Check login, registrations and renewals, public forms, attachments, email and scheduled jobs. For donations, use the gateway&#x27;s test mode and verify both the payment result and its CRM record. Our <a href="/news/civicrm-payment-methods" node="[object Object]" data-discover="true">CiviCRM payment methods guide</a> helps identify integrations to include.</p>
+<p>Retain the installed package revision, provider advisory, change date and validation results. If the host manages the server, request written confirmation.</p>
+<h3>4. Investigate unusual activity</h3>
+<p>The <a target="_blank" rel="noopener noreferrer" href="https://www.php2shell.com/#upgrade-php" node="[object Object]">PHP2Shell response guide</a> lists signals such as memory errors, repeated HTTP 500 responses, unexpected worker restarts and abnormal session cookies. They can guide investigation; individually they do not prove exploitation, and their absence does not prove that none occurred.</p>
+<p>Preserve logs and coordinate incident response before cleaning or reinstalling where relevant signals exist. A patch addresses the corrected exposure but cannot undo an earlier intrusion.</p>
+<h2 id="which-measures-do-not-replace-updating-php">Which measures do not replace updating PHP?</h2>
+<p>A WAF, CDN or hosting rule may reduce particular attack paths. Do not treat it as a complete fix. Read the <a target="_blank" rel="noopener noreferrer" href="https://github.com/php/php-src/security/advisories/GHSA-w8hw-w9fx-j79w" node="[object Object]">limitations of official mitigations</a> before changing server parameters.</p>
+<p>Changing passwords, hiding the PHP version or updating only Drupal, WordPress or CiviCRM is insufficient. Avoid copying memory settings without assessing their effect on resource use and availability.</p>
+<h2 id="php2shell-and-civicrm-frequently-asked-questions">PHP2Shell and CiviCRM: frequently asked questions</h2>
+<h3>Does a recent CiviCRM version protect me?</h3>
+<p>It does not by itself establish that PHP is patched. Check both layers and request evidence for the package actually running the site.</p>
+<h3>Must I migrate directly to PHP 8.5?</h3>
+<p>Not necessarily. Fixes exist for several branches. Prioritise a patched, compatible revision and plan a branch migration separately.</p>
+<h3>Is a CRM behind an application login outside the risk?</h3>
+<p>Do not assume so. Some paths run before application code. Review what actually reaches PHP, including public forms and integrations.</p>
+<h3>What should I ask my host?</h3>
+<p>Confirmation that <strong>CVE-2026-109618 and CVE-2026-109619</strong> are fixed, the package running the web service, worker restarts and review of the 23 October advisory. Include these criteria in your <a href="/news/civicrm-hosting-comparison" node="[object Object]" data-discover="true">CiviCRM hosting maintenance</a>.</p>
+<h2 id="turn-the-advisory-into-verifiable-action">Turn the advisory into verifiable action</h2>
+<p>For a nonprofit, an effective response identifies who maintains PHP, which environments are patched and which checks confirm continued operations. Cover both the CRM and the infrastructure running it.</p>
+<p>At <strong>SmallPush</strong>, we help review CiviCRM environments and coordinate updates with hosting providers. To organise that review, <a href="/#contact" node="[object Object]" data-discover="true">tell us how your installation is deployed</a>.</p></div><div class="inverse-panel editorial-callout notice-cta"><div><h2>Need help implementing this in your organization?</h2><p class="editorial-lead">At SmallPush, we help configure CiviCRM, payment gateways, and tax workflows. Request a free 30-minute consultation.</p></div><a class="editorial-button editorial-button--light" href="/en?origen=%2Fnews%2Fcivicrm-php-compatibilidad#contact" data-discover="true">Request Free Consultation<span aria-hidden="true">→</span></a></div><section class="notice-related" aria-labelledby="related-guides-title"><h2 id="related-guides-title" class="editorial-heading">Related guides</h2><div class="editorial-grid editorial-grid--three"><a class="editorial-card notice-related__card" href="/en/news/civicrm-hosting-comparison" data-discover="true"><time dateTime="2026-02-25">2026-02-25</time><h3>Hosting CiviCRM: Google Cloud vs AWS</h3></a><a class="editorial-card notice-related__card" href="/en/news/civicrm-ley-mecenazgo-ticket-medio" data-discover="true"><time dateTime="2026-09-30">2026-09-30</time><h3>The 80% Tax Deduction Pitch: Boost Average Donations with CiviCRM</h3></a><a class="editorial-card notice-related__card" href="/en/news/civicrm-vs-salesforce-ong" data-discover="true"><time dateTime="2026-08-30">2026-08-30</time><h3>CiviCRM vs Salesforce Nonprofit Cloud: Cost &amp; Data Sovereignty Breakdown</h3></a></div></section></article></div></div></div></main><footer class="site-footer"><div class="page-wrap site-footer__inner"><div class="site-footer__links"><a href="/en/donor-funnel" data-discover="true">Donor Funnel</a><a href="/en/event-funnel" data-discover="true">Events &amp; Payments</a><a href="/en/fundaciones-barcelona" data-discover="true">Foundations Barcelona</a><a href="/en/news" data-discover="true">Guides</a><a href="https://github.com/smallPush" target="_blank" rel="noopener noreferrer">GitHub</a><a href="mailto:info@smallpush.org">info@smallpush.org</a></div><div class="site-footer__links site-footer__links--legal"><a href="/en/privacidad" data-discover="true">Privacy</a><a href="/en/cookies" data-discover="true">Cookies</a><button type="button" class="footer-link-btn">Cookie settings</button></div><div class="site-footer__rule" aria-hidden="true"></div><p class="site-footer__meta mb-2">Barcelona · CiviCRM consulting for nonprofits and foundations across Spain</p><p class="site-footer__meta mb-0">© <!-- -->2026<!-- --> SMALLPUSH. <!-- -->All rights reserved.</p></div></footer></div></div>
+</body>
+
+</html>

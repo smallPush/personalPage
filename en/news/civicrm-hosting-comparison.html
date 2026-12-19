@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <script>
+    try {
+      if (localStorage.getItem('app-theme') === 'dark') {
+        document.documentElement.dataset.theme = 'dark';
+      }
+    } catch {
+      // Keep the default theme when browser storage is unavailable.
+    }
+  </script>
+  
+  <link rel="icon" type="image/svg+xml" href="/logo-alt.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- SEO Tags -->
+  <title>Hosting CiviCRM: Google Cloud vs AWS - SmallPush</title>
+  <meta name="description" content="A detailed comparison between Google Cloud Platform and Amazon Web Services for hosting CiviCRM. Learn which cloud provider is best for your organization." />
+  <meta name="keywords" content="CiviCRM, hosting, GCP, AWS, cloud, CRM, non-profit, comparison" />
+  <meta name="author" content="Ruben" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://smallpush.org/en/news/civicrm-hosting-comparison" />
+  <link rel="alternate" hreflang="es" href="https://smallpush.org/news/civicrm-hosting-comparison" />
+  <link rel="alternate" hreflang="ca" href="https://smallpush.org/ca/news/civicrm-hosting-comparison" />
+  <link rel="alternate" hreflang="en" href="https://smallpush.org/en/news/civicrm-hosting-comparison" />
+  <link rel="alternate" hreflang="x-default" href="https://smallpush.org/news/civicrm-hosting-comparison" />
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:url" content="https://smallpush.org/en/news/civicrm-hosting-comparison" />
+  <meta property="og:title" content="Hosting CiviCRM: Google Cloud vs AWS - SmallPush" />
+  <meta property="og:description" content="A detailed comparison between Google Cloud Platform and Amazon Web Services for hosting CiviCRM. Learn which cloud provider is best for your organization." />
+  <meta property="og:image" content="https://smallpush.org/logo.png" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:url" content="https://smallpush.org/en/news/civicrm-hosting-comparison" />
+  <meta name="twitter:title" content="Hosting CiviCRM: Google Cloud vs AWS - SmallPush" />
+  <meta name="twitter:description" content="A detailed comparison between Google Cloud Platform and Amazon Web Services for hosting CiviCRM. Learn which cloud provider is best for your organization." />
+  <meta name="twitter:image" content="https://smallpush.org/logo.png" />
+
+  <!-- Schema.org Markup -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "SmallPush",
+    "url": "https://smallpush.org",
+    "logo": "https://smallpush.org/logo.png",
+    "image": "https://smallpush.org/logo.png",
+    "description": "Expertos en implementación rápida de CiviCRM, Drupal, pasarelas de pago e Inteligencia Artificial para ONGs y partidos políticos.",
+    "founder": {
+      "@type": "Person",
+      "name": "Rubén"
+    },
+    "areaServed": ["Barcelona", "España"],
+    "sameAs": ["https://github.com/smallPush"],
+    "email": "info@smallpush.org",
+    "knowsAbout": [
+      "CiviCRM",
+      "Drupal",
+      "Payment Gateways Integration",
+      "Redsys",
+      "Bizum",
+      "SEPA Direct Debit",
+      "Modelo 182 AEAT",
+      "Stripe",
+      "Digital Marketing for NGOs",
+      "Artificial Intelligence",
+      "LangChain"
+    ]
+  }
+  </script>
+  <script type="module" crossorigin src="/assets/index-CzM1FvRf.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-CncPAMC4.css">
+
+  <script id="article-jsonld" type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Hosting CiviCRM: Google Cloud vs AWS - SmallPush",
+  "description": "A detailed comparison between Google Cloud Platform and Amazon Web Services for hosting CiviCRM. Learn which cloud provider is best for your organization.",
+  "image": "https://smallpush.org/logo.png",
+  "datePublished": "2026-02-25",
+  "inLanguage": "en",
+  "author": {
+    "@type": "Organization",
+    "name": "SmallPush",
+    "url": "https://smallpush.org"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "SmallPush",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://smallpush.org/logo.png"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://smallpush.org/en/news/civicrm-hosting-comparison"
+  }
+}
+  </script>
+</head>
+
+<body>
+  <div id="root"><link rel="preload" as="image" href="/logo.svg"/><div class="app-shell"><a href="#main-content" class="skip-link">Skip to main content</a><header class="site-navbar"><nav class="site-navbar__inner" aria-label="Primary navigation"><a class="navbar-brand" href="/en" data-discover="true"><img src="/logo.svg" width="36" height="36" alt="SmallPush Logo"/><span class="fw-bold tracking-tight">SmallPush</span></a><button type="button" class="navbar-toggler" aria-controls="primary-nav" aria-expanded="false" aria-label="Toggle navigation menu"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button><div id="primary-nav" class="site-nav"><div class="site-nav__links"><a class="nav-menu-link" href="/en" data-discover="true">Home</a><a class="nav-menu-link" href="/en#services" data-discover="true">Services</a><a class="nav-menu-link" href="/en#quote" data-discover="true">Packages</a><a class="nav-menu-link" href="/en/fundaciones-barcelona" data-discover="true">Foundations</a><a class="nav-menu-link nav-menu-link-active" href="/en/news" data-discover="true">Guides</a><a class="nav-menu-link" href="/en#contact" data-discover="true">Contact</a></div><div class="nav-utilities-wrapper"><button type="button" class="theme-toggle" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a6.8 6.8 0 0 0 11 11z"></path></svg></button><div class="language-selector" role="group" aria-label="Language selector"><button type="button" lang="en" aria-label="English" aria-pressed="true">EN</button><button type="button" lang="es" aria-label="Español" aria-pressed="false">ES</button><button type="button" lang="ca" aria-label="Català" aria-pressed="false">CA</button></div></div></div></nav></header><main id="main-content" tabindex="-1" class="app-main"><div class="page-wrap editorial-page news-page--article"><div id="notices"><div class="notice-back"><a class="editorial-button editorial-button--text" href="/en/news" data-discover="true"><span aria-hidden="true">←</span>Back to guides</a><p>Technical guide</p></div><div><article class="notice-article"><div class="notice-meta"><time dateTime="2026-02-25">2026-02-25</time><span class="notice-reading-time">3 min read</span><div class="notice-tags"><span class="notice-tag">CiviCRM</span><span class="notice-tag">Hosting</span><span class="notice-tag">GCP</span><span class="notice-tag">AWS</span><span class="notice-tag">Cloud</span></div></div><nav class="editorial-card notice-toc" aria-label="In this guide"><p class="notice-toc__title">In this guide</p><ol><li><a href="#managed-databases-cloud-sql-vs-rds">Managed Databases: Cloud SQL vs. RDS</a></li><li><a href="#email-delivery-aws-ses-vs-gcp-third-party">Email Delivery: AWS SES vs. GCP (Third-party)</a></li><li><a href="#containerization-and-scalability">Containerization and Scalability</a></li><li><a href="#pricing-and-cost-optimization">Pricing and Cost Optimization</a></li><li><a href="#conclusion">Conclusion</a></li></ol></nav><div class="markdown-content"><h1>Hosting CiviCRM: Google Cloud Platform (GCP) vs Amazon Web Services (AWS)</h1>
+<p>Choosing the right infrastructure for your CiviCRM instance is crucial for performance, reliability, and cost-effectiveness. Both Google Cloud Platform (GCP) and Amazon Web Services (AWS) offer world-class services, but they have subtle differences that can impact your CiviCRM deployment.</p>
+<h2 id="managed-databases-cloud-sql-vs-rds">Managed Databases: Cloud SQL vs. RDS</h2>
+<p>CiviCRM relies heavily on MySQL or MariaDB. Both providers offer excellent managed database services.</p>
+<ul>
+<li><strong>AWS RDS:</strong> Highly mature, offering specialized versions like <strong>Aurora</strong> which provides significant performance improvements for read-heavy CRM workloads.</li>
+<li><strong>GCP Cloud SQL:</strong> Extremely easy to set up and manage, with seamless integration with other Google services. Its performance is very consistent and often easier to scale vertically without downtime.</li>
+</ul>
+<h2 id="email-delivery-aws-ses-vs-gcp-third-party">Email Delivery: AWS SES vs. GCP (Third-party)</h2>
+<p>Email is the lifeblood of any CRM.</p>
+<ul>
+<li><strong>AWS SES (Simple Email Service):</strong> One of the most cost-effective and reliable ways to send bulk emails. It integrates natively with AWS-hosted CiviCRM instances, making it a favorite for organizations with large mailing lists.</li>
+<li><strong>GCP:</strong> Google doesn&#x27;t have a direct equivalent to SES for bulk marketing mail. You typically integrate with third-party providers like <strong>SendGrid</strong>, <strong>Mailgun</strong>, or use <strong>Google Workspace</strong> for transactional mail (though not recommended for bulk).</li>
+</ul>
+<h2 id="containerization-and-scalability">Containerization and Scalability</h2>
+<p>If you are looking at a modern, containerized deployment (using Docker):</p>
+<ul>
+<li><strong>GCP (GKE):</strong> Google Kubernetes Engine is widely considered the industry leader in managed Kubernetes. It&#x27;s fast, incredibly reliable, and offers &quot;Autopilot&quot; mode which reduces management overhead.</li>
+<li><strong>AWS (EKS/ECS):</strong> AWS offers more choices. <strong>EKS</strong> is their Kubernetes offering, while <strong>ECS</strong> (Elastic Container Service) is a simpler, AWS-proprietary alternative that is often easier for teams already familiar with the AWS ecosystem.</li>
+</ul>
+<h2 id="pricing-and-cost-optimization">Pricing and Cost Optimization</h2>
+<ul>
+<li><strong>AWS:</strong> Offers a vast array of pricing models, including <strong>Reserved Instances</strong> and <strong>Spot Instances</strong> which can lead to significant savings if managed correctly.</li>
+<li><strong>GCP:</strong> Simplifies this with <strong>Committed Use Discounts</strong> and <strong>Preemptible VMs</strong>. GCP&#x27;s billing is often praised for being more transparent and easier to understand.</li>
+</ul>
+<h2 id="conclusion">Conclusion</h2>
+<ul>
+<li><strong>Choose AWS if:</strong> You already use other AWS services, need the raw power and cost-efficiency of SES for massive email campaigns, or want to leverage Aurora RDS.</li>
+<li><strong>Choose GCP if:</strong> You prioritize ease of use, want the best-in-class Kubernetes experience (GKE), or prefer a more straightforward billing and console experience.</li>
+</ul>
+<p>At <strong>SmallPush</strong>, we have experience deploying and optimizing CiviCRM on both platforms. <a href="/#contact" node="[object Object]" data-discover="true">Contact us</a> to discuss which one is right for your organization!</p></div><div class="inverse-panel editorial-callout notice-cta"><div><h2>Need help implementing this in your organization?</h2><p class="editorial-lead">At SmallPush, we help configure CiviCRM, payment gateways, and tax workflows. Request a free 30-minute consultation.</p></div><a class="editorial-button editorial-button--light" href="/en?origen=%2Fnews%2Fcivicrm-hosting-comparison#contact" data-discover="true">Request Free Consultation<span aria-hidden="true">→</span></a></div><section class="notice-related" aria-labelledby="related-guides-title"><h2 id="related-guides-title" class="editorial-heading">Related guides</h2><div class="editorial-grid editorial-grid--three"><a class="editorial-card notice-related__card" href="/en/news/civicrm-php-compatibilidad" data-discover="true"><time dateTime="2026-10-27">2026-10-27</time><h3>PHP2Shell and CiviCRM: PHP Security Updates</h3></a><a class="editorial-card notice-related__card" href="/en/news/civicrm-ley-mecenazgo-ticket-medio" data-discover="true"><time dateTime="2026-09-30">2026-09-30</time><h3>The 80% Tax Deduction Pitch: Boost Average Donations with CiviCRM</h3></a><a class="editorial-card notice-related__card" href="/en/news/civicrm-vs-salesforce-ong" data-discover="true"><time dateTime="2026-08-30">2026-08-30</time><h3>CiviCRM vs Salesforce Nonprofit Cloud: Cost &amp; Data Sovereignty Breakdown</h3></a></div></section></article></div></div></div></main><footer class="site-footer"><div class="page-wrap site-footer__inner"><div class="site-footer__links"><a href="/en/donor-funnel" data-discover="true">Donor Funnel</a><a href="/en/event-funnel" data-discover="true">Events &amp; Payments</a><a href="/en/fundaciones-barcelona" data-discover="true">Foundations Barcelona</a><a href="/en/news" data-discover="true">Guides</a><a href="https://github.com/smallPush" target="_blank" rel="noopener noreferrer">GitHub</a><a href="mailto:info@smallpush.org">info@smallpush.org</a></div><div class="site-footer__links site-footer__links--legal"><a href="/en/privacidad" data-discover="true">Privacy</a><a href="/en/cookies" data-discover="true">Cookies</a><button type="button" class="footer-link-btn">Cookie settings</button></div><div class="site-footer__rule" aria-hidden="true"></div><p class="site-footer__meta mb-2">Barcelona · CiviCRM consulting for nonprofits and foundations across Spain</p><p class="site-footer__meta mb-0">© <!-- -->2026<!-- --> SMALLPUSH. <!-- -->All rights reserved.</p></div></footer></div></div>
+</body>
+
+</html>
