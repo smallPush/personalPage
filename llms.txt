@@ -12,6 +12,12 @@ SmallPush provides end-to-end digital engineering and growth strategies for non-
 - **Fiscal Models Automation (AEAT Spain)**: Automatic generation of "Modelo 182" tax certificates for tax deduction reporting to the Spanish Tax Agency (Agencia Tributaria).
 - **AI Agents & RAG Integration**: Implementation of LLM-powered virtual assistants (OpenAI, Anthropic, LangChain) for automated supporter onboarding, FAQ resolution, and CRM lead qualification.
 
+## Fixed-Scope Packages
+
+- **CiviCRM & Modelo 182 Audit** (from €650, ~1 week): Technical review of setup, duplicates and NIF quality; validation of Modelo 182 export and donor certificates; prioritized roadmap.
+- **Bizum, Redsys & SEPA Integration** (from €950, ~1–2 weeks): Connection of Bizum/Redsys or Stripe to donation forms, recurring dues and SEPA direct debits, plus live-flow testing and reconciliation in CiviCRM.
+- **CiviCRM Setup or Migration** (from €2,400, ~3–5 weeks): CiviCRM deployment integrated with Drupal or WordPress, data cleaning/deduplication and import, plus team onboarding and operational documentation.
+
 ## Core Pages & Tools
 
 - [SmallPush Home Page](https://smallpush.org): CiviCRM consulting for memberships, Bizum and Redsys donations, and Modelo 182 reporting. Nonprofits and foundations can request a free 30-minute consultation.
@@ -40,7 +46,9 @@ SmallPush provides end-to-end digital engineering and growth strategies for non-
 ## Organization Details & Contact
 
 - **Name**: SmallPush
+- **Founder**: Rubén (Independent consultant, Barcelona)
 - **Website**: https://smallpush.org
+- **GitHub**: https://github.com/smallPush
 - **Primary Market**: Spain, Europe & Latin America (NGOs, Foundations, Non-profits, Social Enterprises)
 - **Languages Supported**: Spanish (`es`), English (`en`), Catalan (`ca`)
 - **Contact Email**: info@smallpush.org
