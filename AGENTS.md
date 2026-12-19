@@ -29,6 +29,7 @@
 - Keep `notices.js` IDs/filenames aligned with markdown filenames, or posts/sitemap routes will break.
   - Enforced by: Vitest · src/data/noticeFiles.test.js (base Markdown file for each notice)
 - Sitemap generator (`scripts/generate-sitemap.js`) builds clean URLs (`https://smallpush.org/...`) from `notices.js` IDs.
+  - Enforced by: Vitest · src/data/sitemap.test.js (published article URLs in public/sitemap.xml)
 
 ## Environment + Deploy Facts
 - Both contact forms submit to Formspree via `src/hooks/useContactSubmit.js`. Use the public form ID as `VITE_FORMSPREE_ID`. Configure delivery, validation, and spam protection in the Formspree dashboard.
