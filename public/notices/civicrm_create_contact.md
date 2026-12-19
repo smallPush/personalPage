@@ -1,6 +1,6 @@
 # How to Create a New Contact in CiviCRM
 
-![Essential guide to contact management in CiviCRM](/notices/civicrm-contact-management.png)
+![Essential guide to contact management in CiviCRM](/notices/civicrm-contact-management.webp)
 
 Contact management is the core of CiviCRM. Before recording donations, memberships, events or communications, you need a clean database where each person, organization or household is created correctly.
 

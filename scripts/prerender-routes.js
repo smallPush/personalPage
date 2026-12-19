@@ -198,7 +198,7 @@ try {
   const posts = Object.fromEntries(notices.map((notice) => [notice.id, readSpanishNotice(notice)]));
 
   for (const [route, meta] of Object.entries(staticRouteMeta)) {
-    const body = renderPage(route, route === '/news' ? posts : undefined);
+    const body = renderPage(route);
     writeRoute(route, generateHtmlForRoute(route, meta, body));
   }
 

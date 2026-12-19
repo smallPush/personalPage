@@ -123,7 +123,7 @@ describe('Notices Component', () => {
 
   it('renders a specific single notice when singleNoticeId is provided', async () => {
     await act(async () => {
-      renderNotices({ singleNoticeId: 'welcome' });
+      renderNotices({ singleNoticeId: 'civicrm-tuning' });
     });
 
     expect(screen.getByText('News Item')).toBeInTheDocument();

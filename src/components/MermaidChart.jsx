@@ -1,6 +1,4 @@
 import { useEffect, useRef, useState, useContext } from 'react';
-import mermaid from 'mermaid';
-import DOMPurify from 'dompurify';
 import { ThemeContext } from '../context/themeContextValue';
 
 const MermaidChart = ({ chart }) => {
@@ -18,6 +16,15 @@ const MermaidChart = ({ chart }) => {
 
     const renderChart = async () => {
       try {
+        const [mermaidModule, dompurifyModule] = await Promise.all([
+          import('mermaid'),
+          import('dompurify'),
+        ]);
+        if (!isMounted) return;
+
+        const mermaid = mermaidModule.default || mermaidModule;
+        const DOMPurify = dompurifyModule.default || dompurifyModule;
+
         const styles = getComputedStyle(container);
         const value = (token) => styles.getPropertyValue(token).trim();
         const paper = value('--site-paper');
@@ -92,4 +99,3 @@ const MermaidChart = ({ chart }) => {
 };
 
 export default MermaidChart;
-

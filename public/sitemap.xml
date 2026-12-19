@@ -128,13 +128,6 @@
   </url>
 
   <url>
-    <loc>https://smallpush.org/news/welcome</loc>
-    <lastmod>2026-12-19</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
     <loc>https://smallpush.org/news/civicrm-agents-architecture</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>

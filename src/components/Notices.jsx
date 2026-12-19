@@ -49,21 +49,18 @@ sortedNotices.forEach(notice => {
     });
 });
 
+function formatNoticeTitle(title = '') {
+    return title.replace(/\s*[-|]\s*SmallPush\s*$/i, '').trim();
+}
+
 // ----------------------------------------------
 
-const NoticeContent = ({ content, singleNoticeId }) => {
-    const lines = useMemo(() => content.split('\n'), [content]);
-    const isTruncated = !singleNoticeId && lines.length > 10;
-    const displayContent = useMemo(() => {
-        if (singleNoticeId) return content;
-        return isTruncated ? lines.slice(0, 10).join('\n') + '...' : content;
-    }, [content, singleNoticeId, lines, isTruncated]);
-
+const NoticeContent = ({ content }) => {
     return (
         <ReactMarkdown
             remarkPlugins={[remarkGfm]}
             components={{
-                h1: ({ children }) => singleNoticeId ? <h1>{children}</h1> : <h2>{children}</h2>,
+                h1: ({ children }) => <h1>{children}</h1>,
                 a: ({ ...props }) => {
                     const href = props.href || '';
                     const isInternal = href.startsWith('/') || href.startsWith('#');
@@ -84,7 +81,7 @@ const NoticeContent = ({ content, singleNoticeId }) => {
                     }
                     return <pre {...props}>{children}</pre>;
                 },
-                code: ({inline, className, children, ...props}) => {
+                code: ({ inline, className, children, ...props }) => {
                     const match = /language-(\w+)/.exec(className || '');
                     if (!inline && match && match[1] === 'mermaid') {
                         const code = String(children).replace(/\n$/, '');
@@ -94,7 +91,7 @@ const NoticeContent = ({ content, singleNoticeId }) => {
                 }
             }}
         >
-            {displayContent}
+            {content}
         </ReactMarkdown>
     );
 };
@@ -187,59 +184,51 @@ const Notices = ({ singleNoticeId, initialPosts }) => {
             keywords: getLocalizedField(currentNotice?.keywords) || t('notices.seoKeywords', 'news, updates, technology, smallpush'),
             type: singleNoticeId ? 'article' : 'website',
             url: globalThis.location?.href,
-            image: currentNotice?.image || '/logo.png' // Fallback to logo if no image
+            image: currentNotice?.image || '/logo.png'
         }
     );
 
     const [posts, setPosts] = useState(initialPosts || {});
 
     useEffect(() => {
+        if (!singleNoticeId) return;
+
         let ignore = false;
 
-        const loadPosts = async () => {
+        const loadPost = async () => {
             const lang = currentLang === 'es' ? 'es' : currentLang === 'ca' ? 'ca' : 'en';
+            const notice = displayNotices[0];
+            if (!notice) return;
 
-            const postPromises = displayNotices.map(async (notice) => {
-                try {
-                    const loaders = noticeLoadersMap.get(notice.id);
-                    if (loaders) {
-                        // Try localized version first, then fallback to English
-                        const loader = (lang !== 'en' ? loaders[lang] : undefined) || loaders.en;
-                        if (loader) {
-                            return { id: notice.id, content: await loader() };
+            try {
+                const loaders = noticeLoadersMap.get(notice.id);
+                if (loaders) {
+                    const loader = (lang !== 'en' ? loaders[lang] : undefined) || loaders.en;
+                    if (loader) {
+                        const content = await loader();
+                        if (!ignore) {
+                            setPosts((prev) => ({ ...prev, [notice.id]: content }));
                         }
-                    }
-
-                    if (import.meta.env.DEV) {
-                        console.error(`Failed to load notice: ${notice.filename}`);
-                    }
-                } catch (error) {
-                    if (import.meta.env.DEV) {
-                        console.error(`Error loading notice: ${notice.filename}`, error);
+                        return;
                     }
                 }
-                return { id: notice.id, content: null };
-            });
 
-            const results = await Promise.all(postPromises);
-
-            if (!ignore) {
-                const loadedPosts = {};
-                results.forEach(result => {
-                    if (result.content !== null) {
-                        loadedPosts[result.id] = result.content;
-                    }
-                });
-                setPosts(loadedPosts);
+                if (import.meta.env.DEV) {
+                    console.error(`Failed to load notice: ${notice.filename}`);
+                }
+            } catch (error) {
+                if (import.meta.env.DEV) {
+                    console.error(`Error loading notice: ${notice.filename}`, error);
+                }
             }
         };
 
-        loadPosts();
+        loadPost();
 
         return () => {
             ignore = true;
         };
-    }, [currentLang, displayNotices]);
+    }, [currentLang, displayNotices, singleNoticeId]);
 
     const jsonLd = currentNotice && !initialPosts ? {
         "@context": "https://schema.org",
@@ -298,10 +287,21 @@ const Notices = ({ singleNoticeId, initialPosts }) => {
                             )}
                         </div>
                         <div className="markdown-content">
-                            {posts[notice.id] ? (
-                                <NoticeContent content={posts[notice.id]} singleNoticeId={singleNoticeId} />
+                            {singleNoticeId ? (
+                                posts[notice.id] ? (
+                                    <NoticeContent content={posts[notice.id]} />
+                                ) : (
+                                    <p className="text-muted">{t('notices.loading', 'Loading content...')}</p>
+                                )
                             ) : (
-                                <p className="text-muted">{t('notices.loading', 'Loading content...')}</p>
+                                <>
+                                    <h2>
+                                        <Link to={`/news/${notice.id}`} className="text-reset text-decoration-none">
+                                            {formatNoticeTitle(getLocalizedField(notice.seoTitle))}
+                                        </Link>
+                                    </h2>
+                                    <p>{getLocalizedField(notice.seoDescription)}</p>
+                                </>
                             )}
                         </div>
                         {singleNoticeId ? (

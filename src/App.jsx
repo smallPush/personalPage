@@ -1,36 +1,63 @@
-import React from 'react';
+import React, { Suspense } from 'react';
 import { Routes, Route } from 'react-router-dom';
 import Navigation from './components/Navigation';
 import Footer from './components/Footer';
 import Home from './pages/Home';
-import News from './pages/News';
-import DonorFunnel from './pages/DonorFunnel';
-import EventFunnel from './pages/EventFunnel';
-import CiviCrmFunnel from './pages/CiviCrmFunnel';
-import PrivacyPolicy from './pages/PrivacyPolicy';
-import CookiesPolicy from './pages/CookiesPolicy';
 import CookieBanner from './components/CookieBanner';
 import { initializeConsent } from './utils/cookieConsent';
 
-function App({ initialPosts, prerender = false }) {
+const LazyNews = React.lazy(() => import('./pages/News'));
+const LazyDonorFunnel = React.lazy(() => import('./pages/DonorFunnel'));
+const LazyEventFunnel = React.lazy(() => import('./pages/EventFunnel'));
+const LazyCiviCrmFunnel = React.lazy(() => import('./pages/CiviCrmFunnel'));
+const LazyPrivacyPolicy = React.lazy(() => import('./pages/PrivacyPolicy'));
+const LazyCookiesPolicy = React.lazy(() => import('./pages/CookiesPolicy'));
+
+const defaultPages = {
+  News: LazyNews,
+  DonorFunnel: LazyDonorFunnel,
+  EventFunnel: LazyEventFunnel,
+  CiviCrmFunnel: LazyCiviCrmFunnel,
+  PrivacyPolicy: LazyPrivacyPolicy,
+  CookiesPolicy: LazyCookiesPolicy,
+};
+
+function App({ initialPosts, prerender = false, pages = defaultPages }) {
+  const {
+    News = LazyNews,
+    DonorFunnel = LazyDonorFunnel,
+    EventFunnel = LazyEventFunnel,
+    CiviCrmFunnel = LazyCiviCrmFunnel,
+    PrivacyPolicy = LazyPrivacyPolicy,
+    CookiesPolicy = LazyCookiesPolicy,
+  } = pages;
+
   React.useEffect(() => {
     initializeConsent();
   }, []);
+
+  const routes = (
+    <Routes>
+      <Route path="/" element={<Home />} />
+      <Route path="/news" element={<News initialPosts={initialPosts} />} />
+      <Route path="/news/:id" element={<News initialPosts={initialPosts} />} />
+      <Route path="/donor-funnel" element={<DonorFunnel />} />
+      <Route path="/event-funnel" element={<EventFunnel />} />
+      <Route path="/fundaciones-barcelona" element={<CiviCrmFunnel />} />
+      <Route path="/privacidad" element={<PrivacyPolicy />} />
+      <Route path="/cookies" element={<CookiesPolicy />} />
+    </Routes>
+  );
 
   return (
     <div className="d-flex flex-column min-vh-100">
       <Navigation />
       <main className="flex-grow-1">
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/news" element={<News initialPosts={initialPosts} />} />
-          <Route path="/news/:id" element={<News initialPosts={initialPosts} />} />
-          <Route path="/donor-funnel" element={<DonorFunnel />} />
-          <Route path="/event-funnel" element={<EventFunnel />} />
-          <Route path="/fundaciones-barcelona" element={<CiviCrmFunnel />} />
-          <Route path="/privacidad" element={<PrivacyPolicy />} />
-          <Route path="/cookies" element={<CookiesPolicy />} />
-        </Routes>
+        {prerender ? routes : (
+          <Suspense fallback={<div className="page-wrap editorial-page" aria-busy="true" />}>
+            {routes}
+          </Suspense>
+        )}
       </main>
       <Footer />
       {!prerender && <CookieBanner />}

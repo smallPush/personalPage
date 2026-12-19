@@ -231,27 +231,6 @@ export const notices = [
         tags: ['CiviCRM', 'Performance', 'Database', 'MySQL']
     },
     {
-        id: 'welcome',
-        filename: 'welcome.md',
-        date: '2026-01-15',
-        seoTitle: {
-            en: 'Welcome to SmallPush! - Custom Software Solutions',
-            es: '¡Bienvenidos a SmallPush! - Soluciones de Software a Medida',
-            ca: 'Benvinguts a SmallPush! - Solucions de Programari a Mida'
-        },
-        seoDescription: {
-            en: 'Discover how SmallPush can help you digitize your business with custom software development and IT consulting.',
-            es: 'Descubre cómo SmallPush puede ayudarte a digitalizar tu negocio con desarrollo de software personalizado y consultoría IT.',
-            ca: 'Descobreix com SmallPush pot ajudar-te a digitalitzar el teu negoci amb desenvolupament de programari personalitzat i consultoria IT.'
-        },
-        keywords: {
-            en: 'software, development, crm, civicrm, drupal, digitalization, consulting, smallpush, technology',
-            es: 'software, desarrollo, crm, civicrm, drupal, digitalización, consultoría, smallpush, tecnología',
-            ca: 'programari, desenvolupament, crm, civicrm, drupal, digitalització, consultoria, smallpush, tecnologia'
-        },
-        tags: ['SmallPush', 'Software Development', 'CiviCRM', 'Drupal']
-    },
-    {
         id: 'civicrm-agents-architecture',
         filename: 'civicrm_agents_architecture.md',
         date: '2026-02-28',

@@ -1,6 +1,6 @@
 # Cómo crear un nuevo contacto en CiviCRM
 
-![Guía esencial de gestión de contactos en CiviCRM](/notices/civicrm-contact-management.png)
+![Guía esencial de gestión de contactos en CiviCRM](/notices/civicrm-contact-management.webp)
 
 La gestión de contactos es el corazón de CiviCRM. Antes de registrar donaciones, membresías, eventos o comunicaciones, necesitas una base de datos ordenada donde cada persona, organización u hogar esté creado correctamente.
 

@@ -65,18 +65,18 @@ describe('App Component', () => {
     expect(screen.getByTestId('mock-home')).toBeInTheDocument();
   });
 
-  it('renders News component for "/news" route', () => {
+  it('renders News component for "/news" route', async () => {
     renderApp('/news');
-    expect(screen.getByTestId('mock-news')).toBeInTheDocument();
+    expect(await screen.findByTestId('mock-news')).toBeInTheDocument();
   });
 
-  it('renders News component for "/news/:id" route', () => {
+  it('renders News component for "/news/:id" route', async () => {
     renderApp('/news/123');
-    expect(screen.getByTestId('mock-news')).toBeInTheDocument();
+    expect(await screen.findByTestId('mock-news')).toBeInTheDocument();
   });
 
-  it('renders DonorFunnel component for "/donor-funnel" route', () => {
+  it('renders DonorFunnel component for "/donor-funnel" route', async () => {
     renderApp('/donor-funnel');
-    expect(screen.getByTestId('mock-donor-funnel')).toBeInTheDocument();
+    expect(await screen.findByTestId('mock-donor-funnel')).toBeInTheDocument();
   });
 });

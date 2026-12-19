@@ -1,6 +1,6 @@
 # Com crear un nou contacte a CiviCRM
 
-![Guia essencial de gestió de contactes a CiviCRM](/notices/civicrm-contact-management.png)
+![Guia essencial de gestió de contactes a CiviCRM](/notices/civicrm-contact-management.webp)
 
 La gestió de contactes és el centre de CiviCRM. Abans de registrar donacions, membresies, esdeveniments o comunicacions, necessites una base de dades ordenada on cada persona, organització o llar estigui creada correctament.
 
