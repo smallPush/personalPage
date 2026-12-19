@@ -1,3 +1,21 @@
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 2000;
+  padding: 0.65rem 1rem;
+  border-radius: var(--radius-control);
+  background: var(--site-action);
+  color: var(--site-white);
+  font-weight: 650;
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
+
 .site-navbar {
   --bs-navbar-color: var(--site-ink);
   --bs-navbar-brand-color: var(--site-ink);
@@ -245,7 +263,7 @@
   }
 }
 
-@media (max-width: 1399.98px) {
+@media (max-width: 991.98px) {
   .site-navbar .navbar-collapse {
     max-height: calc(100dvh - 5.5rem);
     overflow-y: auto;
@@ -260,7 +278,7 @@
   }
 }
 
-@media (min-width: 1400px) {
+@media (min-width: 992px) {
   .site-navbar .nav-menu-link {
     white-space: nowrap;
   }

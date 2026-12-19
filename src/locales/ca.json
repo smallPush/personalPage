@@ -8,12 +8,13 @@
     },
     "navigation": {
         "home": "Inici",
-        "about": "Sobre Nosaltres",
+        "about": "Sobre nosaltres",
         "services": "Serveis",
-        "quote": "Pressupost",
+        "quote": "Paquets",
+        "foundations": "Fundacions",
         "donorFunnel": "Embut de Donants",
         "eventFunnel": "Esdeveniments i Pagaments",
-        "notices": "Notícies",
+        "notices": "Guies",
         "contact": "Contacte"
     },
     "hero": {
@@ -33,9 +34,9 @@
         "title": "Per què SmallPush",
         "text": "Amb més de 14 anys d’experiència en tecnologia per al tercer sector i organitzacions polítiques, t’ajudem a posar ordre a la teva base social, automatitzar tasques i desplegar CiviCRM de manera ràpida, robusta i adaptada a les teves necessitats reals.",
         "profile": {
-            "role": "Consultor independent · Barcelona",
-            "name": "Rubén · Fundador de SmallPush",
-            "bio": "Tracte directe sense intermediaris: analitzes el teu cas, defineixes l'abast i treballes directament amb qui desenvolupa i integra el teu CiviCRM.",
+            "role": "Equip tècnic · Barcelona",
+            "name": "SmallPush · Especialistes en CiviCRM i Drupal",
+            "bio": "Tracte directe sense intermediaris: analitzem el teu cas, definim l'abast per escrit i treballes directament amb l'equip que desenvolupa i integra el teu CiviCRM.",
             "github": "GitHub"
         },
         "pillars": {
@@ -82,7 +83,7 @@
             "details": "Simplifiquem la teva càrrega administrativa automatitzant la generació del Model 182 i l'emissió de certificats de donació. Garantim que totes les dades fiscals extretes del CRM compleixin estrictament amb la normativa vigent de l'Agència Tributària."
         },
         "ads": {
-            "title": "Desenvolupament d'ADs",
+            "title": "Captació digital (Meta i Google Ads)",
             "text": "Campanyes de captació de clients optimitzades per maximitzar la seva conversió.",
             "details": "Dissenyem i executem estratègies de captació en mitjans digitals enfocades en resultats. Tracem el recorregut complet de l'usuari des de l'anunci fins al CRM, permetent mesurar el cost d'adquisició real de cada nou soci o donant."
         },
@@ -193,7 +194,7 @@
         "trust": {
             "response": "Resposta directa en menys de 24 h laborables.",
             "noPressure": "Sessió tècnica de 30 min sense compromís comercial.",
-            "privacy": "Tracte confidencial (RGPD) directe amb el consultor."
+            "privacy": "Tracte confidencial (RGPD) directe amb l'equip tècnic."
         },
         "submit": "Enviar Missatge",
         "success": "Missatge enviat amb èxit!",
@@ -214,18 +215,44 @@
         "unconfirmed": "No hem pogut confirmar l’enviament. El missatge continua al formulari perquè el puguis copiar o tornar-ho a provar."
     },
     "notices": {
-        "title": "Notícies",
+        "title": "Guies i tutorials",
         "seoTitle": "Guies i Tutorials: CiviCRM, Model 182, Donacions i Drupal | SmallPush",
         "seoDescription": "Articles tècnics i guies pràctiques sobre CiviCRM, integracions de pagament, automatització fiscal per a ONG i desenvolupament de programari.",
         "seoKeywords": "CiviCRM tutorials, guies CiviCRM, model 182, pagaments Redsys CiviCRM, Drupal ONG",
-        "back": "Tornar a Notícies",
-        "itemTitle": "Detall de Notícia",
-        "notFound": "Notícia no trobada.",
+        "back": "Tornar a guies",
+        "itemTitle": "Guia tècnica",
+        "notFound": "Guia no trobada.",
         "viewLink": "Veure més",
         "readMore": "Llegir més",
         "filterByTag": "Filtrar per etiqueta:",
         "clearFilter": "Netejar filtre",
         "searchTagsPlaceholder": "Cercar etiquetes...",
+        "readingTime": "{{minutes}} min de lectura",
+        "tocTitle": "En aquesta guia",
+        "relatedTitle": "Guies relacionades",
+        "tags": {
+            "AI": "IA",
+            "Agents": "Agents",
+            "Architecture": "Arquitectura",
+            "Automation": "Automatització",
+            "Cloud": "Núvol",
+            "Contacts": "Contactes",
+            "Data Quality": "Qualitat de dades",
+            "Database": "Base de dades",
+            "Deduplication": "Deduplicació",
+            "Fiscal": "Fiscal",
+            "Fundraising": "Captació de fons",
+            "Hosting": "Allotjament",
+            "Lead Generation": "Captació de leads",
+            "Nonprofit": "ONG",
+            "Payment Methods": "Mètodes de pagament",
+            "Performance": "Rendiment",
+            "Predictive": "Predictiu",
+            "Programming": "Programació",
+            "Security": "Seguretat",
+            "Social Media": "Xarxes socials",
+            "Software Development": "Desenvolupament de programari"
+        },
         "cta": {
             "title": "Necessites implantar això a la teva entitat?",
             "text": "A SmallPush t'ajudem a configurar el teu CiviCRM, passarel·les de pagament i models fiscals. Demana una sessió de diagnòstic gratuïta de 30 minuts.",
@@ -540,5 +567,13 @@
         "description": "L’adreça que has obert no existeix o s’ha mogut. Pots tornar a l’inici o explorar les nostres guies sobre CiviCRM.",
         "homeCta": "Tornar a l’inici",
         "newsCta": "Veure guies"
+    },
+    "a11y": {
+        "skipToContent": "Saltar al contingut principal",
+        "primaryNav": "Navegació principal",
+        "toggleMenu": "Obrir o tancar el menú",
+        "languageSelector": "Selector d'idioma",
+        "switchToLight": "Canviar a mode clar",
+        "switchToDark": "Canviar a mode fosc"
     }
 }

@@ -34,14 +34,13 @@ describe('Navigation Component', () => {
     expect(screen.getByAltText('SmallPush Logo')).toBeInTheDocument();
   });
 
-  it('renders all navigation links', () => {
+  it('renders all six primary navigation links', () => {
     renderNavigation();
     expect(screen.getByText('navigation.home')).toBeInTheDocument();
-    expect(screen.getByText('navigation.about')).toBeInTheDocument();
     expect(screen.getByText('navigation.services')).toBeInTheDocument();
     expect(screen.getByText('navigation.quote')).toBeInTheDocument();
-    expect(screen.getByText('Donor Funnel')).toBeInTheDocument();
-    expect(screen.getByText('News')).toBeInTheDocument();
+    expect(screen.getByText('Foundations')).toBeInTheDocument();
+    expect(screen.getByText('Guides')).toBeInTheDocument();
     expect(screen.getByText('navigation.contact')).toBeInTheDocument();
   });
 
@@ -50,28 +49,24 @@ describe('Navigation Component', () => {
     const homeLink = screen.getByText('navigation.home');
     expect(homeLink).toHaveClass('nav-menu-link-active');
 
-    const donorLink = screen.getByText('Donor Funnel');
-    expect(donorLink).not.toHaveClass('nav-menu-link-active');
+    const foundationsLink = screen.getByText('Foundations');
+    expect(foundationsLink).not.toHaveClass('nav-menu-link-active');
   });
 
-  it('highlights the active link based on hash', () => {
-    // When navigating to '/#about', location.pathname is '/' and location.hash is '#about'.
-    // The home link condition is `location.pathname === '/'` which makes it active as well.
-    // The about link condition is `location.hash === '#about'`, making it active.
-    // We expect both to be active in the current implementation since the active condition for the home link doesn't check the hash.
-    renderNavigation(['/#about']);
+  it('highlights only the hash link when navigating to a homepage section', () => {
+    renderNavigation(['/#services']);
 
-    const aboutLink = screen.getByText('navigation.about');
-    expect(aboutLink).toHaveClass('nav-menu-link-active');
+    const servicesLink = screen.getByText('navigation.services');
+    expect(servicesLink).toHaveClass('nav-menu-link-active');
 
     const homeLink = screen.getByText('navigation.home');
-    expect(homeLink).toHaveClass('nav-menu-link-active');
+    expect(homeLink).not.toHaveClass('nav-menu-link-active');
   });
 
-  it('highlights news link when pathname starts with /news', () => {
+  it('highlights guides link when pathname starts with /news', () => {
     renderNavigation(['/news/123']);
-    const newsLink = screen.getByText('News');
-    expect(newsLink).toHaveClass('nav-menu-link-active');
+    const guidesLink = screen.getByText('Guides');
+    expect(guidesLink).toHaveClass('nav-menu-link-active');
   });
 
   it('calls window.scrollTo when home link is clicked', () => {
@@ -90,28 +85,20 @@ describe('Navigation Component', () => {
 
   it('expands and collapses navigation menu via toggle', () => {
     const { container } = renderNavigation();
-
-    // Initial state: not expanded
     const toggleButton = container.querySelector('.navbar-toggler');
-    container.querySelector('.navbar-collapse');
-
-    // Simulating click on toggle
     fireEvent.click(toggleButton);
-    // After click it should eventually get the 'show' class or similar depending on the react-bootstrap version
-    // But since testing react-bootstrap classes directly can be flaky, we mainly test the event handling doesn't crash
+    expect(toggleButton).toHaveAttribute('aria-expanded', 'true');
+    fireEvent.click(toggleButton);
+    expect(toggleButton).toHaveAttribute('aria-expanded', 'false');
   });
 
   it('collapses navigation menu when a regular link is clicked', () => {
     renderNavigation();
-    const donorLink = screen.getByText('Donor Funnel');
-    fireEvent.click(donorLink);
-    // Menu collapse logic triggers, we verify no crash and it handles smoothly
+    fireEvent.click(screen.getByText('Foundations'));
   });
 
   it('collapses navigation menu when a hash link is clicked', () => {
     renderNavigation();
-    const aboutLink = screen.getByText('navigation.about');
-    fireEvent.click(aboutLink);
-    // Menu collapse logic triggers, we verify no crash and it handles smoothly
+    fireEvent.click(screen.getByText('navigation.services'));
   });
 });

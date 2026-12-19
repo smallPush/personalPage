@@ -6,7 +6,11 @@ import Notices from './Notices';
 
 vi.mock('react-i18next', () => ({
   useTranslation: () => ({
-    t: (key, fallback) => fallback || key,
+    t: (key, fallback) => {
+      if (typeof fallback === 'string') return fallback;
+      if (fallback && typeof fallback === 'object' && fallback.defaultValue) return fallback.defaultValue;
+      return key;
+    },
     i18n: { changeLanguage: vi.fn(), language: 'en' }
   }),
 }));
@@ -50,11 +54,11 @@ describe('Notices Component', () => {
     );
   };
 
-  it('renders notices list title', async () => {
+  it('renders guides list title', async () => {
     await act(async () => {
       renderNotices();
     });
-    expect(screen.getByText('News')).toBeInTheDocument();
+    expect(screen.getByText('Guides')).toBeInTheDocument();
   });
 
   it.each([
@@ -121,17 +125,20 @@ describe('Notices Component', () => {
     expect(screen.queryByText('Clear')).not.toBeInTheDocument();
   });
 
-  it('renders a specific single notice when singleNoticeId is provided', async () => {
+  it('renders a specific single guide with reading time, TOC, and related guides', async () => {
     await act(async () => {
       renderNotices({ singleNoticeId: 'civicrm-tuning' });
     });
 
-    expect(screen.getByText('News Item')).toBeInTheDocument();
-    expect(screen.getByText('Back to News')).toBeInTheDocument();
+    expect(screen.getByText('Technical guide')).toBeInTheDocument();
+    expect(screen.getByText('Back to guides')).toBeInTheDocument();
 
     await waitFor(() => {
-        expect(screen.queryByText('Loading content...')).not.toBeInTheDocument();
+      expect(screen.queryByText('Loading content...')).not.toBeInTheDocument();
     });
+
+    expect(screen.getByText(/min read/)).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Related guides' })).toBeInTheDocument();
   });
 
   it('handles error in fetchNotices catch block gracefully', async () => {

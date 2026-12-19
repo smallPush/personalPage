@@ -46,14 +46,12 @@ describe('QuoteCalculator (Fixed-scope packages)', () => {
     expect(screen.getByRole('link', { name: /quote\.custom\.cta/i })).toHaveAttribute('href', '#contact');
   });
 
-  it('dispatches prefill-contact with package message and topic on click', () => {
-    const events = [];
-    const listener = (event) => events.push(event.detail);
-    window.addEventListener('prefill-contact', listener);
+  it('calls onSelectPackage with package message and topic on click', () => {
+    const onSelectPackage = vi.fn();
 
     render(
       <BrowserRouter>
-        <QuoteCalculator />
+        <QuoteCalculator onSelectPackage={onSelectPackage} />
       </BrowserRouter>
     );
 
@@ -62,14 +60,12 @@ describe('QuoteCalculator (Fixed-scope packages)', () => {
     fireEvent.click(packageLinks[1]);
     fireEvent.click(packageLinks[2]);
 
-    window.removeEventListener('prefill-contact', listener);
-
-    expect(events).toHaveLength(3);
-    expect(events[0].topic).toBe('modelo182');
-    expect(events[0].message).toContain('quote.packages.audit.title');
-    expect(events[1].topic).toBe('payments');
-    expect(events[1].message).toContain('quote.packages.payments.title');
-    expect(events[2].topic).toBe('memberships');
-    expect(events[2].message).toContain('quote.packages.implementation.title');
+    expect(onSelectPackage).toHaveBeenCalledTimes(3);
+    expect(onSelectPackage.mock.calls[0][0].topic).toBe('modelo182');
+    expect(onSelectPackage.mock.calls[0][0].message).toContain('quote.packages.audit.title');
+    expect(onSelectPackage.mock.calls[1][0].topic).toBe('payments');
+    expect(onSelectPackage.mock.calls[1][0].message).toContain('quote.packages.payments.title');
+    expect(onSelectPackage.mock.calls[2][0].topic).toBe('memberships');
+    expect(onSelectPackage.mock.calls[2][0].message).toContain('quote.packages.implementation.title');
   });
 });

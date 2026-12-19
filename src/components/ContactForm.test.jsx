@@ -1,4 +1,4 @@
-import { render, screen, fireEvent, act } from '@testing-library/react';
+import { render, screen, fireEvent } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import ContactForm from './ContactForm';
 import { COOKIE_CONSENT_KEY } from '../utils/cookieConsent';
@@ -75,13 +75,9 @@ describe('ContactForm', () => {
     expect(window.gtag).not.toHaveBeenCalled();
   });
 
-  it('retains the prefill message and updates contact_topic from prefill-contact', () => {
-    render(<ContactForm />);
-    act(() => {
-      window.dispatchEvent(new CustomEvent('prefill-contact', {
-        detail: { message: 'Interested in Bizum package', topic: 'payments' },
-      }));
-    });
+  it('retains the prefill message and updates contact_topic from prefill prop', () => {
+    const { rerender } = render(<ContactForm />);
+    rerender(<ContactForm prefill={{ message: 'Interested in Bizum package', topic: 'payments' }} />);
     expect(screen.getByLabelText('contact.message')).toHaveValue('Interested in Bizum package');
     expect(screen.getByText('contact.topics.payments')).toBeInTheDocument();
   });

@@ -6,7 +6,7 @@ import useContactSubmit from '../hooks/useContactSubmit';
 
 const trustItems = ['response', 'noPressure', 'privacy'];
 
-export default function ContactForm({ topic = '', source = '/' }) {
+export default function ContactForm({ topic = '', source = '/', prefill = null }) {
     const { t } = useTranslation();
     const [selectedTopic, setSelectedTopic] = useState(topic);
     const { status, feedback, isSubmitting, formAction, submitContactForm } = useContactSubmit({
@@ -21,15 +21,12 @@ export default function ContactForm({ topic = '', source = '/' }) {
     }, [topic]);
 
     useEffect(() => {
-        const handlePrefill = (event) => {
-            if (event.detail?.message) setMessage(event.detail.message);
-            if (CONTACT_TOPICS.includes(event.detail?.topic)) {
-                setSelectedTopic(event.detail.topic);
-            }
-        };
-        window.addEventListener('prefill-contact', handlePrefill);
-        return () => window.removeEventListener('prefill-contact', handlePrefill);
-    }, []);
+        if (!prefill) return;
+        if (prefill.message) setMessage(prefill.message);
+        if (CONTACT_TOPICS.includes(prefill.topic)) {
+            setSelectedTopic(prefill.topic);
+        }
+    }, [prefill]);
 
     async function handleSubmit(event) {
         const form = event.currentTarget;

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import Hero from '../components/Hero';
 import About from '../components/About';
 import Services from '../components/Services';
@@ -15,6 +15,7 @@ const caseIds = ['modelo182', 'payments', 'migration'];
 function Home() {
     const { t } = useTranslation();
     const { search } = useLocation();
+    const [prefill, setPrefill] = useState(null);
 
     useSeo(
         t('seo.home.title', 'SmallPush - CiviCRM & Drupal Experts'),
@@ -69,10 +70,10 @@ function Home() {
                 </div>
             </section>
             <section id="quote" className="editorial-section">
-                <QuoteCalculator />
+                <QuoteCalculator onSelectPackage={setPrefill} />
             </section>
             <section id="contact" className="editorial-section">
-                <ContactForm {...getContactContext(search)} />
+                <ContactForm {...getContactContext(search)} prefill={prefill} />
             </section>
         </div>
     );

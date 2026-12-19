@@ -10,10 +10,11 @@
         "home": "Home",
         "about": "About",
         "services": "Services",
-        "quote": "Quote",
+        "quote": "Packages",
+        "foundations": "Foundations",
         "donorFunnel": "Donor Funnel",
         "eventFunnel": "Events & Payments",
-        "notices": "News",
+        "notices": "Guides",
         "contact": "Contact"
     },
     "hero": {
@@ -33,9 +34,9 @@
         "title": "Why SmallPush",
         "text": "With over 14 years of experience in technology for the non-profit sector and political organizations, we help you bring order to your social base, automate tasks, and deploy CiviCRM in a fast, robust manner tailored to your real needs.",
         "profile": {
-            "role": "Independent consultant · Barcelona",
-            "name": "Rubén · Founder of SmallPush",
-            "bio": "Direct collaboration with no middlemen: we review your case, agree on scope, and you work directly with the engineer building your CiviCRM integration.",
+            "role": "Technical team · Barcelona",
+            "name": "SmallPush · CiviCRM & Drupal Specialists",
+            "bio": "Direct collaboration with no middlemen: we review your case, agree on scope in writing, and you work directly with the engineers building your CiviCRM integration.",
             "github": "GitHub"
         },
         "pillars": {
@@ -82,7 +83,7 @@
             "details": "We simplify your administrative burden by automating the generation of tax models and donation certificates. We guarantee that all fiscal data extracted from the CRM strictly complies with current tax agency regulations."
         },
         "ads": {
-            "title": "Ads Development",
+            "title": "Digital Acquisition (Meta & Google Ads)",
             "text": "Customer acquisition campaigns optimized to maximize conversion.",
             "details": "We design and execute digital acquisition strategies focused on results. We track the complete user journey from the ad to the CRM, allowing you to measure the real acquisition cost of each new member or donor."
         },
@@ -193,7 +194,7 @@
         "trust": {
             "response": "Direct reply within 24 business hours.",
             "noPressure": "30-minute technical session with no sales pressure.",
-            "privacy": "Confidential (GDPR) direct work with the consultant."
+            "privacy": "Confidential (GDPR) direct work with our technical team."
         },
         "submit": "Send Message",
         "success": "Message sent successfully!",
@@ -214,18 +215,44 @@
         "unconfirmed": "We couldn’t confirm your submission. Your message is still in the form so you can copy it or try again."
     },
     "notices": {
-        "title": "News",
+        "title": "Guides & tutorials",
         "seoTitle": "Guides & Tutorials: CiviCRM, Modelo 182, Donations & Drupal | SmallPush",
         "seoDescription": "Technical articles and practical guides on CiviCRM, payment integrations, tax automation for nonprofits and software engineering.",
         "seoKeywords": "CiviCRM tutorials, CiviCRM guides, modelo 182, Redsys CiviCRM payments, Drupal nonprofit",
-        "back": "Back to News",
-        "itemTitle": "News Detail",
-        "notFound": "News item not found.",
+        "back": "Back to guides",
+        "itemTitle": "Technical guide",
+        "notFound": "Guide not found.",
         "viewLink": "View more",
         "readMore": "Read More",
         "filterByTag": "Filter by tag:",
         "clearFilter": "Clear filter",
         "searchTagsPlaceholder": "Search tags...",
+        "readingTime": "{{minutes}} min read",
+        "tocTitle": "In this guide",
+        "relatedTitle": "Related guides",
+        "tags": {
+            "AI": "AI",
+            "Agents": "Agents",
+            "Architecture": "Architecture",
+            "Automation": "Automation",
+            "Cloud": "Cloud",
+            "Contacts": "Contacts",
+            "Data Quality": "Data Quality",
+            "Database": "Database",
+            "Deduplication": "Deduplication",
+            "Fiscal": "Fiscal",
+            "Fundraising": "Fundraising",
+            "Hosting": "Hosting",
+            "Lead Generation": "Lead Generation",
+            "Nonprofit": "Nonprofit",
+            "Payment Methods": "Payment Methods",
+            "Performance": "Performance",
+            "Predictive": "Predictive",
+            "Programming": "Programming",
+            "Security": "Security",
+            "Social Media": "Social Media",
+            "Software Development": "Software Development"
+        },
         "cta": {
             "title": "Need help implementing this in your organization?",
             "text": "At SmallPush, we help configure CiviCRM, payment gateways, and tax workflows. Request a free 30-minute consultation.",
@@ -540,5 +567,13 @@
         "description": "The URL you opened does not exist or has moved. You can return to the home page or browse our CiviCRM guides.",
         "homeCta": "Back to home",
         "newsCta": "Browse guides"
+    },
+    "a11y": {
+        "skipToContent": "Skip to main content",
+        "primaryNav": "Primary navigation",
+        "toggleMenu": "Toggle navigation menu",
+        "languageSelector": "Language selector",
+        "switchToLight": "Switch to light mode",
+        "switchToDark": "Switch to dark mode"
     }
 }

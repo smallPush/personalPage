@@ -53,6 +53,67 @@ function formatNoticeTitle(title = '') {
     return title.replace(/\s*[-|]\s*SmallPush\s*$/i, '').trim();
 }
 
+function slugifyHeading(text = '') {
+    return text
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-z0-9\s-]/g, '')
+        .trim()
+        .replace(/\s+/g, '-');
+}
+
+function extractText(children) {
+    return React.Children.toArray(children)
+        .map((child) => {
+            if (typeof child === 'string' || typeof child === 'number') return String(child);
+            if (React.isValidElement(child)) return extractText(child.props?.children);
+            return '';
+        })
+        .join('');
+}
+
+function extractH2Headings(markdown = '') {
+    const headings = [];
+    let inFence = false;
+
+    for (const line of markdown.split('\n')) {
+        if (/^\s*```/.test(line)) {
+            inFence = !inFence;
+            continue;
+        }
+        if (inFence) continue;
+        const match = /^##\s+(.+?)\s*#*\s*$/.exec(line);
+        if (match) {
+            const text = match[1].replace(/[`*_~]/g, '').trim();
+            const id = slugifyHeading(text);
+            if (id) headings.push({ id, text });
+        }
+    }
+
+    return headings;
+}
+
+function estimateReadingMinutes(markdown = '') {
+    const withoutCode = markdown.replace(/```[\s\S]*?```/g, ' ');
+    const words = withoutCode.trim().split(/\s+/).filter(Boolean).length;
+    return Math.max(1, Math.ceil(words / 200));
+}
+
+function getRelatedNotices(currentNotice) {
+    if (!currentNotice) return [];
+    const currentTags = new Set(currentNotice.tags || []);
+    return sortedNotices
+        .filter((item) => item.id !== currentNotice.id)
+        .map((item) => ({
+            notice: item,
+            shared: (item.tags || []).filter((tag) => currentTags.has(tag)).length,
+        }))
+        .sort((a, b) => b.shared - a.shared || new Date(b.notice.date) - new Date(a.notice.date))
+        .slice(0, 3)
+        .map(({ notice }) => notice);
+}
+
 // ----------------------------------------------
 
 const NoticeContent = ({ content }) => {
@@ -61,6 +122,10 @@ const NoticeContent = ({ content }) => {
             remarkPlugins={[remarkGfm]}
             components={{
                 h1: ({ children }) => <h1>{children}</h1>,
+                h2: ({ children }) => {
+                    const id = slugifyHeading(extractText(children));
+                    return <h2 id={id || undefined}>{children}</h2>;
+                },
                 a: ({ ...props }) => {
                     const href = props.href || '';
                     const isInternal = href.startsWith('/') || href.startsWith('#');
@@ -100,9 +165,13 @@ const NoticeFilter = ({ selectedTag, setSelectedTag, t }) => {
     const [tagSearch, setTagSearch] = useState('');
 
     const filteredTags = useMemo(() => {
-        if (!tagSearch.trim()) return moduleUniqueTags;
-        return moduleUniqueTags.filter(tag => tag.toLowerCase().includes(tagSearch.toLowerCase()));
-    }, [tagSearch]);
+        const query = tagSearch.trim().toLowerCase();
+        if (!query) return moduleUniqueTags;
+        return moduleUniqueTags.filter((tag) => {
+            const label = t(`notices.tags.${tag}`, tag).toLowerCase();
+            return tag.toLowerCase().includes(query) || label.includes(query);
+        });
+    }, [tagSearch, t]);
 
     return (
         <div className="editorial-card notice-filter">
@@ -137,7 +206,7 @@ const NoticeFilter = ({ selectedTag, setSelectedTag, t }) => {
                             aria-pressed={selectedTag === tag}
                             onClick={() => setSelectedTag(tag === selectedTag ? null : tag)}
                         >
-                            {tag}
+                            {t(`notices.tags.${tag}`, tag)}
                         </button>
                     ))}
                     {selectedTag && (
@@ -166,11 +235,9 @@ const Notices = ({ singleNoticeId, initialPosts }) => {
         return sortedNotices;
     }, [singleNoticeId, selectedTag]);
 
-    // SEO management for single notice view
     const currentNotice = singleNoticeId ? noticesById.get(singleNoticeId)?.[0] : null;
     const contactTopic = GUIDE_TOPICS.get(singleNoticeId);
 
-    // Helper to get localized field or fallback to English
     const getLocalizedField = useCallback((fieldObj) => {
         if (!fieldObj) return '';
         if (typeof fieldObj === 'string') return fieldObj;
@@ -178,10 +245,10 @@ const Notices = ({ singleNoticeId, initialPosts }) => {
     }, [currentLang]);
 
     useSeo(
-        getLocalizedField(currentNotice?.seoTitle) || (singleNoticeId ? null : t('notices.seoTitle', 'News - SmallPush')),
-        getLocalizedField(currentNotice?.seoDescription) || (singleNoticeId ? null : t('notices.seoDescription', 'Latest news and updates from SmallPush.')),
+        getLocalizedField(currentNotice?.seoTitle) || (singleNoticeId ? null : t('notices.seoTitle', 'Guides - SmallPush')),
+        getLocalizedField(currentNotice?.seoDescription) || (singleNoticeId ? null : t('notices.seoDescription', 'Technical guides and practical articles from SmallPush.')),
         {
-            keywords: getLocalizedField(currentNotice?.keywords) || t('notices.seoKeywords', 'news, updates, technology, smallpush'),
+            keywords: getLocalizedField(currentNotice?.keywords) || t('notices.seoKeywords', 'civicrm, guides, tutorials, smallpush'),
             type: singleNoticeId ? 'article' : 'website',
             url: globalThis.location?.href,
             image: currentNotice?.image || '/logo.png'
@@ -284,18 +351,32 @@ const Notices = ({ singleNoticeId, initialPosts }) => {
         };
     }, [currentNotice, getLocalizedField]);
 
+    const currentContent = currentNotice ? posts[currentNotice.id] : null;
+    const readingMinutes = useMemo(
+        () => (currentContent ? estimateReadingMinutes(currentContent) : null),
+        [currentContent],
+    );
+    const tocHeadings = useMemo(
+        () => (currentContent ? extractH2Headings(currentContent) : []),
+        [currentContent],
+    );
+    const relatedNotices = useMemo(
+        () => getRelatedNotices(singleNoticeId ? noticesById.get(singleNoticeId)?.[0] : null),
+        [singleNoticeId],
+    );
+
     return (
         <div id="notices">
             {singleNoticeId ? (
                 <div className="notice-back">
                     <Link to="/news" className="editorial-button editorial-button--text">
-                        <span aria-hidden="true">←</span>{t('notices.back', 'Back to News')}
+                        <span aria-hidden="true">←</span>{t('notices.back', 'Back to guides')}
                     </Link>
-                    <p>{t('notices.itemTitle', 'News Item')}</p>
+                    <p>{t('notices.itemTitle', 'Technical guide')}</p>
                 </div>
             ) : (
                 <>
-                    <h1 className="editorial-title">{t('notices.title', 'News')}</h1>
+                    <h1 className="editorial-title">{t('notices.title', 'Guides')}</h1>
                     <NoticeFilter selectedTag={selectedTag} setSelectedTag={setSelectedTag} t={t} />
                 </>
             )}
@@ -305,24 +386,47 @@ const Notices = ({ singleNoticeId, initialPosts }) => {
                     <article key={notice.id} className={singleNoticeId ? 'notice-article' : 'editorial-card notice-card'}>
                         <div className="notice-meta">
                             <time dateTime={notice.date}>{notice.date}</time>
+                            {singleNoticeId && readingMinutes && (
+                                <span className="notice-reading-time">
+                                    {t('notices.readingTime', {
+                                        minutes: readingMinutes,
+                                        defaultValue: `${readingMinutes} min read`,
+                                    })}
+                                </span>
+                            )}
                             {notice.tags && (
                                 <div className="notice-tags">
-                                    {notice.tags.map((tag) => singleNoticeId ? (
-                                        <span className="notice-tag" key={tag}>{tag}</span>
-                                    ) : (
-                                        <button
-                                            type="button"
-                                            className="notice-tag"
-                                            key={tag}
-                                            aria-pressed={selectedTag === tag}
-                                            onClick={() => setSelectedTag(tag)}
-                                        >
-                                            {tag}
-                                        </button>
-                                    ))}
+                                    {notice.tags.map((tag) => {
+                                        const tagLabel = t(`notices.tags.${tag}`, tag);
+                                        return singleNoticeId ? (
+                                            <span className="notice-tag" key={tag}>{tagLabel}</span>
+                                        ) : (
+                                            <button
+                                                type="button"
+                                                className="notice-tag"
+                                                key={tag}
+                                                aria-pressed={selectedTag === tag}
+                                                onClick={() => setSelectedTag(tag)}
+                                            >
+                                                {tagLabel}
+                                            </button>
+                                        );
+                                    })}
                                 </div>
                             )}
                         </div>
+                        {singleNoticeId && tocHeadings.length >= 3 && (
+                            <nav className="editorial-card notice-toc" aria-label={t('notices.tocTitle', 'In this guide')}>
+                                <p className="notice-toc__title">{t('notices.tocTitle', 'In this guide')}</p>
+                                <ol>
+                                    {tocHeadings.map((heading) => (
+                                        <li key={heading.id}>
+                                            <a href={`#${heading.id}`}>{heading.text}</a>
+                                        </li>
+                                    ))}
+                                </ol>
+                            </nav>
+                        )}
                         <div className="markdown-content">
                             {singleNoticeId ? (
                                 posts[notice.id] ? (
@@ -342,21 +446,42 @@ const Notices = ({ singleNoticeId, initialPosts }) => {
                             )}
                         </div>
                         {singleNoticeId ? (
-                            <div className="inverse-panel editorial-callout notice-cta">
-                                <div>
-                                    <h2>{t('notices.cta.title', '¿Necesitas implantar esto en tu entidad?')}</h2>
-                                    <p className="editorial-lead">
-                                        {t('notices.cta.text', 'En SmallPush te ayudamos a configurar tu CiviCRM, pasarelas de pago y modelos fiscales. Solicita una sesión de diagnóstico gratuita de 30 minutos.')}
-                                    </p>
+                            <>
+                                <div className="inverse-panel editorial-callout notice-cta">
+                                    <div>
+                                        <h2>{t('notices.cta.title', '¿Necesitas implantar esto en tu entidad?')}</h2>
+                                        <p className="editorial-lead">
+                                            {t('notices.cta.text', 'En SmallPush te ayudamos a configurar tu CiviCRM, pasarelas de pago y modelos fiscales. Solicita una sesión de diagnóstico gratuita de 30 minutos.')}
+                                        </p>
+                                    </div>
+                                    <HashLink
+                                        to={contactHref({ topic: contactTopic, source: `/news/${notice.id}` })}
+                                        className="editorial-button editorial-button--light"
+                                    >
+                                        {contactTopic ? t(`notices.cta.${contactTopic}`) : t('notices.cta.button', 'Solicitar diagnóstico gratuito')}
+                                        <span aria-hidden="true">→</span>
+                                    </HashLink>
                                 </div>
-                                <HashLink
-                                    to={contactHref({ topic: contactTopic, source: `/news/${notice.id}` })}
-                                    className="editorial-button editorial-button--light"
-                                >
-                                    {contactTopic ? t(`notices.cta.${contactTopic}`) : t('notices.cta.button', 'Solicitar diagnóstico gratuito')}
-                                    <span aria-hidden="true">→</span>
-                                </HashLink>
-                            </div>
+                                {relatedNotices.length > 0 && (
+                                    <section className="notice-related" aria-labelledby="related-guides-title">
+                                        <h2 id="related-guides-title" className="editorial-heading">
+                                            {t('notices.relatedTitle', 'Related guides')}
+                                        </h2>
+                                        <div className="editorial-grid editorial-grid--three">
+                                            {relatedNotices.map((related) => (
+                                                <Link
+                                                    key={related.id}
+                                                    to={`/news/${related.id}`}
+                                                    className="editorial-card notice-related__card"
+                                                >
+                                                    <time dateTime={related.date}>{related.date}</time>
+                                                    <h3>{formatNoticeTitle(getLocalizedField(related.seoTitle))}</h3>
+                                                </Link>
+                                            ))}
+                                        </div>
+                                    </section>
+                                )}
+                            </>
                         ) : (
                             <Link className="notice-card__link" to={`/news/${notice.id}`}>
                                 {t('notices.readMore', 'Read More')} <span aria-hidden="true">→</span>
@@ -366,7 +491,7 @@ const Notices = ({ singleNoticeId, initialPosts }) => {
                 ))}
             </div>
             {displayNotices.length === 0 && (
-                <p className="text-muted">{t('notices.notFound', 'News item not found.')}</p>
+                <p className="text-muted">{t('notices.notFound', 'Guide not found.')}</p>
             )}
         </div>
     );

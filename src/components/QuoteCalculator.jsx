@@ -7,7 +7,7 @@ const packages = [
   { id: 'implementation', icon: 'fa-address-book', topic: 'memberships', featured: false },
 ];
 
-export default function QuoteCalculator() {
+export default function QuoteCalculator({ onSelectPackage }) {
   const { t } = useTranslation();
 
   function prefillPackage(pkg) {
@@ -18,9 +18,7 @@ export default function QuoteCalculator() {
       title,
       price,
     });
-    window.dispatchEvent(new CustomEvent('prefill-contact', {
-      detail: { message, topic: pkg.topic },
-    }));
+    onSelectPackage?.({ message, topic: pkg.topic });
   }
 
   return (

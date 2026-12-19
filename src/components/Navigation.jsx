@@ -36,13 +36,14 @@ const Navigation = () => {
 
   return (
     <Navbar
-      expand="xxl"
+      expand="lg"
       fixed="top"
       expanded={expanded}
       onToggle={(toggle) => setExpanded(toggle)}
+      aria-label={t('a11y.primaryNav', 'Primary navigation')}
       className={`site-navbar ${scrolled || expanded ? 'site-navbar-scrolled' : ''}`}
     >
-      <Container fluid="xxl" className="px-3 px-xxl-4">
+      <Container fluid="xxl" className="px-3 px-lg-4">
         <LinkContainer to="/">
           <Navbar.Brand className="d-flex align-items-center me-2" onClick={() => {
             setExpanded(false);
@@ -58,9 +59,14 @@ const Navigation = () => {
             <span className="fw-bold tracking-tight">SmallPush</span>
           </Navbar.Brand>
         </LinkContainer>
-        <Navbar.Toggle aria-controls="basic-navbar-nav" className="shadow-none px-2 py-1" />
-        <Navbar.Collapse id="basic-navbar-nav" className="mt-2 mt-xxl-0">
-          <Nav className="ms-auto align-items-xxl-center gap-1" onSelect={() => setExpanded(false)}>
+        <Navbar.Toggle
+          aria-controls="basic-navbar-nav"
+          aria-expanded={expanded}
+          aria-label={t('a11y.toggleMenu', 'Toggle navigation menu')}
+          className="shadow-none px-2 py-1"
+        />
+        <Navbar.Collapse id="basic-navbar-nav" className="mt-2 mt-lg-0">
+          <Nav className="ms-auto align-items-lg-center gap-1" onSelect={() => setExpanded(false)}>
             {NAV_LINKS.map((link, index) => {
               const isActive = link.isActive({ ...location, pathname });
               const className = `nav-menu-link px-2 py-2 rounded-3 ${isActive ? 'nav-menu-link-active' : ''}`;
@@ -92,7 +98,7 @@ const Navigation = () => {
               );
             })}
 
-            <div className="nav-utilities-wrapper ms-xxl-2 pt-2 pt-xxl-0 mt-2 mt-xxl-0 d-flex align-items-center gap-1">
+            <div className="nav-utilities-wrapper ms-lg-2 pt-2 pt-lg-0 mt-2 mt-lg-0 d-flex align-items-center gap-1">
               <ThemeToggle />
               <LanguageSelector />
             </div>

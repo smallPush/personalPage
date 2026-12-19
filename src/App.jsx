@@ -1,5 +1,6 @@
 import React, { Suspense } from 'react';
 import { Routes, Route } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import Navigation from './components/Navigation';
 import Footer from './components/Footer';
 import Home from './pages/Home';
@@ -25,6 +26,7 @@ const defaultPages = {
 };
 
 function App({ initialPosts, prerender = false, pages = defaultPages }) {
+  const { t } = useTranslation();
   const {
     News = LazyNews,
     DonorFunnel = LazyDonorFunnel,
@@ -55,8 +57,11 @@ function App({ initialPosts, prerender = false, pages = defaultPages }) {
 
   return (
     <div className="d-flex flex-column min-vh-100">
+      <a href="#main-content" className="skip-link">
+        {t('a11y.skipToContent', 'Saltar al contenido principal')}
+      </a>
       <Navigation />
-      <main className="flex-grow-1">
+      <main id="main-content" tabIndex={-1} className="flex-grow-1">
         {prerender ? routes : (
           <Suspense fallback={<div className="page-wrap editorial-page" aria-busy="true" />}>
             {routes}
