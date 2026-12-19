@@ -22,14 +22,10 @@
 - Some tests stub Vite env vars (`vi.stubEnv(...)`), so keep env-dependent logic in `import.meta.env` form.
 
 ## Content + Routing Gotchas
-- News content is metadata + markdown:
-  - Metadata: `src/data/notices.js`
-  - Markdown bodies: `public/notices/*.md`
-- Notices loader in `src/components/Notices.jsx` loads Markdown on demand and uses locale prefixes (`es_`, `ca_`) with fallback to the base file.
-- Keep `notices.js` IDs/filenames aligned with markdown filenames, or posts/sitemap routes will break.
-  - Enforced by: Vitest · src/data/noticeFiles.test.js (base Markdown file for each notice)
-- Sitemap generator (`scripts/generate-sitemap.js`) builds clean URLs (`https://smallpush.org/...`) from `notices.js` IDs.
-  - Enforced by: Vitest · src/data/sitemap.test.js (published article URLs in public/sitemap.xml)
+- Each entry in `src/data/notices.js` needs a base file in `public/notices/`. The loader in `src/components/Notices.jsx` loads Markdown on demand and falls back to this file when an `es_` or `ca_` translation is missing.
+  - Enforced by Vitest in `src/data/noticeFiles.test.js`
+- Each notice ID must appear exactly once as a clean article URL in `public/sitemap.xml` so search engines can find every post.
+  - Enforced by Vitest in `src/data/sitemap.test.js`
 
 ## Environment + Deploy Facts
 - Both contact forms submit to Formspree via `src/hooks/useContactSubmit.js`. Use the public form ID as `VITE_FORMSPREE_ID`. Configure delivery, validation, and spam protection in the Formspree dashboard.
