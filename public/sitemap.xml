@@ -31,7 +31,7 @@
 
   <url>
     <loc>https://smallpush.org/news</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-10-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -39,111 +39,111 @@
   <url>
     <loc>https://smallpush.org/privacidad</loc>
     <lastmod>2026-12-19</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
   </url>
 
   <url>
     <loc>https://smallpush.org/cookies</loc>
     <lastmod>2026-12-19</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
   </url>
 
   <url>
     <loc>https://smallpush.org/news/civicrm-php-compatibilidad</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-10-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <url>
     <loc>https://smallpush.org/news/civicrm-ley-mecenazgo-ticket-medio</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-09-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <url>
     <loc>https://smallpush.org/news/civicrm-vs-salesforce-ong</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-08-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <url>
     <loc>https://smallpush.org/news/civicrm-bizum-redsys-donaciones</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-08-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <url>
     <loc>https://smallpush.org/news/civicrm-modelo-182-guia-fiscal</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-08-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <url>
     <loc>https://smallpush.org/news/civicrm-essential-automations</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-07-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <url>
     <loc>https://smallpush.org/news/civicrm-data-quality-deduplication</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-07-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <url>
     <loc>https://smallpush.org/news/civicrm-create-contact</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-06-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <url>
     <loc>https://smallpush.org/news/civicrm-hosting-comparison</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-02-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <url>
     <loc>https://smallpush.org/news/civicrm-payment-methods</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-03-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <url>
     <loc>https://smallpush.org/news/civicrm-tuning</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-02-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <url>
     <loc>https://smallpush.org/news/civicrm-agents-architecture</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-02-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <url>
     <loc>https://smallpush.org/news/social-ads-crm-integration</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-03-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <url>
     <loc>https://smallpush.org/news/sdd-ai-programming</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-03-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>

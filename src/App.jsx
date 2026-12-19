@@ -12,6 +12,7 @@ const LazyEventFunnel = React.lazy(() => import('./pages/EventFunnel'));
 const LazyCiviCrmFunnel = React.lazy(() => import('./pages/CiviCrmFunnel'));
 const LazyPrivacyPolicy = React.lazy(() => import('./pages/PrivacyPolicy'));
 const LazyCookiesPolicy = React.lazy(() => import('./pages/CookiesPolicy'));
+const LazyNotFound = React.lazy(() => import('./pages/NotFound'));
 
 const defaultPages = {
   News: LazyNews,
@@ -20,6 +21,7 @@ const defaultPages = {
   CiviCrmFunnel: LazyCiviCrmFunnel,
   PrivacyPolicy: LazyPrivacyPolicy,
   CookiesPolicy: LazyCookiesPolicy,
+  NotFound: LazyNotFound,
 };
 
 function App({ initialPosts, prerender = false, pages = defaultPages }) {
@@ -30,6 +32,7 @@ function App({ initialPosts, prerender = false, pages = defaultPages }) {
     CiviCrmFunnel = LazyCiviCrmFunnel,
     PrivacyPolicy = LazyPrivacyPolicy,
     CookiesPolicy = LazyCookiesPolicy,
+    NotFound = LazyNotFound,
   } = pages;
 
   React.useEffect(() => {
@@ -46,6 +49,7 @@ function App({ initialPosts, prerender = false, pages = defaultPages }) {
       <Route path="/fundaciones-barcelona" element={<CiviCrmFunnel />} />
       <Route path="/privacidad" element={<PrivacyPolicy />} />
       <Route path="/cookies" element={<CookiesPolicy />} />
+      <Route path="*" element={<NotFound />} />
     </Routes>
   );
 

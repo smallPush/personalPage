@@ -30,6 +30,10 @@ vi.mock('./pages/DonorFunnel', () => ({
   default: () => <div data-testid="mock-donor-funnel">Donor Funnel Page</div>,
 }));
 
+vi.mock('./pages/NotFound', () => ({
+  default: () => <div data-testid="mock-not-found">Not Found Page</div>,
+}));
+
 // Mock utils
 vi.mock('./utils/cookieConsent', () => ({
   initializeConsent: vi.fn(),
@@ -78,5 +82,10 @@ describe('App Component', () => {
   it('renders DonorFunnel component for "/donor-funnel" route', async () => {
     renderApp('/donor-funnel');
     expect(await screen.findByTestId('mock-donor-funnel')).toBeInTheDocument();
+  });
+
+  it('renders NotFound component for unknown routes', async () => {
+    renderApp('/does-not-exist');
+    expect(await screen.findByTestId('mock-not-found')).toBeInTheDocument();
   });
 });

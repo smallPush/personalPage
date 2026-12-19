@@ -1,7 +1,20 @@
 import { useEffect } from 'react';
 
+function normalizeCanonicalUrl(rawUrl) {
+  try {
+    const parsed = new URL(rawUrl, window.location.origin);
+    parsed.search = '';
+    parsed.hash = '';
+    const pathname = parsed.pathname.replace(/\/+$/, '');
+    parsed.pathname = pathname || '/';
+    return pathname ? `${parsed.origin}${pathname}` : parsed.origin;
+  } catch {
+    return rawUrl;
+  }
+}
+
 /**
- * Custom hook to manage SEO tags (title and description).
+ * Custom hook to manage SEO tags (title, description, canonical, robots, OG, Twitter).
  * @param {string} title - The title of the page.
  * @param {string} description - The meta description of the page.
  */
@@ -11,17 +24,16 @@ const useSeo = (title, description, options = {}) => {
     image,
     url,
     type = 'website',
+    robots = 'index, follow',
     siteName = 'SmallPush',
     twitterCard = 'summary_large_image',
   } = options;
 
   useEffect(() => {
-    // Title
     if (title) {
       document.title = title;
     }
 
-    // Helper to update or create meta tags
     const updateMetaTag = (name, content, isProperty = false) => {
       if (!content) return;
       const attr = isProperty ? 'property' : 'name';
@@ -40,9 +52,28 @@ const useSeo = (title, description, options = {}) => {
       }
     };
 
+    const updateCanonical = (canonicalHref) => {
+      if (!canonicalHref) return;
+      let link = document.head.querySelector('link[rel="canonical"]');
+      if (link) {
+        if (link.getAttribute('href') !== canonicalHref) {
+          link.setAttribute('href', canonicalHref);
+        }
+      } else {
+        link = document.createElement('link');
+        link.setAttribute('rel', 'canonical');
+        link.setAttribute('href', canonicalHref);
+        document.head.appendChild(link);
+      }
+    };
+
+    const canonicalUrl = url ? normalizeCanonicalUrl(url) : undefined;
+
     // Standard Meta Tags
     updateMetaTag('description', description);
     updateMetaTag('keywords', keywords);
+    updateMetaTag('robots', robots);
+    if (canonicalUrl) updateCanonical(canonicalUrl);
 
     // Open Graph
     updateMetaTag('og:title', title, true);
@@ -50,22 +81,22 @@ const useSeo = (title, description, options = {}) => {
     updateMetaTag('og:type', type, true);
     updateMetaTag('og:site_name', siteName, true);
 
-    // Ensure absolute URL for image
     let fullImageUrl = image;
     if (image && image.startsWith('/')) {
       fullImageUrl = `${window.location.origin}${image}`;
     }
 
     if (fullImageUrl) updateMetaTag('og:image', fullImageUrl, true);
-    if (url) updateMetaTag('og:url', url, true);
+    if (canonicalUrl) updateMetaTag('og:url', canonicalUrl, true);
 
     // Twitter
     updateMetaTag('twitter:card', twitterCard);
     updateMetaTag('twitter:title', title);
     updateMetaTag('twitter:description', description);
+    if (canonicalUrl) updateMetaTag('twitter:url', canonicalUrl);
     if (fullImageUrl) updateMetaTag('twitter:image', fullImageUrl);
 
-  }, [title, description, keywords, image, url, type, siteName, twitterCard]);
+  }, [title, description, keywords, image, url, type, robots, siteName, twitterCard]);
 };
 
 export default useSeo;

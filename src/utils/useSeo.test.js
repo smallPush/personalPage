@@ -46,7 +46,21 @@ describe('useSeo Hook', () => {
     expect(getMetaContent('og:image', true)).toMatch(/\/test-image\.jpg$/);
     expect(getMetaContent('og:url', true)).toBe('https://example.com/page');
     expect(getMetaContent('twitter:card')).toBe('summary');
+    expect(getMetaContent('twitter:url')).toBe('https://example.com/page');
     expect(getMetaContent('twitter:image')).toMatch(/\/test-image\.jpg$/);
+    expect(document.head.querySelector('link[rel="canonical"]')?.getAttribute('href')).toBe('https://example.com/page');
+    expect(getMetaContent('robots')).toBe('index, follow');
+  });
+
+  it('normalizes canonical URL and supports custom robots directive', () => {
+    renderHook(() =>
+      useSeo('404', 'Missing', {
+        url: 'https://example.com/page/?foo=bar#section',
+        robots: 'noindex, nofollow',
+      })
+    );
+    expect(document.head.querySelector('link[rel="canonical"]')?.getAttribute('href')).toBe('https://example.com/page');
+    expect(getMetaContent('robots')).toBe('noindex, nofollow');
   });
 
   it('sets absolute image URL correctly', () => {

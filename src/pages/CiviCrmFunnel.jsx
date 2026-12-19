@@ -27,7 +27,7 @@ const CiviCrmFunnel = () => {
     {
       image: '/logo.png',
       url: globalThis.location ? new URL(source, globalThis.location.origin).href : undefined,
-      keywords: 'CiviCRM, fundaciones, Barcelona, tercer sector, CRM, modelo 182, donativos'
+      keywords: t('civiFunnelBcn.seo.keywords', 'CiviCRM, fundaciones, Barcelona, tercer sector, CRM, modelo 182, donativos'),
     }
   );
 

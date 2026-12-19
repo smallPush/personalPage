@@ -215,8 +215,9 @@
     },
     "notices": {
         "title": "News",
-        "seoTitle": "News and Updates - SmallPush",
-        "seoDescription": "Stay up to date with the latest news, updates and articles about CiviCRM, Drupal and technology from SmallPush.",
+        "seoTitle": "Guides & Tutorials: CiviCRM, Modelo 182, Donations & Drupal | SmallPush",
+        "seoDescription": "Technical articles and practical guides on CiviCRM, payment integrations, tax automation for nonprofits and software engineering.",
+        "seoKeywords": "CiviCRM tutorials, CiviCRM guides, modelo 182, Redsys CiviCRM payments, Drupal nonprofit",
         "back": "Back to News",
         "itemTitle": "News Detail",
         "notFound": "News item not found.",
@@ -263,7 +264,8 @@
     "eventFunnel": {
         "seo": {
             "title": "Event funnel for nonprofits and foundations - SmallPush",
-            "description": "Landing page, attendee registration, attendance tracking and payments for nonprofit events."
+            "description": "Landing page, attendee registration, attendance tracking and payments for nonprofit events.",
+            "keywords": "nonprofit events, event registration, foundation ticketing, donation gateway, CiviCRM events"
         },
         "hero": {
             "title": "Events connected",
@@ -396,7 +398,8 @@
     "civiFunnelBcn": {
         "seo": {
             "title": "CiviCRM Integration for Foundations in Barcelona - SmallPush",
-            "description": "Centralize member management, donations, and tax models for your foundation with CiviCRM."
+            "description": "Centralize member management, donations, and tax models for your foundation with CiviCRM.",
+            "keywords": "CiviCRM Barcelona, foundations Barcelona, CRM Catalonia, modelo 182, donations, nonprofit"
         },
         "hero": {
             "title": "CiviCRM for foundations",
@@ -527,5 +530,15 @@
         "manageBody": "You can update or withdraw your consent at any time using the settings panel or the “Cookie settings” link in the footer.",
         "manageButton": "Open cookie settings",
         "relatedPrivacy": "View privacy policy"
+    },
+    "notFound": {
+        "seo": {
+            "title": "Page not found | SmallPush",
+            "description": "The requested page does not exist or has moved."
+        },
+        "title": "Page not found",
+        "description": "The URL you opened does not exist or has moved. You can return to the home page or browse our CiviCRM guides.",
+        "homeCta": "Back to home",
+        "newsCta": "Browse guides"
     }
 }

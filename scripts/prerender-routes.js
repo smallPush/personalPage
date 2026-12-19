@@ -43,26 +43,22 @@ const staticRouteMeta = {
     image: `${BASE_URL}/images/donor-team.webp`,
   },
   '/event-funnel': {
-    title: 'Funnel de Eventos para ONGs y Fundaciones | Registro y Pagos - SmallPush',
-    description: 'Landing de eventos, registro de inscripciones, control de asistencia (check-in) y cobros integrados con CiviCRM (Redsys, Bizum, Stripe).',
-    keywords: 'eventos ONG, registro eventos, ticketing fundaciones, pasarela donaciones, CiviCRM eventos'
+    ...spanish.eventFunnel.seo,
   },
   '/fundaciones-barcelona': {
-    title: 'Consultoría CiviCRM para Fundaciones en Barcelona y Cataluña - SmallPush',
-    description: 'Centraliza la gestión de socios, automatiza remesas SEPA, certificados de donación y presentación del Modelo 182 de Hacienda para tu fundación.',
-    keywords: 'CiviCRM Barcelona, fundaciones Barcelona, CRM fundaciones Cataluña, modelo 182, donativos, tercer sector'
+    ...spanish.civiFunnelBcn.seo,
   },
   '/news': {
-    title: 'Guías y Tutoriales: CiviCRM, Modelo 182, Donaciones y Drupal - SmallPush',
-    description: 'Artículos técnicos y guías prácticas sobre CiviCRM, integraciones de pago, automatización fiscal para ONGs y desarrollo de software.',
-    keywords: 'CiviCRM tutoriales, guías CiviCRM, modelo 182, pagos Redsys CiviCRM, Drupal ONG'
+    title: spanish.notices.seoTitle,
+    description: spanish.notices.seoDescription,
+    keywords: spanish.notices.seoKeywords,
   },
   '/privacidad': {
     ...spanish.privacy.seo,
   },
   '/cookies': {
     ...spanish.cookiesPolicy.seo,
-  }
+  },
 };
 
 const escapeHtml = (str = '') =>
@@ -77,8 +73,9 @@ function generateHtmlForRoute(route, meta, body, noticeData = null) {
   const fullUrl = route === '/' ? BASE_URL : `${BASE_URL}${route}`;
   const title = meta.title;
   const description = meta.description;
-  const keywords = meta.keywords;
+  const keywords = meta.keywords || '';
   const imageUrl = meta.image || `${BASE_URL}/logo.png`;
+  const ogType = noticeData ? 'article' : 'website';
 
   // Update Title
   html = html.replace(/<title>[\s\S]*?<\/title>/i, `<title>${escapeHtml(title)}</title>`);
@@ -104,6 +101,10 @@ function generateHtmlForRoute(route, meta, body, noticeData = null) {
 
   // Update Open Graph
   html = html.replace(
+    /<meta property="og:type"[\s\S]*?content="[\s\S]*?"\s*\/?>/i,
+    `<meta property="og:type" content="${ogType}" />`
+  );
+  html = html.replace(
     /<meta property="og:title"[\s\S]*?content="[\s\S]*?"\s*\/?>/i,
     `<meta property="og:title" content="${escapeHtml(title)}" />`
   );
@@ -120,25 +121,25 @@ function generateHtmlForRoute(route, meta, body, noticeData = null) {
     `<meta property="og:image" content="${imageUrl}" />`
   );
 
-  // Update Twitter Cards
+  // Update Twitter Cards (standard name attribute)
   html = html.replace(
-    /<meta property="twitter:title"[\s\S]*?content="[\s\S]*?"\s*\/?>/i,
-    `<meta property="twitter:title" content="${escapeHtml(title)}" />`
+    /<meta (?:name|property)="twitter:title"[\s\S]*?content="[\s\S]*?"\s*\/?>/i,
+    `<meta name="twitter:title" content="${escapeHtml(title)}" />`
   );
   html = html.replace(
-    /<meta property="twitter:description"[\s\S]*?content="[\s\S]*?"\s*\/?>/i,
-    `<meta property="twitter:description" content="${escapeHtml(description)}" />`
+    /<meta (?:name|property)="twitter:description"[\s\S]*?content="[\s\S]*?"\s*\/?>/i,
+    `<meta name="twitter:description" content="${escapeHtml(description)}" />`
   );
   html = html.replace(
-    /<meta property="twitter:url"[\s\S]*?content="[\s\S]*?"\s*\/?>/i,
-    `<meta property="twitter:url" content="${fullUrl}" />`
+    /<meta (?:name|property)="twitter:url"[\s\S]*?content="[\s\S]*?"\s*\/?>/i,
+    `<meta name="twitter:url" content="${fullUrl}" />`
   );
   html = html.replace(
-    /<meta property="twitter:image"[\s\S]*?content="[\s\S]*?"\s*\/?>/i,
-    `<meta property="twitter:image" content="${imageUrl}" />`
+    /<meta (?:name|property)="twitter:image"[\s\S]*?content="[\s\S]*?"\s*\/?>/i,
+    `<meta name="twitter:image" content="${imageUrl}" />`
   );
 
-  // If this is a specific notice / article, inject Article JSON-LD
+  // If this is a specific notice / article, inject Article JSON-LD with stable id
   if (noticeData) {
     const articleLd = {
       "@context": "https://schema.org",
@@ -148,8 +149,8 @@ function generateHtmlForRoute(route, meta, body, noticeData = null) {
       "image": imageUrl,
       "datePublished": noticeData.date,
       "author": {
-        "@type": "Person",
-        "name": "Ruben",
+        "@type": "Organization",
+        "name": "SmallPush",
         "url": BASE_URL
       },
       "publisher": {
@@ -166,12 +167,12 @@ function generateHtmlForRoute(route, meta, body, noticeData = null) {
       }
     };
 
-    const schemaSnippet = `\n  <script type="application/ld+json">\n${JSON.stringify(articleLd, null, 2)}\n  </script>`;
+    const schemaSnippet = `\n  <script id="article-jsonld" type="application/ld+json">\n${JSON.stringify(articleLd, null, 2)}\n  </script>`;
     html = html.replace('</head>', `${schemaSnippet}\n</head>`);
   }
 
   // Remove SPA redirect script on prerendered pages so they don't loop or redirect
-  // when loaded directly from their respective subfolder
+  // when loaded directly from their respective path
   if (route !== '/') {
     html = html.replace(/<script type="text\/javascript">\s*\/\/ Single Page Apps for GitHub Pages[\s\S]*?<\/script>/i, '');
   }
@@ -180,7 +181,20 @@ function generateHtmlForRoute(route, meta, body, noticeData = null) {
 }
 
 function writeRoute(route, html) {
-  const targetDir = path.join(DIST_DIR, route.slice(1));
+  if (route === '/') {
+    fs.writeFileSync(path.join(DIST_DIR, 'index.html'), html);
+    console.log(`✓ Prerendered ${route}`);
+    return;
+  }
+
+  const relative = route.slice(1);
+  // Write both <route>.html (served directly without 301 on GitHub Pages)
+  // and <route>/index.html (so trailing-slash URLs also work).
+  const flatFile = path.join(DIST_DIR, `${relative}.html`);
+  fs.mkdirSync(path.dirname(flatFile), { recursive: true });
+  fs.writeFileSync(flatFile, html);
+
+  const targetDir = path.join(DIST_DIR, relative);
   fs.mkdirSync(targetDir, { recursive: true });
   fs.writeFileSync(path.join(targetDir, 'index.html'), html);
   console.log(`✓ Prerendered ${route}`);

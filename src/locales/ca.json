@@ -215,8 +215,9 @@
     },
     "notices": {
         "title": "Notícies",
-        "seoTitle": "Notícies i Novetats - SmallPush",
-        "seoDescription": "Mantigues-te al dia amb les últimes notícies, actualitzacions i articles sobre CiviCRM, Drupal i tecnologia de SmallPush.",
+        "seoTitle": "Guies i Tutorials: CiviCRM, Model 182, Donacions i Drupal | SmallPush",
+        "seoDescription": "Articles tècnics i guies pràctiques sobre CiviCRM, integracions de pagament, automatització fiscal per a ONG i desenvolupament de programari.",
+        "seoKeywords": "CiviCRM tutorials, guies CiviCRM, model 182, pagaments Redsys CiviCRM, Drupal ONG",
         "back": "Tornar a Notícies",
         "itemTitle": "Detall de Notícia",
         "notFound": "Notícia no trobada.",
@@ -263,7 +264,8 @@
     "eventFunnel": {
         "seo": {
             "title": "Embut d'esdeveniments per a fundacions i organitzacions - SmallPush",
-            "description": "Landing, registre d'assistents, control d'assistencia i pagaments per a esdeveniments d'organitzacions sense anim de lucre."
+            "description": "Landing, registre d'assistents, control d'assistència i pagaments per a esdeveniments d'organitzacions sense ànim de lucre.",
+            "keywords": "esdeveniments ONG, registre esdeveniments, ticketing fundacions, passarel·la donacions, CiviCRM esdeveniments"
         },
         "hero": {
             "title": "Esdeveniments connectats",
@@ -396,7 +398,8 @@
     "civiFunnelBcn": {
         "seo": {
             "title": "Integració CiviCRM per a Fundacions a Barcelona - SmallPush",
-            "description": "Centralitza la gestió de socis, donatius i models fiscals de la teva fundació amb CiviCRM."
+            "description": "Centralitza la gestió de socis, donatius i models fiscals de la teva fundació amb CiviCRM.",
+            "keywords": "CiviCRM Barcelona, fundacions Barcelona, CRM fundacions Catalunya, model 182, donatius, tercer sector"
         },
         "hero": {
             "title": "CiviCRM per a fundacions",
@@ -527,5 +530,15 @@
         "manageBody": "Pots modificar o retirar el teu consentiment en qualsevol moment des del panell de configuració de cookies o mitjançant l’enllaç «Configurar cookies» del peu de pàgina.",
         "manageButton": "Obrir configuració de cookies",
         "relatedPrivacy": "Veure política de privacitat"
+    },
+    "notFound": {
+        "seo": {
+            "title": "Pàgina no trobada | SmallPush",
+            "description": "La pàgina sol·licitada no existeix o ha canviat d’adreça."
+        },
+        "title": "Pàgina no trobada",
+        "description": "L’adreça que has obert no existeix o s’ha mogut. Pots tornar a l’inici o explorar les nostres guies sobre CiviCRM.",
+        "homeCta": "Tornar a l’inici",
+        "newsCta": "Veure guies"
     }
 }

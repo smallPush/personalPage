@@ -9,42 +9,45 @@ const __dirname = path.dirname(__filename);
 const BASE_URL = 'https://smallpush.org';
 const PUBLIC_DIR = path.join(__dirname, '../public');
 
-// Define static routes
+const latestNoticeDate = notices.reduce(
+  (latest, notice) => (notice.date > latest ? notice.date : latest),
+  '2026-01-01',
+);
+
 const staticRoutes = [
-  '/',
-  '/donor-funnel',
-  '/event-funnel',
-  '/fundaciones-barcelona',
-  '/news',
-  '/privacidad',
-  '/cookies'
+  { path: '/', lastmod: '2026-12-19', priority: '1.0' },
+  { path: '/donor-funnel', lastmod: '2026-12-19', priority: '0.8' },
+  { path: '/event-funnel', lastmod: '2026-12-19', priority: '0.8' },
+  { path: '/fundaciones-barcelona', lastmod: '2026-12-19', priority: '0.8' },
+  { path: '/news', lastmod: latestNoticeDate, priority: '0.8' },
+  { path: '/privacidad', lastmod: '2026-12-19', priority: '0.5' },
+  { path: '/cookies', lastmod: '2026-12-19', priority: '0.5' },
 ];
 
-// Generate dynamic routes from notices
-const dynamicRoutes = notices.map(notice => `/news/${notice.id}`);
+const dynamicRoutes = notices.map((notice) => ({
+  path: `/news/${notice.id}`,
+  lastmod: notice.date,
+  priority: '0.8',
+}));
 
-// Combine all routes
 const routes = [...staticRoutes, ...dynamicRoutes];
 
-// Generate XML content
 const sitemapContent = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${routes.map(route => `
+${routes.map(({ path: routePath, lastmod, priority }) => `
   <url>
-    <loc>${route === '/' ? BASE_URL : `${BASE_URL}${route}`}</loc>
-    <lastmod>${new Date().toISOString().split('T')[0]}</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>${route === '/' ? '1.0' : '0.8'}</priority>
+    <loc>${routePath === '/' ? BASE_URL : `${BASE_URL}${routePath}`}</loc>
+    <lastmod>${lastmod}</lastmod>
+    <changefreq>${routePath === '/privacidad' || routePath === '/cookies' ? 'yearly' : 'weekly'}</changefreq>
+    <priority>${priority}</priority>
   </url>
 `).join('')}
 </urlset>`;
 
-// Ensure public directory exists (it should, but good practice)
 if (!fs.existsSync(PUBLIC_DIR)) {
   fs.mkdirSync(PUBLIC_DIR, { recursive: true });
 }
 
-// Write sitemap.xml
 const sitemapPath = path.join(PUBLIC_DIR, 'sitemap.xml');
 fs.writeFileSync(sitemapPath, sitemapContent);
 

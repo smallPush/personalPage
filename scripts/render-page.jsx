@@ -10,6 +10,7 @@ import EventFunnel from '../src/pages/EventFunnel';
 import CiviCrmFunnel from '../src/pages/CiviCrmFunnel';
 import PrivacyPolicy from '../src/pages/PrivacyPolicy';
 import CookiesPolicy from '../src/pages/CookiesPolicy';
+import NotFound from '../src/pages/NotFound';
 import { ThemeProvider } from '../src/context/ThemeContext';
 import { translationOptions } from '../src/translations';
 
@@ -20,6 +21,7 @@ const ssrPages = {
   CiviCrmFunnel,
   PrivacyPolicy,
   CookiesPolicy,
+  NotFound,
 };
 
 export async function createPageRenderer() {

@@ -22,7 +22,7 @@ export default function EventFunnel() {
     {
       image: '/logo.png',
       url: globalThis.location?.href,
-      keywords: 'event funnel, nonprofit events, registrations, attendance, payments, CiviCRM',
+      keywords: t('eventFunnel.seo.keywords', 'event funnel, nonprofit events, registrations, attendance, payments, CiviCRM'),
     },
   );
 

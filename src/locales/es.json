@@ -215,8 +215,9 @@
     },
     "notices": {
         "title": "Noticias",
-        "seoTitle": "Noticias y Novedades - SmallPush",
-        "seoDescription": "Mantente al día con las últimas noticias, actualizaciones y artículos sobre CiviCRM, Drupal y tecnología de SmallPush.",
+        "seoTitle": "Guías y Tutoriales: CiviCRM, Modelo 182, Donaciones y Drupal | SmallPush",
+        "seoDescription": "Artículos técnicos y guías prácticas sobre CiviCRM, integraciones de pago, automatización fiscal para ONG y desarrollo de software.",
+        "seoKeywords": "CiviCRM tutoriales, guías CiviCRM, modelo 182, pagos Redsys CiviCRM, Drupal ONG",
         "back": "Volver a Noticias",
         "itemTitle": "Detalle de Noticia",
         "notFound": "Noticia no encontrada.",
@@ -262,8 +263,9 @@
     },
     "eventFunnel": {
         "seo": {
-            "title": "Funnel de eventos para fundaciones y organizaciones - SmallPush",
-            "description": "Landing, registro de asistentes, control de asistencia y pagos para eventos de organizaciones sin ánimo de lucro."
+            "title": "Funnel de Eventos para ONG y Fundaciones | Registro y Pagos - SmallPush",
+            "description": "Landing de eventos, registro de inscripciones, control de asistencia (check-in) y cobros integrados con CiviCRM (Redsys, Bizum, Stripe).",
+            "keywords": "eventos ONG, registro eventos, ticketing fundaciones, pasarela donaciones, CiviCRM eventos"
         },
         "hero": {
             "title": "Eventos conectados",
@@ -395,8 +397,9 @@
     },
     "civiFunnelBcn": {
         "seo": {
-            "title": "Integración CiviCRM para Fundaciones en Barcelona - SmallPush",
-            "description": "Centraliza la gestión de socios, donativos y modelos fiscales de tu fundación con CiviCRM."
+            "title": "Consultoría CiviCRM para Fundaciones en Barcelona y Cataluña - SmallPush",
+            "description": "Centraliza la gestión de socios, automatiza remesas SEPA, certificados de donación y presentación del Modelo 182 de Hacienda para tu fundación.",
+            "keywords": "CiviCRM Barcelona, fundaciones Barcelona, CRM fundaciones Cataluña, modelo 182, donativos, tercer sector"
         },
         "hero": {
             "title": "CiviCRM para fundaciones",
@@ -527,5 +530,15 @@
         "manageBody": "Puedes modificar o retirar tu consentimiento en cualquier momento desde el panel de configuración de cookies o mediante el enlace «Configurar cookies» del pie de página.",
         "manageButton": "Abrir configuración de cookies",
         "relatedPrivacy": "Ver política de privacidad"
+    },
+    "notFound": {
+        "seo": {
+            "title": "Página no encontrada | SmallPush",
+            "description": "La página solicitada no existe o ha cambiado de dirección."
+        },
+        "title": "Página no encontrada",
+        "description": "La dirección que has abierto no existe o se ha movido. Puedes volver al inicio o explorar nuestras guías sobre CiviCRM.",
+        "homeCta": "Volver al inicio",
+        "newsCta": "Ver guías"
     }
 }

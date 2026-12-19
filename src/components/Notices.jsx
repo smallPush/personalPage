@@ -230,25 +230,62 @@ const Notices = ({ singleNoticeId, initialPosts }) => {
         };
     }, [currentLang, displayNotices, singleNoticeId]);
 
-    const jsonLd = currentNotice && !initialPosts ? {
-        "@context": "https://schema.org",
-        "@type": "NewsArticle",
-        "headline": getLocalizedField(currentNotice.seoTitle),
-        "datePublished": currentNotice.date,
-        "description": getLocalizedField(currentNotice.seoDescription),
-        "author": {
-            "@type": "Organization",
-            "name": "SmallPush"
+    useEffect(() => {
+        if (typeof document === 'undefined') return undefined;
+
+        const existing = document.getElementById('article-jsonld');
+        if (!currentNotice) {
+            existing?.remove();
+            return undefined;
         }
-    } : null;
+
+        const origin = window.location.origin;
+        const articleUrl = `${origin}/news/${currentNotice.id}`;
+        const imageUrl = currentNotice.image?.startsWith('http')
+            ? currentNotice.image
+            : `${origin}${currentNotice.image || '/logo.png'}`;
+
+        const articleLd = {
+            '@context': 'https://schema.org',
+            '@type': 'Article',
+            headline: getLocalizedField(currentNotice.seoTitle),
+            description: getLocalizedField(currentNotice.seoDescription),
+            image: imageUrl,
+            datePublished: currentNotice.date,
+            author: {
+                '@type': 'Organization',
+                name: 'SmallPush',
+                url: origin,
+            },
+            publisher: {
+                '@type': 'Organization',
+                name: 'SmallPush',
+                logo: {
+                    '@type': 'ImageObject',
+                    url: `${origin}/logo.png`,
+                },
+            },
+            mainEntityOfPage: {
+                '@type': 'WebPage',
+                '@id': articleUrl,
+            },
+        };
+
+        const script = existing || document.createElement('script');
+        script.id = 'article-jsonld';
+        script.type = 'application/ld+json';
+        script.textContent = JSON.stringify(articleLd);
+        if (!existing) {
+            document.head.appendChild(script);
+        }
+
+        return () => {
+            document.getElementById('article-jsonld')?.remove();
+        };
+    }, [currentNotice, getLocalizedField]);
 
     return (
         <div id="notices">
-            {jsonLd && (
-                <script type="application/ld+json">
-                    {JSON.stringify(jsonLd)}
-                </script>
-            )}
             {singleNoticeId ? (
                 <div className="notice-back">
                     <Link to="/news" className="editorial-button editorial-button--text">
