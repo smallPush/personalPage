@@ -9,12 +9,14 @@
 - Install: `npm ci`
 - Dev server: `npm run dev`
 - Build: `npm run build`
+- Check before deployment: `npm run check` (lint and tests)
 - Lint: `npm run lint`
 - Tests (all): `npm run test` (Vitest + jsdom)
 - Single test file: `npx vitest run src/path/to/file.test.jsx`
 - Regenerate sitemap after changing notices/routes: `npm run sitemap`
 
 ## Testing / Tooling Quirks
+- CI uses Node 20. On Node 26, use `NODE_OPTIONS=--no-experimental-webstorage npm run check` so jsdom provides localStorage.
 - Vitest setup file is `src/setupTests.js` (configured in `vite.config.js`).
 - There is also `src/test/setup.js`, but it is not referenced by Vitest config.
 - Some tests stub Vite env vars (`vi.stubEnv(...)`), so keep env-dependent logic in `import.meta.env` form.
