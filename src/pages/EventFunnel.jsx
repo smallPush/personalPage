@@ -2,13 +2,14 @@ import { useTranslation } from 'react-i18next';
 import { HashLink } from 'react-router-hash-link';
 import { contactHref } from '../config/contact';
 import useSeo from '../utils/useSeo';
+import Icon from '../components/Icon';
 
 const contact = contactHref({ topic: 'events', source: '/event-funnel' });
 const snapshot = ['registrations', 'payments', 'attendance', 'followup'];
 const benefits = [
-  ['registration', 'fa-ticket'],
-  ['payments', 'fa-credit-card'],
-  ['attendance', 'fa-clipboard-check'],
+  ['registration', 'ticket'],
+  ['payments', 'credit-card'],
+  ['attendance', 'clipboard-check'],
 ];
 const steps = [1, 2, 3, 4];
 const deliverables = [1, 2, 3, 4, 5];
@@ -61,7 +62,7 @@ export default function EventFunnel() {
         <div className="editorial-grid editorial-grid--three">
           {benefits.map(([id, icon]) => (
             <div className="editorial-card" key={id}>
-              <i className={`editorial-icon fa-solid ${icon}`} aria-hidden="true" />
+              <span className="editorial-icon"><Icon name={icon} /></span>
               <h3>{t(`eventFunnel.value.${id}.title`)}</h3>
               <p>{t(`eventFunnel.value.${id}.text`)}</p>
             </div>

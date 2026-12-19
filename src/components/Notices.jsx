@@ -1,5 +1,4 @@
 import React, { useState, useMemo, useCallback, useEffect } from 'react';
-import { Form } from 'react-bootstrap';
 import ReactMarkdown from 'react-markdown';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
@@ -9,6 +8,7 @@ import { contactHref, GUIDE_TOPICS } from '../config/contact';
 import useSeo from '../utils/useSeo';
 import remarkGfm from 'remark-gfm';
 import MermaidChart from './MermaidChart';
+import Icon from './Icon';
 
 
 // Pre-load all markdown files at build time
@@ -176,9 +176,10 @@ const NoticeFilter = ({ selectedTag, setSelectedTag, t }) => {
     return (
         <div className="editorial-card notice-filter">
             <div className="notice-search">
-                <i className="fa-solid fa-magnifying-glass" aria-hidden="true" />
-                <Form.Control
+                <Icon name="magnifying-glass" size={16} className="notice-search__icon" />
+                <input
                     type="text"
+                    className="form-control"
                     aria-label={t('notices.searchTagsPlaceholder', 'Search tags...')}
                     placeholder={t('notices.searchTagsPlaceholder', 'Search tags...')}
                     value={tagSearch}

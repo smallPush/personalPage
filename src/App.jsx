@@ -56,12 +56,12 @@ function App({ initialPosts, prerender = false, pages = defaultPages }) {
   );
 
   return (
-    <div className="d-flex flex-column min-vh-100">
+    <div className="app-shell">
       <a href="#main-content" className="skip-link">
         {t('a11y.skipToContent', 'Saltar al contenido principal')}
       </a>
       <Navigation />
-      <main id="main-content" tabIndex={-1} className="flex-grow-1">
+      <main id="main-content" tabIndex={-1} className="app-main">
         {prerender ? routes : (
           <Suspense fallback={<div className="page-wrap editorial-page" aria-busy="true" />}>
             {routes}

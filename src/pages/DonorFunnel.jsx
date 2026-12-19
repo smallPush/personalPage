@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { HashLink } from 'react-router-hash-link';
 import { contactHref } from '../config/contact';
 import useSeo from '../utils/useSeo';
+import Icon from '../components/Icon';
 
 const contactUrl = contactHref({ topic: 'donors', source: '/donor-funnel' });
 const heroImage = '/images/donor-team.webp';
@@ -55,7 +56,7 @@ export default function DonorFunnel() {
           />
           <figcaption className="donor-example">
             <span className="donor-example__icon" aria-hidden="true">
-              <i className="fa-regular fa-comment-dots" />
+              <Icon name="comment-dots" size={16} />
             </span>
             <div>
               <span className="donor-example__label">{t('donorFunnel.hero.exampleLabel')}</span>

@@ -1,13 +1,14 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import Icon from './Icon';
 
 const services = [
-  ['civi', 'fa-address-book'],
-  ['drupal', 'fa-code'],
-  ['payment', 'fa-credit-card'],
-  ['fiscal', 'fa-file-invoice'],
-  ['ads', 'fa-chart-line'],
-  ['ai', 'fa-wand-magic-sparkles'],
+  ['civi', 'address-book'],
+  ['drupal', 'code'],
+  ['payment', 'credit-card'],
+  ['fiscal', 'file-invoice'],
+  ['ads', 'chart-line'],
+  ['ai', 'wand-magic-sparkles'],
 ];
 
 export default function Services() {
@@ -24,7 +25,7 @@ export default function Services() {
           const title = t(`services.${id}.title`);
           return (
             <div className={`editorial-card service-card${isExpanded ? ' editorial-card--accent' : ''}`} key={id}>
-              <i className={`editorial-icon fa-solid ${icon}`} aria-hidden="true" />
+              <span className="editorial-icon"><Icon name={icon} /></span>
               <h3>{title}</h3>
               <p>{t(`services.${id}.text`)}</p>
               <div id={detailsId} className="service-card__details" hidden={!isExpanded}>

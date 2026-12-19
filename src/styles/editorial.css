@@ -733,7 +733,7 @@
   align-self: start;
 }
 
-.notice-search > i,
+.notice-search > svg,
 .notice-search__clear {
   position: absolute;
   top: 50%;
@@ -741,8 +741,9 @@
   color: var(--site-muted);
 }
 
-.notice-search > i {
+.notice-search > svg {
   left: 0.85rem;
+  pointer-events: none;
 }
 
 .notice-search input {

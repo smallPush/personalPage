@@ -1,11 +1,10 @@
 import { useState, useEffect, useMemo } from 'react';
-import { Navbar, Nav, Container } from 'react-bootstrap';
 import { useTranslation } from 'react-i18next';
-import { LinkContainer } from 'react-router-bootstrap';
-import { useLocation } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { HashLink } from 'react-router-hash-link';
 import LanguageSelector from './LanguageSelector';
 import ThemeToggle from './ThemeToggle';
+import Icon from './Icon';
 import { NAV_LINKS } from '../config/navigation';
 
 const Navigation = () => {
@@ -35,77 +34,81 @@ const Navigation = () => {
   }, []);
 
   return (
-    <Navbar
-      expand="lg"
-      fixed="top"
-      expanded={expanded}
-      onToggle={(toggle) => setExpanded(toggle)}
-      aria-label={t('a11y.primaryNav', 'Primary navigation')}
-      className={`site-navbar ${scrolled || expanded ? 'site-navbar-scrolled' : ''}`}
-    >
-      <Container fluid="xxl" className="px-3 px-lg-4">
-        <LinkContainer to="/">
-          <Navbar.Brand className="d-flex align-items-center me-2" onClick={() => {
+    <header className={`site-navbar${scrolled || expanded ? ' site-navbar-scrolled' : ''}`}>
+      <nav
+        className="site-navbar__inner"
+        aria-label={t('a11y.primaryNav', 'Primary navigation')}
+      >
+        <Link
+          to="/"
+          className="navbar-brand"
+          onClick={() => {
             setExpanded(false);
             window.scrollTo(0, 0);
-          }}>
-            <img
-              src="/logo.svg"
-              width="36"
-              height="36"
-              className="d-inline-block me-2 rounded-1"
-              alt="SmallPush Logo"
-            />
-            <span className="fw-bold tracking-tight">SmallPush</span>
-          </Navbar.Brand>
-        </LinkContainer>
-        <Navbar.Toggle
-          aria-controls="basic-navbar-nav"
+          }}
+        >
+          <img
+            src="/logo.svg"
+            width="36"
+            height="36"
+            alt="SmallPush Logo"
+          />
+          <span className="fw-bold tracking-tight">SmallPush</span>
+        </Link>
+
+        <button
+          type="button"
+          className="navbar-toggler"
+          aria-controls="primary-nav"
           aria-expanded={expanded}
           aria-label={t('a11y.toggleMenu', 'Toggle navigation menu')}
-          className="shadow-none px-2 py-1"
-        />
-        <Navbar.Collapse id="basic-navbar-nav" className="mt-2 mt-lg-0">
-          <Nav className="ms-auto align-items-lg-center gap-1" onSelect={() => setExpanded(false)}>
+          onClick={() => setExpanded((prev) => !prev)}
+        >
+          <Icon name={expanded ? 'close' : 'menu'} size={22} />
+        </button>
+
+        <div id="primary-nav" className={`site-nav${expanded ? ' site-nav--open' : ''}`}>
+          <div className="site-nav__links">
             {NAV_LINKS.map((link, index) => {
               const isActive = link.isActive({ ...location, pathname });
-              const className = `nav-menu-link px-2 py-2 rounded-3 ${isActive ? 'nav-menu-link-active' : ''}`;
-
+              const className = `nav-menu-link${isActive ? ' nav-menu-link-active' : ''}`;
               const label = link.fallback
                 ? t(link.labelKey, link.fallback)
                 : t(link.labelKey);
 
               if (link.type === 'link') {
                 return (
-                  <LinkContainer key={link.to} to={link.to}>
-                    <Nav.Link className={className} onClick={linkHandlers[index]}>
-                      {label}
-                    </Nav.Link>
-                  </LinkContainer>
+                  <Link
+                    key={link.to}
+                    to={link.to}
+                    className={className}
+                    onClick={linkHandlers[index]}
+                  >
+                    {label}
+                  </Link>
                 );
               }
 
               return (
-                <Nav.Link
+                <HashLink
                   key={link.to}
-                  as={HashLink}
                   to={link.to}
                   className={className}
                   onClick={linkHandlers[index]}
                 >
                   {label}
-                </Nav.Link>
+                </HashLink>
               );
             })}
+          </div>
 
-            <div className="nav-utilities-wrapper ms-lg-2 pt-2 pt-lg-0 mt-2 mt-lg-0 d-flex align-items-center gap-1">
-              <ThemeToggle />
-              <LanguageSelector />
-            </div>
-          </Nav>
-        </Navbar.Collapse>
-      </Container>
-    </Navbar>
+          <div className="nav-utilities-wrapper">
+            <ThemeToggle />
+            <LanguageSelector />
+          </div>
+        </div>
+      </nav>
+    </header>
   );
 };
 

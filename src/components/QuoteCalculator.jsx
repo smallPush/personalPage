@@ -1,10 +1,11 @@
 import { useTranslation } from 'react-i18next';
 import { HashLink } from 'react-router-hash-link';
+import Icon from './Icon';
 
 const packages = [
-  { id: 'audit', icon: 'fa-file-invoice', topic: 'modelo182', featured: false },
-  { id: 'payments', icon: 'fa-credit-card', topic: 'payments', featured: true },
-  { id: 'implementation', icon: 'fa-address-book', topic: 'memberships', featured: false },
+  { id: 'audit', icon: 'file-invoice', topic: 'modelo182', featured: false },
+  { id: 'payments', icon: 'credit-card', topic: 'payments', featured: true },
+  { id: 'implementation', icon: 'address-book', topic: 'memberships', featured: false },
 ];
 
 export default function QuoteCalculator({ onSelectPackage }) {
@@ -37,7 +38,7 @@ export default function QuoteCalculator({ onSelectPackage }) {
               className={`editorial-card package-card${pkg.featured ? ' editorial-card--accent' : ''}`}
             >
               <div className="package-card__header">
-                <i className={`editorial-icon fa-solid ${pkg.icon}`} aria-hidden="true" />
+                <span className="editorial-icon"><Icon name={pkg.icon} /></span>
                 {pkg.featured && (
                   <span className="package-card__badge">{t('quote.featuredBadge')}</span>
                 )}

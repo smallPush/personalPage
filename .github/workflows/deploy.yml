@@ -41,6 +41,6 @@ jobs:
 
       - name: Show URL
         run: |
-          echo "Deployed to: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/"
+          echo "Deployed to: https://smallpush.org/"
           echo "### 🚀 Deployed Successfully!" >> $GITHUB_STEP_SUMMARY
-          echo "🔗 [Visit Site](https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/)" >> $GITHUB_STEP_SUMMARY
+          echo "🔗 [Visit SmallPush](https://smallpush.org/)" >> $GITHUB_STEP_SUMMARY

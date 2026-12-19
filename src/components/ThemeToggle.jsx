@@ -1,6 +1,7 @@
 import { useContext } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ThemeContext } from '../context/themeContextValue';
+import Icon from './Icon';
 
 export default function ThemeToggle() {
   const { t } = useTranslation();
@@ -19,7 +20,7 @@ export default function ThemeToggle() {
       aria-pressed={dark}
       title={label}
     >
-      <i className={`fa-solid ${dark ? 'fa-sun' : 'fa-moon'}`} aria-hidden="true" />
+      <Icon name={dark ? 'sun' : 'moon'} size={18} />
     </button>
   );
 }

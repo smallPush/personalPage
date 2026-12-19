@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import { Alert, Form } from 'react-bootstrap';
 import { useTranslation } from 'react-i18next';
 import { CONTACT_TOPICS, getBookingUrl } from '../config/contact';
 import useContactSubmit from '../hooks/useContactSubmit';
@@ -66,7 +65,7 @@ export default function ContactForm({ topic = '', source = '/', prefill = null }
                         <strong>{t('contact.topicLabel')}</strong> {t(`contact.topics.${selectedTopic}`)}
                     </p>
                 )}
-                <Form action={formAction} method="post" onSubmit={handleSubmit}>
+                <form action={formAction} method="post" onSubmit={handleSubmit}>
                     <div hidden>
                         <input type="text" name="_gotcha" tabIndex={-1} autoComplete="off" />
                     </div>
@@ -74,19 +73,20 @@ export default function ContactForm({ topic = '', source = '/', prefill = null }
                     {selectedTopic && <input type="hidden" name="contact_topic" value={selectedTopic} />}
 
                     <div className="contact-fields">
-                        <Form.Group controlId="contact-name">
-                            <Form.Label>{t('contact.name')}</Form.Label>
-                            <Form.Control name="name" autoComplete="name" maxLength={120} required />
-                        </Form.Group>
-                        <Form.Group controlId="contact-email">
-                            <Form.Label>{t('contact.email')}</Form.Label>
-                            <Form.Control type="email" name="email" autoComplete="email" maxLength={254} required />
-                        </Form.Group>
-                        <Form.Group controlId="contact-message" className="contact-fields__wide">
-                            <Form.Label>{t('contact.message')}</Form.Label>
-                            <Form.Control
-                                as="textarea"
+                        <div className="form-field">
+                            <label htmlFor="contact-name" className="form-label">{t('contact.name')}</label>
+                            <input id="contact-name" type="text" name="name" className="form-control" autoComplete="name" maxLength={120} required />
+                        </div>
+                        <div className="form-field">
+                            <label htmlFor="contact-email" className="form-label">{t('contact.email')}</label>
+                            <input id="contact-email" type="email" name="email" className="form-control" autoComplete="email" maxLength={254} required />
+                        </div>
+                        <div className="form-field contact-fields__wide">
+                            <label htmlFor="contact-message" className="form-label">{t('contact.message')}</label>
+                            <textarea
+                                id="contact-message"
                                 name="message"
+                                className="form-control"
                                 rows={4}
                                 value={message}
                                 placeholder={t('contact.messagePlaceholder')}
@@ -94,7 +94,7 @@ export default function ContactForm({ topic = '', source = '/', prefill = null }
                                 maxLength={3000}
                                 required
                             />
-                        </Form.Group>
+                        </div>
                     </div>
                     <div className="d-grid">
                         <button type="submit" disabled={isSubmitting} className="editorial-button editorial-button--primary">
@@ -102,11 +102,14 @@ export default function ContactForm({ topic = '', source = '/', prefill = null }
                         </button>
                     </div>
                     <p className="contact-privacy">{t('contact.privacyNote')}</p>
-                </Form>
+                </form>
                 {feedback && (
-                    <Alert className="mt-3 mb-0" variant={status === 'success' ? 'success' : 'danger'}>
+                    <div
+                        role="alert"
+                        className={`alert ${status === 'success' ? 'alert-success' : 'alert-danger'} mt-3 mb-0`}
+                    >
                         {feedback}
-                    </Alert>
+                    </div>
                 )}
                 <p className="contact-alternative">
                     {t('contact.emailAlternative')} <a href="mailto:info@smallpush.org">info@smallpush.org</a>

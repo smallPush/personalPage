@@ -1,14 +1,14 @@
-import { Form, Alert } from 'react-bootstrap';
 import { useTranslation } from 'react-i18next';
 import { useSearchParams } from 'react-router-dom';
 import { getBookingUrl } from '../config/contact';
 import useContactSubmit from '../hooks/useContactSubmit';
 import useSeo from '../utils/useSeo';
+import Icon from '../components/Icon';
 
 const benefits = [
-  ['socios', 'fa-users'],
-  ['pagos', 'fa-euro-sign'],
-  ['fiscal', 'fa-file-invoice'],
+  ['socios', 'users'],
+  ['pagos', 'euro-sign'],
+  ['fiscal', 'file-invoice'],
 ];
 const trustItems = ['response', 'noPressure', 'privacy'];
 
@@ -27,7 +27,7 @@ const CiviCrmFunnel = () => {
     {
       image: '/logo.png',
       url: globalThis.location ? new URL(source, globalThis.location.origin).href : undefined,
-      keywords: t('civiFunnelBcn.seo.keywords', 'CiviCRM, fundaciones, Barcelona, tercer sector, CRM, modelo 182, donativos'),
+      keywords: t('civiFunnelBcn.seo.keywords', 'CiviCRM, fundaciones, Barcelona, tercer sector, CRM, modelo 182, donativos')
     }
   );
 
@@ -51,7 +51,7 @@ const CiviCrmFunnel = () => {
         <div className="foundation-benefits">
           {benefits.map(([id, icon]) => (
             <div className="editorial-card" key={id}>
-              <i className={`editorial-icon fa-solid ${icon}`} aria-hidden="true" />
+              <span className="editorial-icon"><Icon name={icon} /></span>
               <div>
                 <h2>{t(`civiFunnelBcn.value.${id}.title`)}</h2>
                 <p>{t(`civiFunnelBcn.value.${id}.text`)}</p>
@@ -86,7 +86,7 @@ const CiviCrmFunnel = () => {
             )}
           </div>
           <div className="contact-panel">
-            <Form action={formAction} method="post" onSubmit={handleSubmit} className="text-start">
+            <form action={formAction} method="post" onSubmit={handleSubmit} className="text-start">
               <div hidden>
                 <input type="text" name="_gotcha" tabIndex={-1} autoComplete="off" />
               </div>
@@ -95,59 +95,67 @@ const CiviCrmFunnel = () => {
               {/^\d{1,12}$/.test(cid || '') && <input type="hidden" name="cid" value={cid} />}
 
               <div className="contact-fields">
-                <Form.Group controlId="foundationName">
-                  <Form.Label>{t('civiFunnelBcn.form.foundationName')}</Form.Label>
-                  <Form.Control
+                <div className="form-field">
+                  <label htmlFor="foundationName" className="form-label">{t('civiFunnelBcn.form.foundationName')}</label>
+                  <input
+                    id="foundationName"
                     type="text"
                     name="foundationName"
+                    className="form-control"
                     autoComplete="organization"
                     maxLength={160}
                     required
                   />
-                </Form.Group>
-                <Form.Group controlId="contactName">
-                  <Form.Label>{t('civiFunnelBcn.form.contactName', 'Persona de Contacto')}</Form.Label>
-                  <Form.Control
+                </div>
+                <div className="form-field">
+                  <label htmlFor="contactName" className="form-label">{t('civiFunnelBcn.form.contactName', 'Persona de Contacto')}</label>
+                  <input
+                    id="contactName"
                     type="text"
                     name="name"
+                    className="form-control"
                     autoComplete="name"
                     maxLength={120}
                     required
                   />
-                </Form.Group>
-                <Form.Group controlId="email">
-                  <Form.Label>{t('civiFunnelBcn.form.email', 'Correo Electrónico')}</Form.Label>
-                  <Form.Control
+                </div>
+                <div className="form-field">
+                  <label htmlFor="email" className="form-label">{t('civiFunnelBcn.form.email', 'Correo Electrónico')}</label>
+                  <input
+                    id="email"
                     type="email"
                     name="email"
+                    className="form-control"
                     autoComplete="email"
                     maxLength={254}
                     required
                   />
-                </Form.Group>
-                <Form.Group controlId="phone">
-                  <Form.Label>{t('civiFunnelBcn.form.phone')}</Form.Label>
-                  <Form.Control
+                </div>
+                <div className="form-field">
+                  <label htmlFor="phone" className="form-label">{t('civiFunnelBcn.form.phone')}</label>
+                  <input
+                    id="phone"
                     type="tel"
                     name="phone"
+                    className="form-control"
                     autoComplete="tel"
                     maxLength={40}
                   />
-                </Form.Group>
-                <Form.Group controlId="problem" className="contact-fields__wide">
-                  <Form.Label>{t('civiFunnelBcn.form.problem')}</Form.Label>
-                  <Form.Control
-                    as="textarea"
+                </div>
+                <div className="form-field contact-fields__wide">
+                  <label htmlFor="problem" className="form-label">{t('civiFunnelBcn.form.problem')}</label>
+                  <textarea
+                    id="problem"
                     rows={4}
                     name="message"
+                    className="form-control"
                     maxLength={3000}
                   />
-                </Form.Group>
+                </div>
               </div>
               <div className="d-grid">
                 <button
                   type="submit"
-
                   disabled={isSubmitting}
                   className="editorial-button editorial-button--primary"
                 >
@@ -155,11 +163,14 @@ const CiviCrmFunnel = () => {
                 </button>
               </div>
               <p className="contact-privacy">{t('contact.privacyNote')}</p>
-            </Form>
+            </form>
             {feedback && (
-              <Alert variant={status === 'success' ? 'success' : 'danger'} className="mt-3 mb-0">
+              <div
+                role="alert"
+                className={`alert ${status === 'success' ? 'alert-success' : 'alert-danger'} mt-3 mb-0`}
+              >
                 {status === 'success' ? t('civiFunnelBcn.form.success') : feedback}
-              </Alert>
+              </div>
             )}
             <p className="contact-alternative">
               {t('contact.emailAlternative')} <a href="mailto:info@smallpush.org">info@smallpush.org</a>
