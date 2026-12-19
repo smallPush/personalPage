@@ -7,6 +7,7 @@
 
 ## Commands That Matter
 - Install: `npm ci`
+- Enable the pre-commit hook once per clone with `git config --local core.hooksPath .githooks`. Run `npm run lint:staged` to check staged JS and JSX manually.
 - Dev server: `npm run dev`
 - Build: `npm run build`
 - Check before deployment: `npm run check` (lint and tests)

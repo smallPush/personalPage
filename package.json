@@ -1,7 +1,7 @@
 {
   "name": "smallpush",
   "private": true,
-  "version": "1.7.2",
+  "version": "1.7.3",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -11,7 +11,8 @@
     "prerender": "node scripts/prerender-routes.js",
     "sitemap": "node scripts/generate-sitemap.js",
     "test": "vitest run",
-    "check": "npm run lint && npm run test"
+    "check": "npm run lint && npm run test",
+    "lint:staged": "node scripts/lint-staged.js"
   },
   "dependencies": {
     "bootstrap": "^5.3.8",
