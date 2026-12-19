@@ -176,7 +176,10 @@
         "bcnFunnel": "Fundaciones Barcelona",
         "github": "GitHub",
         "location": "Barcelona · Consultoría CiviCRM para ONG y fundaciones en toda España",
-        "contactEmail": "info@smallpush.org"
+        "contactEmail": "info@smallpush.org",
+        "privacy": "Privacidad",
+        "cookies": "Cookies",
+        "cookieSettings": "Configurar cookies"
     },
     "contact": {
         "title": "Solicita tu diagnóstico gratuito",
@@ -233,13 +236,14 @@
     "cookies": {
         "banner": {
             "text": "Usamos cookies necesarias y, si lo permites, cookies de analítica.",
+            "moreInfo": "Política de cookies",
             "acceptAll": "Aceptar todas",
             "rejectAll": "Rechazar todas",
             "settings": "Configurar"
         },
         "settings": {
             "title": "Configuración de cookies",
-            "description": "Elija qué cookies desea permitir. Algunas cookies son necesarias para que el sitio web funcione correctamente.",
+            "description": "Elige qué cookies deseas permitir. Algunas cookies son necesarias para que el sitio web funcione correctamente.",
             "necessary": {
                 "label": "Necesarias",
                 "desc": "Obligatorias para que el sitio funcione correctamente. No se pueden desactivar."
@@ -248,6 +252,11 @@
                 "label": "Analíticas",
                 "desc": "Nos ayudan a entender cómo los visitantes interactúan con el sitio web."
             },
+            "ads": {
+                "label": "Publicidad y medición",
+                "desc": "Permiten medir el rendimiento de campañas y el uso de señales publicitarias de Google."
+            },
+            "close": "Cerrar",
             "save": "Guardar preferencias"
         }
     },
@@ -437,5 +446,86 @@
             "text": "El repositorio incluye un entorno reproducible y una guía para desplegarlo con Docker Compose o Dokploy."
         },
         "link": "Ver el código y la guía en GitHub"
+    },
+    "privacy": {
+        "seo": {
+            "title": "Política de privacidad | SmallPush",
+            "description": "Información sobre el tratamiento de datos personales en SmallPush, finalidad, base legal, encargados y derechos RGPD.",
+            "keywords": "política de privacidad, RGPD, protección de datos, SmallPush"
+        },
+        "title": "Política de privacidad",
+        "intro": "Tratamos los datos personales que nos envías con transparencia y conforme al Reglamento General de Protección de Datos (RGPD).",
+        "updated": "Última actualización: diciembre de 2026",
+        "relatedCookies": "Ver política de cookies",
+        "sections": {
+            "controller": {
+                "title": "Responsable del tratamiento",
+                "body": "SmallPush (Barcelona, España). Correo electrónico de contacto: info@smallpush.org."
+            },
+            "purpose": {
+                "title": "Finalidad del tratamiento",
+                "body": "Atender las consultas enviadas a través de los formularios de contacto o por correo electrónico, preparar presupuestos y coordinar la sesión de diagnóstico solicitada. No enviamos boletines comerciales ni cedemos tus datos a terceros con fines de marketing."
+            },
+            "legalBasis": {
+                "title": "Base legal",
+                "body": "El consentimiento que otorgas al enviar el formulario y la aplicación de medidas precontractuales cuando solicitas información o presupuesto."
+            },
+            "processors": {
+                "title": "Encargados del tratamiento",
+                "body": "Los formularios de contacto se procesan mediante Formspree como proveedor de entrega de mensajes. Si aceptas cookies de analítica, también utilizamos Google Analytics 4 para estadísticas agregadas de uso del sitio."
+            },
+            "retention": {
+                "title": "Plazo de conservación",
+                "body": "Conservamos los datos únicamente durante el tiempo necesario para responder a tu consulta, mantener una eventual relación profesional y cumplir con las obligaciones legales aplicables."
+            },
+            "rights": {
+                "title": "Tus derechos",
+                "body": "Puedes ejercer los derechos de acceso, rectificación, supresión, oposición, limitación del tratamiento y portabilidad escribiendo a info@smallpush.org.",
+                "aepdPrefix": "También tienes derecho a presentar una reclamación ante la Agencia Española de Protección de Datos (AEPD) en"
+            }
+        }
+    },
+    "cookiesPolicy": {
+        "seo": {
+            "title": "Política de cookies | SmallPush",
+            "description": "Qué cookies y almacenamiento local utiliza SmallPush y cómo configurar o revocar tu consentimiento.",
+            "keywords": "política de cookies, consentimiento, analítica, SmallPush"
+        },
+        "title": "Política de cookies",
+        "intro": "Solo cargamos cookies no esenciales si nos das tu consentimiento explícito, y puedes cambiar o retirar tu decisión en cualquier momento.",
+        "updated": "Última actualización: diciembre de 2026",
+        "whatTitle": "¿Qué son las cookies y el almacenamiento local?",
+        "whatBody": "Son pequeños archivos o claves guardadas en tu navegador para recordar preferencias técnicas (como el tema claro u oscuro) o, únicamente con tu permiso, medir el uso de la web.",
+        "listTitle": "Cookies y almacenamiento que utilizamos",
+        "table": {
+            "name": "Identificador",
+            "type": "Tipo",
+            "purpose": "Finalidad",
+            "duration": "Duración"
+        },
+        "items": {
+            "theme": {
+                "name": "app-theme",
+                "type": "Necesaria (localStorage)",
+                "purpose": "Recordar si prefieres el modo claro u oscuro.",
+                "duration": "Persistente en el navegador"
+            },
+            "consent": {
+                "name": "cookie-consent-preferences",
+                "type": "Necesaria (localStorage)",
+                "purpose": "Guardar tu decisión sobre el uso de cookies.",
+                "duration": "Persistente en el navegador"
+            },
+            "ga": {
+                "name": "_ga, _ga_*",
+                "type": "Analítica (Google Analytics 4)",
+                "purpose": "Medir visitas y páginas consultadas de forma agregada. No se carga hasta que aceptas las cookies.",
+                "duration": "Hasta 2 años (según configuración de Google)"
+            }
+        },
+        "manageTitle": "Cómo gestionar o revocar tu consentimiento",
+        "manageBody": "Puedes modificar o retirar tu consentimiento en cualquier momento desde el panel de configuración de cookies o mediante el enlace «Configurar cookies» del pie de página.",
+        "manageButton": "Abrir configuración de cookies",
+        "relatedPrivacy": "Ver política de privacidad"
     }
 }

@@ -56,6 +56,12 @@ const staticRouteMeta = {
     title: 'Guías y Tutoriales: CiviCRM, Modelo 182, Donaciones y Drupal - SmallPush',
     description: 'Artículos técnicos y guías prácticas sobre CiviCRM, integraciones de pago, automatización fiscal para ONGs y desarrollo de software.',
     keywords: 'CiviCRM tutoriales, guías CiviCRM, modelo 182, pagos Redsys CiviCRM, Drupal ONG'
+  },
+  '/privacidad': {
+    ...spanish.privacy.seo,
+  },
+  '/cookies': {
+    ...spanish.cookiesPolicy.seo,
   }
 };
 

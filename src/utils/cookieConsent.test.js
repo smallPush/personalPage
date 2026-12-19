@@ -1,15 +1,25 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { initializeConsent, updateGtagConsent, getStoredConsent, setStoredConsent, COOKIE_CONSENT_KEY } from './cookieConsent';
+import {
+    initializeConsent,
+    updateGtagConsent,
+    getStoredConsent,
+    setStoredConsent,
+    loadGoogleAnalytics,
+    COOKIE_CONSENT_KEY,
+} from './cookieConsent';
 
 describe('cookieConsent', () => {
     beforeEach(() => {
-        // Clear localStorage and mock window.gtag
         localStorage.clear();
+        document.head.querySelectorAll('script[data-ga-id]').forEach((el) => el.remove());
         window.gtag = vi.fn();
+        delete window.dataLayer;
+        vi.unstubAllEnvs();
     });
 
     afterEach(() => {
         vi.restoreAllMocks();
+        vi.unstubAllEnvs();
     });
 
     describe('getStoredConsent', () => {
@@ -23,9 +33,21 @@ describe('cookieConsent', () => {
             expect(getStoredConsent()).toEqual(consent);
         });
 
-        it('throws an error if stored consent is invalid JSON', () => {
+        it('returns null if stored consent is invalid JSON', () => {
             localStorage.setItem(COOKIE_CONSENT_KEY, '{invalid');
-            expect(() => getStoredConsent()).toThrow(SyntaxError);
+            expect(getStoredConsent()).toBeNull();
+        });
+
+        it('returns null if stored consent is not a plain object', () => {
+            localStorage.setItem(COOKIE_CONSENT_KEY, JSON.stringify(['analytics']));
+            expect(getStoredConsent()).toBeNull();
+        });
+
+        it('returns null if localStorage throws', () => {
+            vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => {
+                throw new Error('SecurityError');
+            });
+            expect(getStoredConsent()).toBeNull();
         });
     });
 
@@ -39,16 +61,54 @@ describe('cookieConsent', () => {
                 analytics_storage: 'denied',
                 ad_storage: 'granted',
                 ad_user_data: 'granted',
-                ad_personalization: 'granted'
+                ad_personalization: 'granted',
+            });
+        });
+
+        it('does not throw if localStorage.setItem fails', () => {
+            vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+                throw new Error('QuotaExceededError');
+            });
+            expect(() => setStoredConsent({ analytics: true, ads: false })).not.toThrow();
+            expect(window.gtag).toHaveBeenCalledWith('consent', 'update', {
+                analytics_storage: 'granted',
+                ad_storage: 'denied',
+                ad_user_data: 'denied',
+                ad_personalization: 'denied',
             });
         });
     });
 
+    describe('loadGoogleAnalytics', () => {
+        it('does not inject GA4 script when measurement ID is missing or invalid', () => {
+            vi.stubEnv('VITE_GA_MEASUREMENT_ID', '%VITE_GA_MEASUREMENT_ID%');
+            expect(loadGoogleAnalytics()).toBe(false);
+            expect(document.head.querySelector('script[data-ga-id]')).toBeNull();
+        });
+
+        it('injects GA4 script once when measurement ID is valid', () => {
+            vi.stubEnv('VITE_GA_MEASUREMENT_ID', 'G-TEST1234');
+            expect(loadGoogleAnalytics()).toBe(true);
+            expect(loadGoogleAnalytics()).toBe(true);
+            const scripts = document.head.querySelectorAll('script[data-ga-id="G-TEST1234"]');
+            expect(scripts).toHaveLength(1);
+            expect(scripts[0].getAttribute('src')).toBe('https://www.googletagmanager.com/gtag/js?id=G-TEST1234');
+        });
+    });
+
     describe('updateGtagConsent', () => {
-        it('does nothing if window.gtag is not a function', () => {
+        it('does nothing if window.gtag is not a function and no GA ID configured', () => {
             delete window.gtag;
-            // Should not throw an error
             expect(() => updateGtagConsent({ analytics: true, ads: true })).not.toThrow();
+        });
+
+        it('loads GA4 only when analytics or ads consent is granted', () => {
+            vi.stubEnv('VITE_GA_MEASUREMENT_ID', 'G-TEST1234');
+            updateGtagConsent({ analytics: false, ads: false });
+            expect(document.head.querySelector('script[data-ga-id]')).toBeNull();
+
+            updateGtagConsent({ analytics: true, ads: false });
+            expect(document.head.querySelector('script[data-ga-id="G-TEST1234"]')).not.toBeNull();
         });
 
         it('calls gtag with granted when analytics and ads are true', () => {
@@ -57,7 +117,7 @@ describe('cookieConsent', () => {
                 analytics_storage: 'granted',
                 ad_storage: 'granted',
                 ad_user_data: 'granted',
-                ad_personalization: 'granted'
+                ad_personalization: 'granted',
             });
         });
 
@@ -67,7 +127,7 @@ describe('cookieConsent', () => {
                 analytics_storage: 'denied',
                 ad_storage: 'denied',
                 ad_user_data: 'denied',
-                ad_personalization: 'denied'
+                ad_personalization: 'denied',
             });
         });
 
@@ -77,7 +137,7 @@ describe('cookieConsent', () => {
                 analytics_storage: 'granted',
                 ad_storage: 'denied',
                 ad_user_data: 'denied',
-                ad_personalization: 'denied'
+                ad_personalization: 'denied',
             });
         });
     });
@@ -98,7 +158,7 @@ describe('cookieConsent', () => {
                 analytics_storage: 'granted',
                 ad_storage: 'granted',
                 ad_user_data: 'granted',
-                ad_personalization: 'granted'
+                ad_personalization: 'granted',
             });
         });
     });

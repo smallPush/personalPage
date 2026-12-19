@@ -176,7 +176,10 @@
         "bcnFunnel": "Foundations Barcelona",
         "github": "GitHub",
         "location": "Barcelona · CiviCRM consulting for nonprofits and foundations across Spain",
-        "contactEmail": "info@smallpush.org"
+        "contactEmail": "info@smallpush.org",
+        "privacy": "Privacy",
+        "cookies": "Cookies",
+        "cookieSettings": "Cookie settings"
     },
     "contact": {
         "title": "Request a free consultation",
@@ -233,6 +236,7 @@
     "cookies": {
         "banner": {
             "text": "We use essential cookies and, with your permission, analytics cookies.",
+            "moreInfo": "Cookie policy",
             "acceptAll": "Accept All",
             "rejectAll": "Reject All",
             "settings": "Settings"
@@ -248,6 +252,11 @@
                 "label": "Analytics",
                 "desc": "Help us understand how visitors interact with the website."
             },
+            "ads": {
+                "label": "Advertising and measurement",
+                "desc": "Allow Google campaign measurement and ad-related consent signals."
+            },
+            "close": "Close",
             "save": "Save Preferences"
         }
     },
@@ -437,5 +446,86 @@
             "text": "The repository provides a reproducible environment and a guide to deploying it with Docker Compose or Dokploy."
         },
         "link": "View the code and guide on GitHub"
+    },
+    "privacy": {
+        "seo": {
+            "title": "Privacy Policy | SmallPush",
+            "description": "How SmallPush processes personal data, purposes, legal basis, processors and your GDPR rights.",
+            "keywords": "privacy policy, GDPR, data protection, SmallPush"
+        },
+        "title": "Privacy Policy",
+        "intro": "We handle the personal data you share with us transparently and in accordance with the General Data Protection Regulation (GDPR).",
+        "updated": "Last updated: December 2026",
+        "relatedCookies": "View cookie policy",
+        "sections": {
+            "controller": {
+                "title": "Data controller",
+                "body": "SmallPush (Barcelona, Spain). Contact email: info@smallpush.org."
+            },
+            "purpose": {
+                "title": "Purpose of processing",
+                "body": "To respond to inquiries sent via our contact forms or email, prepare proposals, and coordinate requested consultation calls. We do not send marketing newsletters or sell your data to third parties."
+            },
+            "legalBasis": {
+                "title": "Legal basis",
+                "body": "Your consent when submitting a form and pre-contractual measures when requesting information or a proposal."
+            },
+            "processors": {
+                "title": "Data processors",
+                "body": "Contact forms are processed via Formspree for message delivery. If you accept analytics cookies, we also use Google Analytics 4 for aggregate site usage statistics."
+            },
+            "retention": {
+                "title": "Retention period",
+                "body": "We retain your data only for as long as needed to respond to your inquiry, manage any subsequent professional relationship, and comply with legal obligations."
+            },
+            "rights": {
+                "title": "Your rights",
+                "body": "You may exercise your rights of access, rectification, erasure, objection, restriction, and portability by emailing info@smallpush.org.",
+                "aepdPrefix": "You also have the right to lodge a complaint with the Spanish Data Protection Agency (AEPD) at"
+            }
+        }
+    },
+    "cookiesPolicy": {
+        "seo": {
+            "title": "Cookie Policy | SmallPush",
+            "description": "Which cookies and local storage keys SmallPush uses and how to manage or withdraw your consent.",
+            "keywords": "cookie policy, consent, analytics, SmallPush"
+        },
+        "title": "Cookie Policy",
+        "intro": "Non-essential cookies are only loaded after your explicit consent, and you can change or withdraw your choice at any time.",
+        "updated": "Last updated: December 2026",
+        "whatTitle": "What are cookies and local storage?",
+        "whatBody": "They are small files or keys stored in your browser to remember technical preferences (such as light or dark theme) or, only with your permission, measure website usage.",
+        "listTitle": "Cookies and storage we use",
+        "table": {
+            "name": "Identifier",
+            "type": "Type",
+            "purpose": "Purpose",
+            "duration": "Duration"
+        },
+        "items": {
+            "theme": {
+                "name": "app-theme",
+                "type": "Necessary (localStorage)",
+                "purpose": "Remember whether you prefer light or dark mode.",
+                "duration": "Persistent in browser"
+            },
+            "consent": {
+                "name": "cookie-consent-preferences",
+                "type": "Necessary (localStorage)",
+                "purpose": "Store your cookie consent preferences.",
+                "duration": "Persistent in browser"
+            },
+            "ga": {
+                "name": "_ga, _ga_*",
+                "type": "Analytics (Google Analytics 4)",
+                "purpose": "Measure aggregate visits and page views. Not loaded until you accept cookies.",
+                "duration": "Up to 2 years (per Google settings)"
+            }
+        },
+        "manageTitle": "How to manage or withdraw your consent",
+        "manageBody": "You can update or withdraw your consent at any time using the settings panel or the “Cookie settings” link in the footer.",
+        "manageButton": "Open cookie settings",
+        "relatedPrivacy": "View privacy policy"
     }
 }

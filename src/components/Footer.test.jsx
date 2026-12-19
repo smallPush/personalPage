@@ -47,7 +47,7 @@ describe('Footer Component', () => {
     expect(translationElement).toBeInTheDocument();
   });
 
-  it('renders the GitHub link and location line', () => {
+  it('renders the GitHub link, legal links, cookie settings button and location line', () => {
     render(
       <MemoryRouter>
         <Footer />
@@ -55,6 +55,12 @@ describe('Footer Component', () => {
     );
     expect(screen.getByRole('link', { name: 'footer.github' }))
       .toHaveAttribute('href', 'https://github.com/smallPush');
+    expect(screen.getByRole('link', { name: 'footer.privacy' }))
+      .toHaveAttribute('href', '/privacidad');
+    expect(screen.getByRole('link', { name: 'footer.cookies' }))
+      .toHaveAttribute('href', '/cookies');
+    expect(screen.getByRole('button', { name: 'footer.cookieSettings' }))
+      .toBeInTheDocument();
     expect(screen.getByText('footer.location')).toBeInTheDocument();
   });
 });

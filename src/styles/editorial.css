@@ -957,6 +957,38 @@ button.notice-tag:is(:hover, [aria-pressed="true"]) {
   color: inherit;
 }
 
+/* Legal pages */
+.legal-page {
+  max-width: 56rem;
+}
+
+.legal-header {
+  padding-bottom: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.legal-section h2 {
+  font-size: clamp(1.65rem, 3vw, 2.25rem);
+}
+
+.legal-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.legal-table th,
+.legal-table td {
+  padding: 0.7rem 0.8rem;
+  border: 1px solid var(--site-line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.legal-table th {
+  background: var(--site-tint);
+  font-weight: 650;
+}
+
 @media (min-width: 620px) {
   .editorial-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));

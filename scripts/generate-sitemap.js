@@ -15,7 +15,9 @@ const staticRoutes = [
   '/donor-funnel',
   '/event-funnel',
   '/fundaciones-barcelona',
-  '/news'
+  '/news',
+  '/privacidad',
+  '/cookies'
 ];
 
 // Generate dynamic routes from notices
