@@ -24,6 +24,9 @@
   --site-error-paper: #f8eae7;
   --site-error-ink: #812f31;
   --site-error-line: #a95e5a;
+  --site-warning-paper: #fdf3e3;
+  --site-warning-ink: #7c4308;
+  --site-warning-line: #c27816;
   --site-shadow: rgb(24 39 64 / 16%);
   --site-overlay: rgb(24 39 64 / 58%);
   --font-editorial: Georgia, 'Times New Roman', serif;
@@ -57,6 +60,9 @@
   --site-error-paper: #3a282b;
   --site-error-ink: #ffc1b8;
   --site-error-line: #c77d76;
+  --site-warning-paper: #342818;
+  --site-warning-ink: #fcd38d;
+  --site-warning-line: #d99b38;
   --site-shadow: rgb(8 14 20 / 48%);
 }
 

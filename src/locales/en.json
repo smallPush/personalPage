@@ -32,7 +32,201 @@
         "flow": {
             "ariaLabel": "Interactive diagram: Bizum, Redsys and SEPA connected to CiviCRM to manage members and automate Modelo 182 reporting.",
             "members": "Members",
-            "modelo182": "Modelo 182"
+            "modelo182": "Modelo 182",
+            "modes": {
+                "label": "Workflow mode",
+                "connected": "With CiviCRM",
+                "disconnected": "Disconnected"
+            },
+            "badges": {
+                "connected": "Automated",
+                "warning": "Handled alert",
+                "disconnected": "Manual process",
+                "recurring": "Recurring active"
+            },
+            "hint": "Click any block or test a real scenario",
+            "scenariosLabel": "Test a real scenario",
+            "scenarios": {
+                "sepa-return": "SEPA bounce",
+                "missing-nif": "Missing tax ID",
+                "recurring": "Recurring dues"
+            },
+            "nodeAction": "Simulate workflow from {{name}}",
+            "cta": "Automate this workflow",
+            "idle": {
+                "connected": {
+                    "title": "Live CiviCRM simulator",
+                    "summary": "Click Bizum, Redsys, SEPA, CiviCRM, Members or Modelo 182 to watch the automated workflow step by step."
+                },
+                "disconnected": {
+                    "title": "How teams work without a connected CRM",
+                    "summary": "Each payment channel runs in its own silo while staff reconcile spreadsheets manually for memberships and tax reporting."
+                }
+            },
+            "traces": {
+                "bizum": {
+                    "connected": {
+                        "title": "Bizum donation recorded",
+                        "steps": [
+                            "Donor completes the Bizum payment",
+                            "CiviCRM creates or updates the contact record",
+                            "Ready for receipts and Modelo 182 reporting"
+                        ]
+                    },
+                    "disconnected": {
+                        "title": "Unreconciled Bizum payment",
+                        "steps": [
+                            "Funds land in the bank account",
+                            "Staff export CSV files and match rows manually",
+                            "Tax certificates wait until year-end"
+                        ]
+                    }
+                },
+                "redsys": {
+                    "connected": {
+                        "title": "Card payment via Redsys",
+                        "steps": [
+                            "Redsys confirms the donation in real time",
+                            "CiviCRM logs the gift and sends the receipt",
+                            "Membership and tax totals update automatically"
+                        ]
+                    },
+                    "disconnected": {
+                        "title": "Gateway disconnected from member records",
+                        "steps": [
+                            "Redsys sends email alerts for every payment",
+                            "Someone copies donor details into the database",
+                            "High risk of duplicates and delayed receipts"
+                        ]
+                    }
+                },
+                "sepa": {
+                    "connected": {
+                        "title": "SEPA batch reconciled",
+                        "steps": [
+                            "XML direct-debit batch generated from CiviCRM",
+                            "Bank settles each member payment",
+                            "Statuses and fiscal entries stay in sync"
+                        ]
+                    },
+                    "disconnected": {
+                        "title": "SEPA batches built in spreadsheets",
+                        "steps": [
+                            "Bank file assembled from multiple Excel sheets",
+                            "Joins and cancellations checked one by one",
+                            "No single reliable timeline per member"
+                        ]
+                    }
+                },
+                "civicrm": {
+                    "connected": {
+                        "title": "Everything converges in CiviCRM",
+                        "steps": [
+                            "Bizum, Redsys and SEPA share one pipeline",
+                            "One deduplicated history per supporter",
+                            "Clean output for members and tax agency filings"
+                        ]
+                    },
+                    "disconnected": {
+                        "title": "No connected central hub",
+                        "steps": [
+                            "Payments stay scattered across three portals",
+                            "No unified donor profile or audit trail",
+                            "Every campaign multiplies manual admin work"
+                        ]
+                    }
+                },
+                "members": {
+                    "connected": {
+                        "title": "Automated membership management",
+                        "steps": [
+                            "Dues arrive from SEPA or card payment",
+                            "CiviCRM renews the membership status",
+                            "Thank-you emails and reminders send automatically"
+                        ]
+                    },
+                    "disconnected": {
+                        "title": "Out-of-date member roster",
+                        "steps": [
+                            "Payments are checked inside online banking",
+                            "Member statuses are edited row by row",
+                            "Lapses and failed charges go unnoticed for weeks"
+                        ]
+                    }
+                },
+                "modelo182": {
+                    "connected": {
+                        "title": "Modelo 182 ready before January",
+                        "steps": [
+                            "Each gift links to a validated tax ID",
+                            "CiviCRM totals annual contributions per donor",
+                            "Export AEAT file and certificates in minutes"
+                        ]
+                    },
+                    "disconnected": {
+                        "title": "Last-minute Modelo 182 crunch",
+                        "steps": [
+                            "Spreadsheets from the full year merged in December",
+                            "Missing tax IDs and duplicate gifts surface late",
+                            "Weeks of manual fixes before the filing deadline"
+                        ]
+                    }
+                },
+                "sepa-return": {
+                    "connected": {
+                        "title": "SEPA bounce handled automatically",
+                        "steps": [
+                            "Bank rejects the SEPA direct debit",
+                            "CiviCRM flags the bounce and emails the member",
+                            "Retry scheduled without combing through Excel"
+                        ]
+                    },
+                    "disconnected": {
+                        "title": "SEPA bounce lost in bank portal",
+                        "steps": [
+                            "Debit bounces inside online banking",
+                            "Nobody checks the return file until month-end",
+                            "Member stays active unaware payment failed"
+                        ]
+                    }
+                },
+                "missing-nif": {
+                    "connected": {
+                        "title": "Pre-filing validation for Modelo 182",
+                        "steps": [
+                            "A Bizum donation arrives without a tax ID",
+                            "CiviCRM catches the blank field and requests it",
+                            "Entry is validated well ahead of January"
+                        ]
+                    },
+                    "disconnected": {
+                        "title": "Tax error discovered in January",
+                        "steps": [
+                            "A gift without a tax ID arrives by email",
+                            "Copied into a spreadsheet with no validation",
+                            "Tax agency rejects the row when filing Modelo 182"
+                        ]
+                    }
+                },
+                "recurring": {
+                    "connected": {
+                        "title": "Synced recurring dues",
+                        "steps": [
+                            "Redsys and SEPA run the monthly cycle",
+                            "CiviCRM renews memberships and issues receipts",
+                            "Annual totals feed straight into Modelo 182"
+                        ]
+                    },
+                    "disconnected": {
+                        "title": "Manual renewals every month",
+                        "steps": [
+                            "Charges split across bank and card gateway",
+                            "Manual edits for cancellations and upgrades",
+                            "Hours lost reconciling before closing the books"
+                        ]
+                    }
+                }
+            }
         }
     },
     "about": {

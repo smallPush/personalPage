@@ -40,7 +40,7 @@ describe('Hero Component', () => {
 
   it('renders the interactive donor flow visual and highlights paths on quick-link hover', () => {
     const { container } = renderHero();
-    const visual = screen.getByRole('img', { name: 'hero.flow.ariaLabel' });
+    const visual = screen.getByRole('region', { name: 'hero.flow.ariaLabel' });
     expect(visual).toBeInTheDocument();
 
     const paymentsLink = screen.getByRole('link', { name: /hero\.needs\.payments/ });

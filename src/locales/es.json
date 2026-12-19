@@ -32,7 +32,201 @@
         "flow": {
             "ariaLabel": "Diagrama interactivo: Bizum, Redsys y SEPA conectados a CiviCRM para gestionar socios y automatizar el Modelo 182.",
             "members": "Socios",
-            "modelo182": "Modelo 182"
+            "modelo182": "Modelo 182",
+            "modes": {
+                "label": "Modo de flujo",
+                "connected": "Con CiviCRM",
+                "disconnected": "Sin conectar"
+            },
+            "badges": {
+                "connected": "Automatizado",
+                "warning": "Aviso gestionado",
+                "disconnected": "Proceso manual",
+                "recurring": "Recurrente activo"
+            },
+            "hint": "Haz click en un bloque o prueba un caso real",
+            "scenariosLabel": "Prueba un caso real",
+            "scenarios": {
+                "sepa-return": "Devolución SEPA",
+                "missing-nif": "Donación sin NIF",
+                "recurring": "Cuota recurrente"
+            },
+            "nodeAction": "Simular proceso desde {{name}}",
+            "cta": "Quiero automatizar esto",
+            "idle": {
+                "connected": {
+                    "title": "Simulador conectado con CiviCRM",
+                    "summary": "Pulsa Bizum, Redsys, SEPA, CiviCRM, Socios o Modelo 182 para ver el recorrido automático en vivo."
+                },
+                "disconnected": {
+                    "title": "Así se trabaja sin conectar el CRM",
+                    "summary": "Cada canal opera en su propio silo y el equipo cruza hojas de cálculo a mano para actualizar socios y preparar el cierre fiscal."
+                }
+            },
+            "traces": {
+                "bizum": {
+                    "connected": {
+                        "title": "Donación por Bizum registrada",
+                        "steps": [
+                            "El donante completa el pago con Bizum",
+                            "CiviCRM crea o actualiza la ficha del contacto",
+                            "Queda lista para certificado y Modelo 182"
+                        ]
+                    },
+                    "disconnected": {
+                        "title": "Donación Bizum sin conciliar",
+                        "steps": [
+                            "El cobro entra en la cuenta bancaria",
+                            "Se descarga un CSV y se cruza a mano en Excel",
+                            "El certificado y el Modelo 182 esperan al cierre"
+                        ]
+                    }
+                },
+                "redsys": {
+                    "connected": {
+                        "title": "Cobro con tarjeta vía Redsys",
+                        "steps": [
+                            "Redsys confirma la donación en tiempo real",
+                            "CiviCRM registra la aportación y envía el recibo",
+                            "Socios y acumulado fiscal se actualizan solos"
+                        ]
+                    },
+                    "disconnected": {
+                        "title": "TPV desconectado de la base social",
+                        "steps": [
+                            "Redsys envía un correo por cada pago",
+                            "Alguien copia los datos manualmente al CRM",
+                            "Riesgo de duplicados y recibos enviados tarde"
+                        ]
+                    }
+                },
+                "sepa": {
+                    "connected": {
+                        "title": "Remesa SEPA conciliada",
+                        "steps": [
+                            "Se genera la remesa XML desde CiviCRM",
+                            "El banco liquida los recibos de cada socio",
+                            "Estados y apuntes fiscales quedan al día"
+                        ]
+                    },
+                    "disconnected": {
+                        "title": "Remesa SEPA gestionada en hojas",
+                        "steps": [
+                            "Se arma el fichero bancario desde varios Excel",
+                            "Las altas y bajas se revisan una por una",
+                            "Sin trazabilidad única por persona socia"
+                        ]
+                    }
+                },
+                "civicrm": {
+                    "connected": {
+                        "title": "Todo converge en CiviCRM",
+                        "steps": [
+                            "Bizum, Redsys y SEPA entran por la misma vía",
+                            "Un único historial por donante sin duplicados",
+                            "Salida lista para socios y cierre fiscal AEAT"
+                        ]
+                    },
+                    "disconnected": {
+                        "title": "Sin núcleo central conectado",
+                        "steps": [
+                            "Los pagos viven repartidos en tres portales",
+                            "No existe ficha única ni historial fiable",
+                            "Cada campaña multiplica el trabajo manual"
+                        ]
+                    }
+                },
+                "members": {
+                    "connected": {
+                        "title": "Gestión automática de socios",
+                        "steps": [
+                            "Llega la cuota desde SEPA o tarjeta",
+                            "CiviCRM renueva el estado de la membresía",
+                            "Agradecimientos y avisos salen sin intervención"
+                        ]
+                    },
+                    "disconnected": {
+                        "title": "Listado de socios desactualizado",
+                        "steps": [
+                            "Los cobros se revisan en la banca online",
+                            "Se cambia el estado de cada socio a mano",
+                            "Bajas e impagos pasan semanas sin detectarse"
+                        ]
+                    }
+                },
+                "modelo182": {
+                    "connected": {
+                        "title": "Modelo 182 listo antes de enero",
+                        "steps": [
+                            "Cada donación entra vinculada a un NIF válido",
+                            "CiviCRM suma las aportaciones de todo el año",
+                            "Exportas el fichero AEAT y los certificados en minutos"
+                        ]
+                    },
+                    "disconnected": {
+                        "title": "Cierre del Modelo 182 con prisas",
+                        "steps": [
+                            "Se consolidan listados de todo el año en diciembre",
+                            "Aparecen NIFs vacíos y donaciones duplicadas",
+                            "Semanas de revisión antes del plazo de la AEAT"
+                        ]
+                    }
+                },
+                "sepa-return": {
+                    "connected": {
+                        "title": "Devolución SEPA gestionada",
+                        "steps": [
+                            "El banco devuelve el recibo SEPA",
+                            "CiviCRM marca el impago y envía aviso al socio",
+                            "Se reprograma el cobro sin revisar Excel"
+                        ]
+                    },
+                    "disconnected": {
+                        "title": "Devolución SEPA perdida en el banco",
+                        "steps": [
+                            "El recibo se devuelve en la banca online",
+                            "Nadie cruza el fichero bancario hasta fin de mes",
+                            "El socio sigue activo sin saber que falló el cobro"
+                        ]
+                    }
+                },
+                "missing-nif": {
+                    "connected": {
+                        "title": "Validación previa al Modelo 182",
+                        "steps": [
+                            "Entra una donación Bizum sin NIF",
+                            "CiviCRM detecta el campo vacío y pide el dato",
+                            "El apunte queda validado antes de enero"
+                        ]
+                    },
+                    "disconnected": {
+                        "title": "Error fiscal descubierto en enero",
+                        "steps": [
+                            "Entra una donación sin NIF en el correo",
+                            "Se copia a una hoja de cálculo sin validar",
+                            "La AEAT rechaza el registro al presentar el 182"
+                        ]
+                    }
+                },
+                "recurring": {
+                    "connected": {
+                        "title": "Cuotas recurrentes sincronizadas",
+                        "steps": [
+                            "Redsys y SEPA ejecutan la remesa mensual",
+                            "CiviCRM renueva altas y emite recibos",
+                            "El acumulado anual alimenta el Modelo 182"
+                        ]
+                    },
+                    "disconnected": {
+                        "title": "Renovaciones manuales cada mes",
+                        "steps": [
+                            "Cobros repartidos entre banco y pasarela",
+                            "Actualización manual de bajas y cambios de cuota",
+                            "Horas perdidas conciliando antes del cierre"
+                        ]
+                    }
+                }
+            }
         }
     },
     "about": {

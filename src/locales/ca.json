@@ -32,7 +32,201 @@
         "flow": {
             "ariaLabel": "Diagrama interactiu: Bizum, Redsys i SEPA connectats a CiviCRM per gestionar socis i automatitzar el Model 182.",
             "members": "Socis",
-            "modelo182": "Model 182"
+            "modelo182": "Model 182",
+            "modes": {
+                "label": "Mode de flux",
+                "connected": "Amb CiviCRM",
+                "disconnected": "Sense connectar"
+            },
+            "badges": {
+                "connected": "Automatitzat",
+                "warning": "Avís gestionat",
+                "disconnected": "Procés manual",
+                "recurring": "Recurrent actiu"
+            },
+            "hint": "Fes clic a un bloc o prova un cas real",
+            "scenariosLabel": "Prova un cas real",
+            "scenarios": {
+                "sepa-return": "Devolució SEPA",
+                "missing-nif": "Donació sense NIF",
+                "recurring": "Quota recurrent"
+            },
+            "nodeAction": "Simular procés des de {{name}}",
+            "cta": "Vull automatitzar això",
+            "idle": {
+                "connected": {
+                    "title": "Simulador connectat amb CiviCRM",
+                    "summary": "Prem Bizum, Redsys, SEPA, CiviCRM, Socis o Model 182 per veure el recorregut automàtic en directe."
+                },
+                "disconnected": {
+                    "title": "Així es treballa sense connectar el CRM",
+                    "summary": "Cada canal opera de manera aïllada i l’equip creua fulls de càlcul a mà per actualitzar socis i preparar el tancament fiscal."
+                }
+            },
+            "traces": {
+                "bizum": {
+                    "connected": {
+                        "title": "Donació per Bizum registrada",
+                        "steps": [
+                            "El donant completa el pagament amb Bizum",
+                            "CiviCRM crea o actualitza la fitxa del contacte",
+                            "Queda llesta per a certificat i Model 182"
+                        ]
+                    },
+                    "disconnected": {
+                        "title": "Donació Bizum sense conciliar",
+                        "steps": [
+                            "El cobrament entra al compte bancari",
+                            "Es descarrega un CSV i es creua a mà a Excel",
+                            "El certificat i el Model 182 esperen al tancament"
+                        ]
+                    }
+                },
+                "redsys": {
+                    "connected": {
+                        "title": "Cobrament amb targeta via Redsys",
+                        "steps": [
+                            "Redsys confirma la donació en temps real",
+                            "CiviCRM registra l’aportació i envia el rebut",
+                            "Socis i acumulat fiscal s’actualitzen sols"
+                        ]
+                    },
+                    "disconnected": {
+                        "title": "TPV desconnectat de la base social",
+                        "steps": [
+                            "Redsys envia un correu per cada pagament",
+                            "Algú copia les dades manualment al CRM",
+                            "Risc de duplicats i rebuts enviats tard"
+                        ]
+                    }
+                },
+                "sepa": {
+                    "connected": {
+                        "title": "Remesa SEPA conciliada",
+                        "steps": [
+                            "Es genera la remesa XML des de CiviCRM",
+                            "El banc liquida els rebuts de cada soci",
+                            "Estats i apunts fiscals queden al dia"
+                        ]
+                    },
+                    "disconnected": {
+                        "title": "Remesa SEPA gestionada en fulls",
+                        "steps": [
+                            "Es munta el fitxer bancari des de diversos Excel",
+                            "Altes i baixes es revisen una per una",
+                            "Sense traçabilitat única per persona sòcia"
+                        ]
+                    }
+                },
+                "civicrm": {
+                    "connected": {
+                        "title": "Tot convergeix a CiviCRM",
+                        "steps": [
+                            "Bizum, Redsys i SEPA entren per la mateixa via",
+                            "Un únic historial per donant sense duplicats",
+                            "Sortida llesta per a socis i tancament fiscal AEAT"
+                        ]
+                    },
+                    "disconnected": {
+                        "title": "Sense nucli central connectat",
+                        "steps": [
+                            "Els pagaments viuen repartits en tres portals",
+                            "No existeix fitxa única ni historial fiable",
+                            "Cada campanya multiplica la feina manual"
+                        ]
+                    }
+                },
+                "members": {
+                    "connected": {
+                        "title": "Gestió automàtica de socis",
+                        "steps": [
+                            "Arriba la quota des de SEPA o targeta",
+                            "CiviCRM renova l’estat de la membresia",
+                            "Agraïments i avisos surten sense intervenció"
+                        ]
+                    },
+                    "disconnected": {
+                        "title": "Llistat de socis desactualitzat",
+                        "steps": [
+                            "Els cobraments es revisen a la banca en línia",
+                            "Es canvia l’estat de cada soci a mà",
+                            "Baixes i impagaments passen setmanes sense detectar-se"
+                        ]
+                    }
+                },
+                "modelo182": {
+                    "connected": {
+                        "title": "Model 182 llest abans de gener",
+                        "steps": [
+                            "Cada donació entra vinculada a un NIF vàlid",
+                            "CiviCRM suma les aportacions de tot l’any",
+                            "Exportes el fitxer AEAT i els certificats en minuts"
+                        ]
+                    },
+                    "disconnected": {
+                        "title": "Tancament del Model 182 amb presses",
+                        "steps": [
+                            "Es consoliden llistats de tot l’any al desembre",
+                            "Apareixen NIFs buits i donacions duplicades",
+                            "Setmanes de revisió abans del termini de l’AEAT"
+                        ]
+                    }
+                },
+                "sepa-return": {
+                    "connected": {
+                        "title": "Devolució SEPA gestionada",
+                        "steps": [
+                            "El banc retorna el rebut SEPA",
+                            "CiviCRM marca l’impagament i avisa el soci",
+                            "Es reprograma el cobrament sense revisar Excel"
+                        ]
+                    },
+                    "disconnected": {
+                        "title": "Devolució SEPA perduda al banc",
+                        "steps": [
+                            "El rebut es retorna a la banca en línia",
+                            "Ningú creua el fitxer bancari fins a final de mes",
+                            "El soci segueix actiu sense saber que ha fallat el cobrament"
+                        ]
+                    }
+                },
+                "missing-nif": {
+                    "connected": {
+                        "title": "Validació prèvia al Model 182",
+                        "steps": [
+                            "Entra una donació Bizum sense NIF",
+                            "CiviCRM detecta el camp buit i demana la dada",
+                            "L’apunt queda validat abans de gener"
+                        ]
+                    },
+                    "disconnected": {
+                        "title": "Error fiscal descobert al gener",
+                        "steps": [
+                            "Entra una donació sense NIF al correu",
+                            "Es copia a un full de càlcul sense validar",
+                            "L’AEAT rebutja el registre en presentar el 182"
+                        ]
+                    }
+                },
+                "recurring": {
+                    "connected": {
+                        "title": "Quotes recurrents sincronitzades",
+                        "steps": [
+                            "Redsys i SEPA executen la remesa mensual",
+                            "CiviCRM renova altes i emet rebuts",
+                            "L’acumulat anual alimenta el Model 182"
+                        ]
+                    },
+                    "disconnected": {
+                        "title": "Renovacions manuals cada mes",
+                        "steps": [
+                            "Cobraments repartits entre banc i passarel·la",
+                            "Actualització manual de baixes i canvis de quota",
+                            "Hores perdudes conciliant abans del tancament"
+                        ]
+                    }
+                }
+            }
         }
     },
     "about": {
