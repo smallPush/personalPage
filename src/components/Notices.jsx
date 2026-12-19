@@ -6,6 +6,7 @@ import { HashLink } from 'react-router-hash-link';
 import { notices } from '../data/notices';
 import { contactHref, GUIDE_TOPICS } from '../config/contact';
 import useSeo from '../utils/useSeo';
+import { localizePath, normalizeLang } from '../utils/localePath';
 import remarkGfm from 'remark-gfm';
 import MermaidChart from './MermaidChart';
 import Icon from './Icon';
@@ -225,7 +226,7 @@ const Notices = ({ singleNoticeId, initialPosts }) => {
     const { t, i18n } = useTranslation();
     const [selectedTag, setSelectedTag] = useState(null);
 
-    const currentLang = i18n.language.split('-')[0];
+    const currentLang = normalizeLang(i18n?.language);
 
     const displayNotices = useMemo(() => {
         if (singleNoticeId) {
@@ -251,7 +252,9 @@ const Notices = ({ singleNoticeId, initialPosts }) => {
         {
             keywords: getLocalizedField(currentNotice?.keywords) || t('notices.seoKeywords', 'civicrm, guides, tutorials, smallpush'),
             type: singleNoticeId ? 'article' : 'website',
-            url: globalThis.location?.href,
+            url: globalThis.location
+                ? new URL(localizePath(singleNoticeId ? `/news/${singleNoticeId}` : '/news', currentLang), globalThis.location.origin).href
+                : undefined,
             image: currentNotice?.image || '/logo.png'
         }
     );
@@ -308,7 +311,7 @@ const Notices = ({ singleNoticeId, initialPosts }) => {
         }
 
         const origin = window.location.origin;
-        const articleUrl = `${origin}/news/${currentNotice.id}`;
+        const articleUrl = `${origin}${localizePath(`/news/${currentNotice.id}`, currentLang)}`;
         const imageUrl = currentNotice.image?.startsWith('http')
             ? currentNotice.image
             : `${origin}${currentNotice.image || '/logo.png'}`;
@@ -350,7 +353,7 @@ const Notices = ({ singleNoticeId, initialPosts }) => {
         return () => {
             document.getElementById('article-jsonld')?.remove();
         };
-    }, [currentNotice, getLocalizedField]);
+    }, [currentNotice, currentLang, getLocalizedField]);
 
     const currentContent = currentNotice ? posts[currentNotice.id] : null;
     const readingMinutes = useMemo(
@@ -370,7 +373,7 @@ const Notices = ({ singleNoticeId, initialPosts }) => {
         <div id="notices">
             {singleNoticeId ? (
                 <div className="notice-back">
-                    <Link to="/news" className="editorial-button editorial-button--text">
+                    <Link to={localizePath('/news', currentLang)} className="editorial-button editorial-button--text">
                         <span aria-hidden="true">←</span>{t('notices.back', 'Back to guides')}
                     </Link>
                     <p>{t('notices.itemTitle', 'Technical guide')}</p>
@@ -438,7 +441,7 @@ const Notices = ({ singleNoticeId, initialPosts }) => {
                             ) : (
                                 <>
                                     <h2>
-                                        <Link to={`/news/${notice.id}`} className="text-reset text-decoration-none">
+                                        <Link to={localizePath(`/news/${notice.id}`, currentLang)} className="text-reset text-decoration-none">
                                             {formatNoticeTitle(getLocalizedField(notice.seoTitle))}
                                         </Link>
                                     </h2>
@@ -456,7 +459,7 @@ const Notices = ({ singleNoticeId, initialPosts }) => {
                                         </p>
                                     </div>
                                     <HashLink
-                                        to={contactHref({ topic: contactTopic, source: `/news/${notice.id}` })}
+                                        to={contactHref({ topic: contactTopic, source: `/news/${notice.id}`, lang: currentLang })}
                                         className="editorial-button editorial-button--light"
                                     >
                                         {contactTopic ? t(`notices.cta.${contactTopic}`) : t('notices.cta.button', 'Solicitar diagnóstico gratuito')}
@@ -472,7 +475,7 @@ const Notices = ({ singleNoticeId, initialPosts }) => {
                                             {relatedNotices.map((related) => (
                                                 <Link
                                                     key={related.id}
-                                                    to={`/news/${related.id}`}
+                                                    to={localizePath(`/news/${related.id}`, currentLang)}
                                                     className="editorial-card notice-related__card"
                                                 >
                                                     <time dateTime={related.date}>{related.date}</time>
@@ -484,7 +487,7 @@ const Notices = ({ singleNoticeId, initialPosts }) => {
                                 )}
                             </>
                         ) : (
-                            <Link className="notice-card__link" to={`/news/${notice.id}`}>
+                            <Link className="notice-card__link" to={localizePath(`/news/${notice.id}`, currentLang)}>
                                 {t('notices.readMore', 'Read More')} <span aria-hidden="true">→</span>
                             </Link>
                         )}

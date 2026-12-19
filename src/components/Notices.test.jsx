@@ -69,7 +69,7 @@ describe('Notices Component', () => {
       renderNotices({ singleNoticeId: id });
     });
     expect(screen.getByRole('link', { name: `notices.cta.${topic}` })).toHaveAttribute(
-      'href', `/?tema=${topic}&origen=%2Fnews%2F${id}#contact`,
+      'href', `/en?tema=${topic}&origen=%2Fnews%2F${id}#contact`,
     );
   });
 

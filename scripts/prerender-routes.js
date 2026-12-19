@@ -4,6 +4,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import { createServer } from 'vite';
 import { notices } from '../src/data/notices.js';
+import { SUPPORTED_LANGS, localizePath, getAlternateUrls } from '../src/utils/localePath.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -25,41 +26,58 @@ if (!fs.existsSync(templatePath)) {
 const baseHtml = fs.readFileSync(templatePath, 'utf8')
   .replace(/(<div id="root">)[\s\S]*?(<\/div>\s*<\/body>)/, '$1$2');
 const noticesDir = path.join(__dirname, '../public/notices');
-const spanish = JSON.parse(fs.readFileSync(path.join(__dirname, '../src/locales/es.json'), 'utf8'));
+const locales = Object.fromEntries(
+  SUPPORTED_LANGS.map((lang) => [
+    lang,
+    JSON.parse(fs.readFileSync(path.join(__dirname, `../src/locales/${lang}.json`), 'utf8')),
+  ]),
+);
 
-function readSpanishNotice(notice) {
-  const localizedFile = path.join(noticesDir, `es_${notice.filename}`);
+const OG_LOCALES = {
+  es: 'es_ES',
+  ca: 'ca_ES',
+  en: 'en_US',
+};
+
+function readLocalizedNotice(notice, lang) {
+  if (lang === 'en') {
+    return fs.readFileSync(path.join(noticesDir, notice.filename), 'utf8');
+  }
+  const localizedFile = path.join(noticesDir, `${lang}_${notice.filename}`);
   const filename = fs.existsSync(localizedFile) ? localizedFile : path.join(noticesDir, notice.filename);
   return fs.readFileSync(filename, 'utf8');
 }
 
-const staticRouteMeta = {
-  '/': {
-    ...spanish.seo.home,
-    image: `${BASE_URL}/images/consulting-team.webp`,
-  },
-  '/donor-funnel': {
-    ...spanish.donorFunnel.seo,
-    image: `${BASE_URL}/images/donor-team.webp`,
-  },
-  '/event-funnel': {
-    ...spanish.eventFunnel.seo,
-  },
-  '/fundaciones-barcelona': {
-    ...spanish.civiFunnelBcn.seo,
-  },
-  '/news': {
-    title: spanish.notices.seoTitle,
-    description: spanish.notices.seoDescription,
-    keywords: spanish.notices.seoKeywords,
-  },
-  '/privacidad': {
-    ...spanish.privacy.seo,
-  },
-  '/cookies': {
-    ...spanish.cookiesPolicy.seo,
-  },
-};
+function getStaticRouteMeta(lang) {
+  const dict = locales[lang];
+  return {
+    '/': {
+      ...dict.seo.home,
+      image: `${BASE_URL}/images/consulting-team.webp`,
+    },
+    '/donor-funnel': {
+      ...dict.donorFunnel.seo,
+      image: `${BASE_URL}/images/donor-team.webp`,
+    },
+    '/event-funnel': {
+      ...dict.eventFunnel.seo,
+    },
+    '/fundaciones-barcelona': {
+      ...dict.civiFunnelBcn.seo,
+    },
+    '/news': {
+      title: dict.notices.seoTitle,
+      description: dict.notices.seoDescription,
+      keywords: dict.notices.seoKeywords,
+    },
+    '/privacidad': {
+      ...dict.privacy.seo,
+    },
+    '/cookies': {
+      ...dict.cookiesPolicy.seo,
+    },
+  };
+}
 
 const escapeHtml = (str = '') =>
   str
@@ -68,7 +86,7 @@ const escapeHtml = (str = '') =>
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;');
 
-function generateHtmlForRoute(route, meta, body, noticeData = null) {
+function generateHtmlForRoute(route, meta, body, { lang = 'es', noticeData = null } = {}) {
   let html = baseHtml.replace('<div id="root"></div>', () => `<div id="root">${body}</div>`);
   const fullUrl = route === '/' ? BASE_URL : `${BASE_URL}${route}`;
   const title = meta.title;
@@ -76,15 +94,23 @@ function generateHtmlForRoute(route, meta, body, noticeData = null) {
   const keywords = meta.keywords || '';
   const imageUrl = meta.image || `${BASE_URL}/logo.png`;
   const ogType = noticeData ? 'article' : 'website';
+  const alternates = getAlternateUrls(route, BASE_URL);
+  const hreflangTags = Object.entries(alternates)
+    .map(([hreflang, href]) => `  <link rel="alternate" hreflang="${hreflang}" href="${href}" />`)
+    .join('\n');
+
+  // Update HTML lang
+  html = html.replace(/<html lang="[^"]*">/i, `<html lang="${lang}">`);
 
   // Update Title
   html = html.replace(/<title>[\s\S]*?<\/title>/i, `<title>${escapeHtml(title)}</title>`);
 
-  // Update or insert canonical
+  // Update or insert canonical + hreflang alternates
+  const canonicalBlock = `<link rel="canonical" href="${fullUrl}" />\n${hreflangTags}`;
   if (html.includes('<link rel="canonical"')) {
-    html = html.replace(/<link rel="canonical" href="[^"]*"\s*\/?>/i, `<link rel="canonical" href="${fullUrl}" />`);
+    html = html.replace(/<link rel="canonical" href="[^"]*"\s*\/?>/i, canonicalBlock);
   } else {
-    html = html.replace('</head>', `  <link rel="canonical" href="${fullUrl}" />\n</head>`);
+    html = html.replace('</head>', `  ${canonicalBlock}\n</head>`);
   }
 
   // Update Meta Description
@@ -102,7 +128,7 @@ function generateHtmlForRoute(route, meta, body, noticeData = null) {
   // Update Open Graph
   html = html.replace(
     /<meta property="og:type"[\s\S]*?content="[\s\S]*?"\s*\/?>/i,
-    `<meta property="og:type" content="${ogType}" />`
+    `<meta property="og:type" content="${ogType}" />\n  <meta property="og:locale" content="${OG_LOCALES[lang] || 'es_ES'}" />`
   );
   html = html.replace(
     /<meta property="og:title"[\s\S]*?content="[\s\S]*?"\s*\/?>/i,
@@ -148,6 +174,7 @@ function generateHtmlForRoute(route, meta, body, noticeData = null) {
       "description": description,
       "image": imageUrl,
       "datePublished": noticeData.date,
+      "inLanguage": lang,
       "author": {
         "@type": "Organization",
         "name": "SmallPush",
@@ -171,8 +198,7 @@ function generateHtmlForRoute(route, meta, body, noticeData = null) {
     html = html.replace('</head>', `${schemaSnippet}\n</head>`);
   }
 
-  // Remove SPA redirect script on prerendered pages so they don't loop or redirect
-  // when loaded directly from their respective path
+  // Remove SPA redirect script on prerendered sub-pages so they don't loop
   if (route !== '/') {
     html = html.replace(/<script type="text\/javascript">\s*\/\/ Single Page Apps for GitHub Pages[\s\S]*?<\/script>/i, '');
   }
@@ -188,8 +214,6 @@ function writeRoute(route, html) {
   }
 
   const relative = route.slice(1);
-  // Write both <route>.html (served directly without 301 on GitHub Pages)
-  // and <route>/index.html (so trailing-slash URLs also work).
   const flatFile = path.join(DIST_DIR, `${relative}.html`);
   fs.mkdirSync(path.dirname(flatFile), { recursive: true });
   fs.writeFileSync(flatFile, html);
@@ -209,23 +233,28 @@ const vite = await createServer({
 try {
   const { createPageRenderer } = await vite.ssrLoadModule('/scripts/render-page.jsx');
   const renderPage = await createPageRenderer();
-  const posts = Object.fromEntries(notices.map((notice) => [notice.id, readSpanishNotice(notice)]));
 
-  for (const [route, meta] of Object.entries(staticRouteMeta)) {
-    const body = renderPage(route);
-    writeRoute(route, generateHtmlForRoute(route, meta, body));
-  }
+  for (const lang of SUPPORTED_LANGS) {
+    const staticRouteMeta = getStaticRouteMeta(lang);
 
-  for (const notice of notices) {
-    const route = `/news/${notice.id}`;
-    const meta = {
-      title: notice.seoTitle?.es || notice.seoTitle?.en || `${notice.id} - SmallPush`,
-      description: notice.seoDescription?.es || notice.seoDescription?.en || '',
-      keywords: notice.keywords?.es || notice.keywords?.en || '',
-      image: `${BASE_URL}/logo.png`,
-    };
-    const body = renderPage(route, { [notice.id]: posts[notice.id] });
-    writeRoute(route, generateHtmlForRoute(route, meta, body, notice));
+    for (const [baseRoute, meta] of Object.entries(staticRouteMeta)) {
+      const route = localizePath(baseRoute, lang);
+      const body = renderPage(route, lang);
+      writeRoute(route, generateHtmlForRoute(route, meta, body, { lang }));
+    }
+
+    for (const notice of notices) {
+      const route = localizePath(`/news/${notice.id}`, lang);
+      const meta = {
+        title: notice.seoTitle?.[lang] || notice.seoTitle?.en || `${notice.id} - SmallPush`,
+        description: notice.seoDescription?.[lang] || notice.seoDescription?.en || '',
+        keywords: notice.keywords?.[lang] || notice.keywords?.en || '',
+        image: `${BASE_URL}/logo.png`,
+      };
+      const content = readLocalizedNotice(notice, lang);
+      const body = renderPage(route, lang, { [notice.id]: content });
+      writeRoute(route, generateHtmlForRoute(route, meta, body, { lang, noticeData: notice }));
+    }
   }
 } finally {
   await vite.close();

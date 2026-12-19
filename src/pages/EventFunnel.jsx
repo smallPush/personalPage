@@ -3,8 +3,8 @@ import { HashLink } from 'react-router-hash-link';
 import { contactHref } from '../config/contact';
 import useSeo from '../utils/useSeo';
 import Icon from '../components/Icon';
+import { localizePath, normalizeLang } from '../utils/localePath';
 
-const contact = contactHref({ topic: 'events', source: '/event-funnel' });
 const snapshot = ['registrations', 'payments', 'attendance', 'followup'];
 const benefits = [
   ['registration', 'ticket'],
@@ -15,14 +15,16 @@ const steps = [1, 2, 3, 4];
 const deliverables = [1, 2, 3, 4, 5];
 
 export default function EventFunnel() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const lang = normalizeLang(i18n?.language);
+  const contact = contactHref({ topic: 'events', source: '/event-funnel', lang });
 
   useSeo(
     t('eventFunnel.seo.title', 'Event Registration Funnel for Nonprofits - SmallPush'),
     t('eventFunnel.seo.description', 'Landing, registrations, attendance tracking and payments for nonprofit events.'),
     {
       image: '/logo.png',
-      url: globalThis.location?.href,
+      url: globalThis.location ? new URL(localizePath('/event-funnel', lang), globalThis.location.origin).href : undefined,
       keywords: t('eventFunnel.seo.keywords', 'event funnel, nonprofit events, registrations, attendance, payments, CiviCRM'),
     },
   );

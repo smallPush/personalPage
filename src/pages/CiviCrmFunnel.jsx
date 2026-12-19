@@ -4,6 +4,7 @@ import { getBookingUrl } from '../config/contact';
 import useContactSubmit from '../hooks/useContactSubmit';
 import useSeo from '../utils/useSeo';
 import Icon from '../components/Icon';
+import { localizePath, normalizeLang } from '../utils/localePath';
 
 const benefits = [
   ['socios', 'users'],
@@ -13,7 +14,8 @@ const benefits = [
 const trustItems = ['response', 'noPressure', 'privacy'];
 
 const CiviCrmFunnel = () => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const lang = normalizeLang(i18n?.language);
   const [searchParams] = useSearchParams();
   const cid = searchParams.get('cid');
   const source = '/fundaciones-barcelona';
@@ -26,7 +28,7 @@ const CiviCrmFunnel = () => {
     t('civiFunnelBcn.seo.description', 'Centraliza la gestión de socios, donativos y modelos fiscales de tu fundación con CiviCRM.'),
     {
       image: '/logo.png',
-      url: globalThis.location ? new URL(source, globalThis.location.origin).href : undefined,
+      url: globalThis.location ? new URL(localizePath(source, lang), globalThis.location.origin).href : undefined,
       keywords: t('civiFunnelBcn.seo.keywords', 'CiviCRM, fundaciones, Barcelona, tercer sector, CRM, modelo 182, donativos')
     }
   );

@@ -6,11 +6,13 @@ import LanguageSelector from './LanguageSelector';
 import ThemeToggle from './ThemeToggle';
 import Icon from './Icon';
 import { NAV_LINKS } from '../config/navigation';
+import { localizePath, normalizeLang, stripLangPrefix } from '../utils/localePath';
 
 const Navigation = () => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const lang = normalizeLang(i18n?.language);
   const location = useLocation();
-  const pathname = location.pathname.replace(/\/+$/, '') || '/';
+  const pathname = stripLangPrefix(location.pathname);
   const [expanded, setExpanded] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -40,7 +42,7 @@ const Navigation = () => {
         aria-label={t('a11y.primaryNav', 'Primary navigation')}
       >
         <Link
-          to="/"
+          to={localizePath('/', lang)}
           className="navbar-brand"
           onClick={() => {
             setExpanded(false);
@@ -80,7 +82,7 @@ const Navigation = () => {
                 return (
                   <Link
                     key={link.to}
-                    to={link.to}
+                    to={localizePath(link.to, lang)}
                     className={className}
                     onClick={linkHandlers[index]}
                   >
@@ -92,7 +94,7 @@ const Navigation = () => {
               return (
                 <HashLink
                   key={link.to}
-                  to={link.to}
+                  to={localizePath(link.to, lang)}
                   className={className}
                   onClick={linkHandlers[index]}
                 >

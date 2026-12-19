@@ -2,15 +2,17 @@ import { useTranslation } from 'react-i18next';
 import { HashLink } from 'react-router-hash-link';
 import { Link } from 'react-router-dom';
 import { contactHref } from '../config/contact';
-
-const routes = [
-  { topic: 'memberships', link: contactHref({ topic: 'memberships' }), Component: HashLink },
-  { topic: 'payments', link: '/news/civicrm-bizum-redsys-donaciones', Component: Link },
-  { topic: 'modelo182', link: '/news/civicrm-modelo-182-guia-fiscal', Component: Link },
-];
+import { localizePath, normalizeLang } from '../utils/localePath';
 
 export default function Hero() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const lang = normalizeLang(i18n?.language);
+
+  const routes = [
+    { topic: 'memberships', link: contactHref({ topic: 'memberships', lang }), Component: HashLink },
+    { topic: 'payments', link: localizePath('/news/civicrm-bizum-redsys-donaciones', lang), Component: Link },
+    { topic: 'modelo182', link: localizePath('/news/civicrm-modelo-182-guia-fiscal', lang), Component: Link },
+  ];
 
   return (
     <header id="home" className="home-hero">
@@ -21,10 +23,10 @@ export default function Hero() {
           </h1>
           <p className="editorial-intro">{t('hero.subtitle')}</p>
           <div className="editorial-actions">
-            <HashLink to="/#contact" className="editorial-button editorial-button--primary">
+            <HashLink to={localizePath('/#contact', lang)} className="editorial-button editorial-button--primary">
               {t('hero.cta')} <span aria-hidden="true">→</span>
             </HashLink>
-            <Link to="/fundaciones-barcelona" className="editorial-button editorial-button--text">
+            <Link to={localizePath('/fundaciones-barcelona', lang)} className="editorial-button editorial-button--text">
               {t('hero.foundations')}
             </Link>
           </div>

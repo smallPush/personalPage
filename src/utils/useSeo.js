@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { getAlternateUrls } from './localePath';
 
 function normalizeCanonicalUrl(rawUrl) {
   try {
@@ -7,14 +8,18 @@ function normalizeCanonicalUrl(rawUrl) {
     parsed.hash = '';
     const pathname = parsed.pathname.replace(/\/+$/, '');
     parsed.pathname = pathname || '/';
-    return pathname ? `${parsed.origin}${pathname}` : parsed.origin;
+    return {
+      canonical: pathname ? `${parsed.origin}${pathname}` : parsed.origin,
+      origin: parsed.origin,
+      pathname: parsed.pathname,
+    };
   } catch {
-    return rawUrl;
+    return { canonical: rawUrl, origin: null, pathname: null };
   }
 }
 
 /**
- * Custom hook to manage SEO tags (title, description, canonical, robots, OG, Twitter).
+ * Custom hook to manage SEO tags (title, description, canonical, hreflang, robots, OG, Twitter).
  * @param {string} title - The title of the page.
  * @param {string} description - The meta description of the page.
  */
@@ -67,13 +72,41 @@ const useSeo = (title, description, options = {}) => {
       }
     };
 
-    const canonicalUrl = url ? normalizeCanonicalUrl(url) : undefined;
+    const updateAlternates = (origin, pathname, isNoIndex) => {
+      if (isNoIndex || !origin || !pathname) {
+        document.head.querySelectorAll('link[rel="alternate"][hreflang]').forEach((el) => el.remove());
+        return;
+      }
+
+      const alternates = getAlternateUrls(pathname, origin);
+      Object.entries(alternates).forEach(([hreflang, href]) => {
+        let link = document.head.querySelector(`link[rel="alternate"][hreflang="${hreflang}"]`);
+        if (link) {
+          if (link.getAttribute('href') !== href) {
+            link.setAttribute('href', href);
+          }
+        } else {
+          link = document.createElement('link');
+          link.setAttribute('rel', 'alternate');
+          link.setAttribute('hreflang', hreflang);
+          link.setAttribute('href', href);
+          document.head.appendChild(link);
+        }
+      });
+    };
+
+    const isNoIndex = typeof robots === 'string' && robots.includes('noindex');
+    const canonicalInfo = url ? normalizeCanonicalUrl(url) : null;
+    const canonicalUrl = canonicalInfo?.canonical;
 
     // Standard Meta Tags
     updateMetaTag('description', description);
     updateMetaTag('keywords', keywords);
     updateMetaTag('robots', robots);
     if (canonicalUrl) updateCanonical(canonicalUrl);
+    if (isNoIndex || canonicalInfo) {
+      updateAlternates(canonicalInfo?.origin, canonicalInfo?.pathname, isNoIndex);
+    }
 
     // Open Graph
     updateMetaTag('og:title', title, true);

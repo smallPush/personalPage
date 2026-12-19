@@ -88,4 +88,21 @@ describe('App Component', () => {
     renderApp('/does-not-exist');
     expect(await screen.findByTestId('mock-not-found')).toBeInTheDocument();
   });
+
+  it('renders localized routes for /ca and /en prefixes', async () => {
+    const { unmount } = renderApp('/ca');
+    expect(screen.getByTestId('mock-home')).toBeInTheDocument();
+    unmount();
+
+    const r2 = renderApp('/ca/news');
+    expect(await screen.findByTestId('mock-news')).toBeInTheDocument();
+    r2.unmount();
+
+    const r3 = renderApp('/en/donor-funnel');
+    expect(await screen.findByTestId('mock-donor-funnel')).toBeInTheDocument();
+    r3.unmount();
+
+    renderApp('/en/news/123');
+    expect(await screen.findByTestId('mock-news')).toBeInTheDocument();
+  });
 });

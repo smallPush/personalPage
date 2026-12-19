@@ -6,6 +6,7 @@ import {
     setStoredConsent,
     OPEN_COOKIE_SETTINGS_EVENT,
 } from '../utils/cookieConsent';
+import { localizePath, normalizeLang } from '../utils/localePath';
 
 function CookieSettings({ isOpen, onSave, onClose, currentConsent }) {
     const { t } = useTranslation();
@@ -113,7 +114,8 @@ function CookieSettings({ isOpen, onSave, onClose, currentConsent }) {
 }
 
 export default function CookieBanner() {
-    const { t } = useTranslation();
+    const { t, i18n } = useTranslation();
+    const lang = normalizeLang(i18n?.language);
     const [isVisible, setIsVisible] = useState(() => !getStoredConsent());
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [modalSession, setModalSession] = useState(0);
@@ -146,7 +148,7 @@ export default function CookieBanner() {
                 <div className="cookie-banner">
                     <p className="mb-0">
                         {t('cookies.banner.text')}{' '}
-                        <Link to="/cookies">{t('cookies.banner.moreInfo')}</Link>
+                        <Link to={localizePath('/cookies', lang)}>{t('cookies.banner.moreInfo')}</Link>
                     </p>
                     <div className="cookie-actions">
                         <button type="button" className="editorial-button editorial-button--text" onClick={openSettings}>

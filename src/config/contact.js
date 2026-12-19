@@ -1,4 +1,5 @@
 import { notices } from '../data/notices';
+import { localizePath } from '../utils/localePath';
 
 export const CONTACT_TOPICS = ['memberships', 'payments', 'modelo182', 'events', 'donors', 'foundations'];
 
@@ -12,11 +13,12 @@ const contactSources = new Set([
     ...notices.map(({ id }) => `/news/${id}`),
 ]);
 
-export function contactHref({ topic, source }) {
+export function contactHref({ topic, source, lang = 'es' }) {
     const params = new URLSearchParams();
     if (topic) params.set('tema', topic);
     if (source && source !== '/') params.set('origen', source);
-    return params.size ? `/?${params}#contact` : '/#contact';
+    const href = params.size ? `/?${params}#contact` : '/#contact';
+    return localizePath(href, lang);
 }
 
 export function getBookingUrl() {

@@ -9,11 +9,13 @@ import { useTranslation } from 'react-i18next';
 import { useLocation } from 'react-router-dom';
 import { getContactContext } from '../config/contact';
 import useSeo from '../utils/useSeo';
+import { localizePath, normalizeLang } from '../utils/localePath';
 
 const caseIds = ['modelo182', 'payments', 'migration'];
 
 function Home() {
-    const { t } = useTranslation();
+    const { t, i18n } = useTranslation();
+    const lang = normalizeLang(i18n?.language);
     const { search } = useLocation();
     const [prefill, setPrefill] = useState(null);
 
@@ -22,7 +24,7 @@ function Home() {
         t('seo.home.description', 'Expert CiviCRM and Drupal Solutions for NGOs and Companies.'),
         {
             image: '/images/consulting-team.webp',
-            url: globalThis.location ? new URL('/', globalThis.location.origin).href : undefined,
+            url: globalThis.location ? new URL(localizePath('/', lang), globalThis.location.origin).href : undefined,
             keywords: t('seo.home.keywords', 'civicrm, drupal, software, development, smallpush, ngo')
         }
     );

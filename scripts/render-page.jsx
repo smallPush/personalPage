@@ -13,6 +13,7 @@ import CookiesPolicy from '../src/pages/CookiesPolicy';
 import NotFound from '../src/pages/NotFound';
 import { ThemeProvider } from '../src/context/ThemeContext';
 import { translationOptions } from '../src/translations';
+import { SUPPORTED_LANGS } from '../src/utils/localePath';
 
 const ssrPages = {
   News,
@@ -25,11 +26,16 @@ const ssrPages = {
 };
 
 export async function createPageRenderer() {
-  const i18n = createInstance();
-  await i18n.init({ ...translationOptions, lng: 'es' });
+  const instances = {};
 
-  return (route, initialPosts) => renderToString(
-    <I18nextProvider i18n={i18n}>
+  for (const lang of SUPPORTED_LANGS) {
+    const i18n = createInstance();
+    await i18n.init({ ...translationOptions, lng: lang });
+    instances[lang] = i18n;
+  }
+
+  return (route, lang = 'es', initialPosts) => renderToString(
+    <I18nextProvider i18n={instances[lang] || instances.es}>
       <ThemeProvider>
         <StaticRouter location={route}>
           <App prerender initialPosts={initialPosts} pages={ssrPages} />

@@ -1,18 +1,20 @@
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import useSeo from '../utils/useSeo';
+import { localizePath, normalizeLang } from '../utils/localePath';
 
 const sections = ['controller', 'purpose', 'legalBasis', 'processors', 'retention', 'rights'];
 
 export default function PrivacyPolicy() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const lang = normalizeLang(i18n?.language);
 
   useSeo(
     t('privacy.seo.title'),
     t('privacy.seo.description'),
     {
       keywords: t('privacy.seo.keywords'),
-      url: globalThis.location ? new URL('/privacidad', globalThis.location.origin).href : undefined,
+      url: globalThis.location ? new URL(localizePath('/privacidad', lang), globalThis.location.origin).href : undefined,
     },
   );
 
@@ -42,7 +44,7 @@ export default function PrivacyPolicy() {
 
       <section className="editorial-section legal-section">
         <p className="mb-0">
-          <Link to="/cookies">{t('privacy.relatedCookies')}</Link>
+          <Link to={localizePath('/cookies', lang)}>{t('privacy.relatedCookies')}</Link>
           {' · '}
           <a href="mailto:info@smallpush.org">info@smallpush.org</a>
         </p>

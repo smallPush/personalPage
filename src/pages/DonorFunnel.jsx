@@ -3,21 +3,23 @@ import { HashLink } from 'react-router-hash-link';
 import { contactHref } from '../config/contact';
 import useSeo from '../utils/useSeo';
 import Icon from '../components/Icon';
+import { localizePath, normalizeLang } from '../utils/localePath';
 
-const contactUrl = contactHref({ topic: 'donors', source: '/donor-funnel' });
 const heroImage = '/images/donor-team.webp';
 const phases = ['phase1', 'phase2', 'phase3', 'phase4'];
 const technologies = ['meta', 'fastapi', 'langchain', 'symfony'];
 
 export default function DonorFunnel() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const lang = normalizeLang(i18n?.language);
+  const contactUrl = contactHref({ topic: 'donors', source: '/donor-funnel', lang });
 
   useSeo(
     t('donorFunnel.seo.title'),
     t('donorFunnel.seo.description'),
     {
       image: heroImage,
-      url: globalThis.location ? new URL('/donor-funnel', globalThis.location.origin).href : undefined,
+      url: globalThis.location ? new URL(localizePath('/donor-funnel', lang), globalThis.location.origin).href : undefined,
       keywords: t('donorFunnel.seo.keywords'),
     },
   );

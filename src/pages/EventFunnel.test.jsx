@@ -47,7 +47,7 @@ describe('EventFunnel Page', () => {
       'Landing, registrations, attendance tracking and payments for nonprofit events.',
       {
         image: '/logo.png',
-        url: window.location.href,
+        url: new URL('/event-funnel', window.location.origin).href,
         keywords: 'event funnel, nonprofit events, registrations, attendance, payments, CiviCRM'
       }
     );

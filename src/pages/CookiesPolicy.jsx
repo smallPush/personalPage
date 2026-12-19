@@ -2,18 +2,20 @@ import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { openCookieSettings } from '../utils/cookieConsent';
 import useSeo from '../utils/useSeo';
+import { localizePath, normalizeLang } from '../utils/localePath';
 
 const storageItems = ['theme', 'consent', 'ga'];
 
 export default function CookiesPolicy() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const lang = normalizeLang(i18n?.language);
 
   useSeo(
     t('cookiesPolicy.seo.title'),
     t('cookiesPolicy.seo.description'),
     {
       keywords: t('cookiesPolicy.seo.keywords'),
-      url: globalThis.location ? new URL('/cookies', globalThis.location.origin).href : undefined,
+      url: globalThis.location ? new URL(localizePath('/cookies', lang), globalThis.location.origin).href : undefined,
     },
   );
 
@@ -67,7 +69,7 @@ export default function CookiesPolicy() {
           >
             {t('cookiesPolicy.manageButton')}
           </button>
-          <Link to="/privacidad" className="editorial-button editorial-button--text">
+          <Link to={localizePath('/privacidad', lang)} className="editorial-button editorial-button--text">
             {t('cookiesPolicy.relatedPrivacy')}
           </Link>
         </div>

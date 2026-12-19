@@ -63,6 +63,21 @@ describe('useSeo Hook', () => {
     expect(getMetaContent('robots')).toBe('noindex, nofollow');
   });
 
+  it('adds hreflang alternate links for indexable pages and removes them on noindex pages', () => {
+    const { rerender } = renderHook(
+      ({ robots }) => useSeo('Title', 'Desc', { url: 'https://smallpush.org/ca/news', robots }),
+      { initialProps: { robots: 'index, follow' } }
+    );
+
+    expect(document.head.querySelector('link[rel="alternate"][hreflang="es"]')?.getAttribute('href')).toBe('https://smallpush.org/news');
+    expect(document.head.querySelector('link[rel="alternate"][hreflang="ca"]')?.getAttribute('href')).toBe('https://smallpush.org/ca/news');
+    expect(document.head.querySelector('link[rel="alternate"][hreflang="en"]')?.getAttribute('href')).toBe('https://smallpush.org/en/news');
+    expect(document.head.querySelector('link[rel="alternate"][hreflang="x-default"]')?.getAttribute('href')).toBe('https://smallpush.org/news');
+
+    rerender({ robots: 'noindex, nofollow' });
+    expect(document.head.querySelectorAll('link[rel="alternate"][hreflang]').length).toBe(0);
+  });
+
   it('sets absolute image URL correctly', () => {
     renderHook(() =>
       useSeo('Title', 'Desc', { image: 'https://example.com/image.jpg' })

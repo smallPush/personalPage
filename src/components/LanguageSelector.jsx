@@ -1,4 +1,6 @@
 import { useTranslation } from 'react-i18next';
+import { useLocation, useNavigate } from 'react-router-dom';
+import { localizePath } from '../utils/localePath';
 
 const languages = [
   { code: 'en', label: 'EN', name: 'English' },
@@ -8,7 +10,18 @@ const languages = [
 
 export default function LanguageSelector() {
   const { t, i18n } = useTranslation();
+  const location = useLocation();
+  const navigate = useNavigate();
   const current = i18n.language?.split('-')[0];
+
+  function handleSelect(code) {
+    i18n.changeLanguage(code);
+    const target = localizePath(`${location.pathname}${location.search}${location.hash}`, code);
+    const currentUrl = `${location.pathname}${location.search}${location.hash}`;
+    if (target !== currentUrl) {
+      navigate(target);
+    }
+  }
 
   return (
     <div
@@ -23,7 +36,7 @@ export default function LanguageSelector() {
           lang={code}
           aria-label={name}
           aria-pressed={current === code}
-          onClick={() => i18n.changeLanguage(code)}
+          onClick={() => handleSelect(code)}
         >
           {label}
         </button>

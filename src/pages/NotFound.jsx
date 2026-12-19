@@ -1,9 +1,11 @@
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import useSeo from '../utils/useSeo';
+import { localizePath, normalizeLang } from '../utils/localePath';
 
 export default function NotFound() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const lang = normalizeLang(i18n?.language);
 
   useSeo(
     t('notFound.seo.title'),
@@ -19,10 +21,10 @@ export default function NotFound() {
       <h1 id="not-found-title" className="editorial-title">{t('notFound.title')}</h1>
       <p className="editorial-intro">{t('notFound.description')}</p>
       <div className="editorial-actions">
-        <Link to="/" className="editorial-button editorial-button--primary">
+        <Link to={localizePath('/', lang)} className="editorial-button editorial-button--primary">
           {t('notFound.homeCta')} <span aria-hidden="true">→</span>
         </Link>
-        <Link to="/news" className="editorial-button editorial-button--outline">
+        <Link to={localizePath('/news', lang)} className="editorial-button editorial-button--outline">
           {t('notFound.newsCta')}
         </Link>
       </div>

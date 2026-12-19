@@ -1,11 +1,12 @@
-import React, { Suspense } from 'react';
-import { Routes, Route } from 'react-router-dom';
+import React, { Suspense, useEffect } from 'react';
+import { Routes, Route, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import Navigation from './components/Navigation';
 import Footer from './components/Footer';
 import Home from './pages/Home';
 import CookieBanner from './components/CookieBanner';
 import { initializeConsent } from './utils/cookieConsent';
+import { getLangFromPath, normalizeLang } from './utils/localePath';
 
 const LazyNews = React.lazy(() => import('./pages/News'));
 const LazyDonorFunnel = React.lazy(() => import('./pages/DonorFunnel'));
@@ -14,6 +15,8 @@ const LazyCiviCrmFunnel = React.lazy(() => import('./pages/CiviCrmFunnel'));
 const LazyPrivacyPolicy = React.lazy(() => import('./pages/PrivacyPolicy'));
 const LazyCookiesPolicy = React.lazy(() => import('./pages/CookiesPolicy'));
 const LazyNotFound = React.lazy(() => import('./pages/NotFound'));
+
+const LANG_PREFIXES = ['', '/ca', '/en'];
 
 const defaultPages = {
   News: LazyNews,
@@ -26,7 +29,8 @@ const defaultPages = {
 };
 
 function App({ initialPosts, prerender = false, pages = defaultPages }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const location = useLocation();
   const {
     News = LazyNews,
     DonorFunnel = LazyDonorFunnel,
@@ -37,20 +41,32 @@ function App({ initialPosts, prerender = false, pages = defaultPages }) {
     NotFound = LazyNotFound,
   } = pages;
 
-  React.useEffect(() => {
+  useEffect(() => {
     initializeConsent();
   }, []);
 
+  useEffect(() => {
+    if (prerender) return;
+    const routeLang = getLangFromPath(location.pathname);
+    if (typeof i18n?.changeLanguage === 'function' && normalizeLang(i18n.language) !== routeLang) {
+      i18n.changeLanguage(routeLang);
+    }
+  }, [location.pathname, i18n, prerender]);
+
   const routes = (
     <Routes>
-      <Route path="/" element={<Home />} />
-      <Route path="/news" element={<News initialPosts={initialPosts} />} />
-      <Route path="/news/:id" element={<News initialPosts={initialPosts} />} />
-      <Route path="/donor-funnel" element={<DonorFunnel />} />
-      <Route path="/event-funnel" element={<EventFunnel />} />
-      <Route path="/fundaciones-barcelona" element={<CiviCrmFunnel />} />
-      <Route path="/privacidad" element={<PrivacyPolicy />} />
-      <Route path="/cookies" element={<CookiesPolicy />} />
+      {LANG_PREFIXES.map((prefix) => (
+        <React.Fragment key={prefix || 'es'}>
+          <Route path={prefix || '/'} element={<Home />} />
+          <Route path={`${prefix}/news`} element={<News initialPosts={initialPosts} />} />
+          <Route path={`${prefix}/news/:id`} element={<News initialPosts={initialPosts} />} />
+          <Route path={`${prefix}/donor-funnel`} element={<DonorFunnel />} />
+          <Route path={`${prefix}/event-funnel`} element={<EventFunnel />} />
+          <Route path={`${prefix}/fundaciones-barcelona`} element={<CiviCrmFunnel />} />
+          <Route path={`${prefix}/privacidad`} element={<PrivacyPolicy />} />
+          <Route path={`${prefix}/cookies`} element={<CookiesPolicy />} />
+        </React.Fragment>
+      ))}
       <Route path="*" element={<NotFound />} />
     </Routes>
   );
